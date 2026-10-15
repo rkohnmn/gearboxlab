@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v2.6.0--V2V3-blue.svg" alt="Version 2.6.0">
+  <img src="https://img.shields.io/badge/Version-v1.0.0-blue.svg" alt="Version 1.0.0">
   <img src="https://img.shields.io/badge/Architecture-V2%20(M4)%20%2F%20V3%20(AK)-orange.svg" alt="Architecture V2/V3">
   <img src="https://img.shields.io/badge/Engine-WebGL%20%2F%20Canvas%203D-success.svg" alt="WebGL 3D">
   <img src="https://img.shields.io/badge/Build-Zero%20Dependencies%20(Single%20HTML)-green.svg" alt="Zero Dependencies">
