@@ -4232,6 +4232,7 @@ code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-m
 
     const playBtn = document.getElementById('hud-play-btn');
     if (playBtn) {
+      playBtn.textContent = stage3D && stage3D.isPlaying ? 'Pause' : 'Resume';
       playBtn.addEventListener('click', function () {
         if (!stage3D) return;
         stage3D.isPlaying = !stage3D.isPlaying;
