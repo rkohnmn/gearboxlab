@@ -2132,9 +2132,15 @@ code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-m
       else if (e.key === 'ArrowDown') { e.preventDefault(); self.targetCamera.pitch = Math.max(-1.0, self.targetCamera.pitch - step); }
       else if (e.key === '+' || e.key === '=') { e.preventDefault(); self.targetCamera.zoom = Math.min(2.4, self.targetCamera.zoom * 1.1); }
       else if (e.key === '-' || e.key === '_') { e.preventDefault(); self.targetCamera.zoom = Math.max(0.6, self.targetCamera.zoom * 0.9); }
-      else if (e.key === ' ') { e.preventDefault(); self.isPlaying = !self.isPlaying; }
+      else if (e.key === ' ') { e.preventDefault(); self.setPlaying(!self.isPlaying); }
       else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); self.setCameraPreset('overview'); }
     });
+  };
+
+  Gearbox3DStage.prototype.setPlaying = function (playing) {
+    this.isPlaying = Boolean(playing);
+    const button = document.getElementById('hud-play-btn');
+    if (button) button.textContent = this.isPlaying ? 'Pause' : 'Resume';
   };
 
   Gearbox3DStage.prototype.setCameraPreset = function (preset) {
@@ -3921,14 +3927,14 @@ code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-m
 
         if (!stage3D) return;
         if (stageKey === 'live') {
-          stage3D.isPlaying = true;
+          stage3D.setPlaying(true);
           stage3D.selectPart(null);
           state.selectedPartId = null;
           updateComponentInspector(null);
           const playBtn = document.getElementById('hud-play-btn');
           if (playBtn) playBtn.textContent = 'Pause';
         } else {
-          stage3D.isPlaying = false;
+          stage3D.setPlaying(false);
           stage3D.cycleDeg = guide.deg;
           if (guide.cam) stage3D.setCameraPreset(guide.cam);
           if (guide.part) {
@@ -4222,7 +4228,7 @@ code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-m
         const deg = Number(e.target.value);
         if (cycVal) cycVal.textContent = deg + '°';
         if (stage3D) {
-          stage3D.isPlaying = false;
+          stage3D.setPlaying(false);
           stage3D.cycleDeg = deg;
           const playBtn = document.getElementById('hud-play-btn');
           if (playBtn) playBtn.textContent = 'Resume';
@@ -4235,7 +4241,7 @@ code { font-family: var(--font-mono); font-size: 0.82rem; background: var(--bg-m
       playBtn.textContent = stage3D && stage3D.isPlaying ? 'Pause' : 'Resume';
       playBtn.addEventListener('click', function () {
         if (!stage3D) return;
-        stage3D.isPlaying = !stage3D.isPlaying;
+        stage3D.setPlaying(!stage3D.isPlaying);
         playBtn.textContent = stage3D.isPlaying ? 'Pause' : 'Resume';
       });
     }
