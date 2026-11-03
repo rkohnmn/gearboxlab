@@ -20,10 +20,29 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def check(page, context, base):
+    page.add_init_script("""(() => {
+      const request = window.requestAnimationFrame.bind(window);
+      const cancel = window.cancelAnimationFrame.bind(window);
+      window.__frameCount = 0;
+      window.__pendingFrames = new Set();
+      window.requestAnimationFrame = callback => {
+        const id = request(time => { window.__pendingFrames.delete(id); window.__frameCount++; callback(time); });
+        window.__pendingFrames.add(id); return id;
+      };
+      window.cancelAnimationFrame = id => { window.__pendingFrames.delete(id); cancel(id); };
+      window.__setHiddenForTest = value => {
+        Object.defineProperty(document, 'hidden', {configurable:true, get:() => value});
+        document.dispatchEvent(new Event('visibilitychange'));
+      };
+    })()""")
     page.emulate_media(reduced_motion='reduce')
     page.goto(base)
     play = page.locator('#hud-play-btn')
     expect(play).to_have_text('Resume')
+    page.wait_for_function('window.__pendingFrames.size === 0')
+    idle_frames = page.evaluate('window.__frameCount')
+    page.wait_for_timeout(300)
+    assert page.evaluate('window.__frameCount') == idle_frames
     cycle = page.locator('#hud-cycle-val').inner_text()
     page.wait_for_timeout(300)
     expect(page.locator('#hud-cycle-val')).to_have_text(cycle)
@@ -42,6 +61,35 @@ def check(page, context, base):
     page.emulate_media(reduced_motion='no-preference')
     page.reload()
     expect(play).to_have_text('Pause')
+    page.wait_for_function('window.__frameCount > 3')
+    page.emulate_media(reduced_motion='reduce')
+    expect(play).to_have_text('Resume')
+    page.wait_for_function('window.__pendingFrames.size === 0')
+    before = canvas.evaluate('(el) => el.toDataURL()')
+    page.locator('#hud-grid-btn').click()
+    page.wait_for_function('(before) => document.getElementById("assembly-3d-canvas").toDataURL() !== before', arg=before)
+    page.wait_for_function('window.__pendingFrames.size === 0')
+    idle_frames = page.evaluate('window.__frameCount')
+    page.wait_for_timeout(300)
+    assert page.evaluate('window.__frameCount') == idle_frames
+    page.emulate_media(reduced_motion='no-preference')
+    expect(play).to_have_text('Resume')
+    canvas.focus()
+    page.keyboard.press('ArrowRight')
+    page.wait_for_function('window.__pendingFrames.size === 0')
+    idle_frames = page.evaluate('window.__frameCount')
+    page.wait_for_timeout(300)
+    assert page.evaluate('window.__frameCount') == idle_frames
+    play.click()
+    page.wait_for_function('(count) => window.__frameCount > count + 2', arg=idle_frames)
+    page.evaluate('window.__setHiddenForTest(true)')
+    assert page.evaluate('window.__pendingFrames.size') == 0
+    hidden_frames = page.evaluate('window.__frameCount')
+    page.wait_for_timeout(300)
+    assert page.evaluate('window.__frameCount') == hidden_frames
+    page.evaluate('window.__setHiddenForTest(false)')
+    page.wait_for_function('(count) => window.__frameCount > count', arg=hidden_frames)
+
 
 
 def main():
