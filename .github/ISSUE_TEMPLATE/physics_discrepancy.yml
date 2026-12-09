@@ -1,0 +1,25 @@
+name: Physics / Bench Discrepancy
+description: Report a measurable discrepancy between GearboxLab's RK4 simulation and real-world bench/chronograph telemetry.
+title: "[Physics]: "
+labels: ["physics", "validation"]
+body:
+  - type: textarea
+    id: build
+    attributes:
+      label: Exact Hardware Configuration
+      description: Gearbox type (V2/V3), spring, piston, cylinder port, inner barrel length/bore, BB mass, gear ratio, motor, MOSFET/ETU, battery.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Simulated vs. Measured Values
+      description: Report FPS/Joule, cyclic ROF (RPS), peak/steady current (A), and RMSE if using a CSV trace.
+    validations:
+      required: true
+  - type: textarea
+    id: csv
+    attributes:
+      label: Bench CSV Sample or Repro Bundle (Optional)
+      description: Paste a CSV excerpt (tMs, currentA, ...) or gearboxlab-repro-v1 JSON bundle.
+      render: text

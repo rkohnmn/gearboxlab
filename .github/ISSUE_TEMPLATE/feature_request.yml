@@ -1,0 +1,24 @@
+name: Feature or Plugin Proposal
+description: Propose an engineering capability, physical model extension, or LabKernel seam.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Engineering Problem
+      description: What real engineering workflow or modeling gap does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Can this live as a LabKernel plugin (registerPart / registerModel) or does it require core changes?
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Proposed Verification
+      description: What dimensional proofs, self-tests, or empirical benchmarks would validate this change?

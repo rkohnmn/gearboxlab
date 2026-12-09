@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (Q&A, Bench Data & Plugins)
+    url: https://github.com/rkohnmn/gearboxlab/discussions
+    about: Ask questions, share bench oscilloscope traces, or discuss LabKernel plugins.
+  - name: Security Vulnerability Reporting
+    url: https://github.com/rkohnmn/gearboxlab/security/advisories/new
+    about: Privately report security issues (see SECURITY.md).

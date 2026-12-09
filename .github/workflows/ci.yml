@@ -1,0 +1,84 @@
+name: GearboxLab Verification CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-engineering-suites:
+    name: Zero-Dependency Engineering Verification (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [ '18', '20', '22' ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 1. Self-Documentation Sync & 22/22 Built-In Self-Tests
+        run: node gearboxlab_selfdoc.js --check
+
+      - name: 2. Offline / Air-Gapped Boot Verification (No THREE.js)
+        run: |
+          node -e "
+            const fs = require('fs'), vm = require('vm');
+            const html = fs.readFileSync('gearboxlab.html', 'utf8');
+            const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
+            const sb = {
+              window: {}, matchMedia: () => ({ matches: false }), addEventListener: () => {},
+              document: { readyState: 'loading', getElementById: () => null, querySelector: () => null, querySelectorAll: () => [], createElement: () => ({ style: {}, getContext: () => null, appendChild: () => {}, setAttribute: () => {} }), addEventListener: () => {} },
+              navigator: { userAgent: 'ci-offline' }, performance: { now: () => 0 }, localStorage: { getItem: () => null, setItem: () => {} },
+              requestAnimationFrame: () => 0, cancelAnimationFrame: () => {},
+              console, Math, Number, Object, Array, String, Boolean, JSON, Date, Set, Map, Float64Array, Int32Array, BigInt, Error, RegExp, isNaN, isFinite, parseFloat, parseInt, Function
+            };
+            sb.window = sb; vm.createContext(sb); vm.runInContext(js, sb, { filename: 'gearboxlab.html' });
+            const st = sb.window.AirsoftLab.Research.runSelfTestSuite();
+            if (st.passed !== st.total) { console.error('Offline self-test failure:', st); process.exit(1); }
+            console.log('Offline boot PASS:', st.passed + '/' + st.total);
+          "
+
+      - name: 3. Mathematical Equivalence & IEEE-754 ULP Audit
+        run: node gearboxlab_math_equiv.js
+
+      - name: 4. 5-Base-SI Dimensional Consistency Audit (84 Proofs)
+        run: node gearboxlab_dim_audit.js
+
+      - name: 5. Systematic Robustness Laboratory (160-Config Domain Map)
+        run: node gearboxlab_robustness_lab.js
+
+      - name: 6. Connected Engineering Knowledge Graph Sync Audit
+        run: node gearboxlab_knowledge_graph.js
+
+      - name: 7. Independent Experiment Reproducibility & Attribution
+        run: node gearboxlab_repro.js
+
+      - name: 8. Multi-Objective Robust Optimization & Replay Gate
+        run: node gearboxlab_opt_engine.js
+
+      - name: 9. 6-Tier Invariant Fuzzer & Permanent Regressions (1.12M Evals)
+        run: node gearboxlab_fuzzer.js --seed 20261223
+
+  docs-and-static-checks:
+    name: Docs Link Integrity & Syntax Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Local Markdown Links, Doc Symbols & JS Syntax
+        run: node gearboxlab_verify.js --docs-only

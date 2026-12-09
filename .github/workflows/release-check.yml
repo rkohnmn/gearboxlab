@@ -1,0 +1,39 @@
+name: Release Verification & Checksum Gate
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-audit:
+    name: Tag Release Integrity & Determinism Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify Self-Doc Drift Gate & Full Suite
+        run: |
+          node gearboxlab_selfdoc.js --check
+          node gearboxlab_math_equiv.js
+          node gearboxlab_dim_audit.js
+          node gearboxlab_robustness_lab.js
+          node gearboxlab_knowledge_graph.js
+          node gearboxlab_repro.js
+          node gearboxlab_opt_engine.js
+          node gearboxlab_fuzzer.js --seed 20261223
+
+      - name: Generate SHA-256 Artifact Checksums
+        run: |
+          sha256sum gearboxlab.html gearboxlab_selfdoc.md gearboxlab_config_schema.json gearboxlab_knowledge_graph.json gearboxlab_experiment_bundle.json > SHA256SUMS.txt
+          cat SHA256SUMS.txt
