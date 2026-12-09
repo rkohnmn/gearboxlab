@@ -1,199 +1,332 @@
-# GearboxLab V2/V3
+<p align="center">
+  <img src="assets/social-preview.png" alt="GearboxLab social preview featuring a live WebGL 3D cutaway gearbox and 50 microsecond RK4 armature current and piston displacement waveforms" width="100%">
+</p>
+
+<h1 align="center">GearboxLab</h1>
 
 <p align="center">
-  <strong>Interactive 3D Airsoft Gearbox Explainer & Drivetrain Sandbox</strong><br>
-  <em>A research-led experiment in browser-based AI-assisted mechanical visualization and electromechanical simulation.</em>
+  <strong>Zero-build, single-file electromechanical &amp; pneumatic digital twin — pairing a deterministic RK4 ODE solver, 5-base-SI dimensional algebra, ±95% ISO GUM uncertainty propagation, WebGL 3D cutaway CAD, and reproducible Pareto optimization in one standalone HTML workbench.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.0.0-blue.svg" alt="Version 1.0.0">
-  <img src="https://img.shields.io/badge/Architecture-V2%20(M4)%20%2F%20V3%20(AK)-orange.svg" alt="Architecture V2/V3">
-  <img src="https://img.shields.io/badge/Engine-WebGL%20%2F%20Canvas%203D-success.svg" alt="WebGL 3D">
-  <img src="https://img.shields.io/badge/Build-Zero%20Dependencies%20(Single%20HTML)-green.svg" alt="Zero Dependencies">
-  <img src="https://img.shields.io/badge/Deploy-GitHub%20Pages%20Ready-brightgreen.svg" alt="GitHub Pages">
+  <code>Single-File (~500 KB)</code> •
+  <code>Zero Dependencies</code> •
+  <code>RK4 50 μs / 10 μs</code> •
+  <code>5-Base-SI Verified</code> •
+  <code>23/23 Self-Tests</code> •
+  <code>MIT License</code> •
+  <code>v0.27.0</code>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#why-choose-gearboxlab">Why GearboxLab</a> •
+  <a href="#visual-showcase">Showcase</a> •
+  <a href="#interactive-workflows">Workflows</a> •
+  <a href="#annotated-feature-gallery">Gallery</a> •
+  <a href="#architecture-overview">Architecture</a> •
+  <a href="docs/index.md">Docs</a> •
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
 ---
 
-## Live Demo
+## What GearboxLab Is
 
-> **Live Demo:** [rkohnmn.github.io/gearboxlab](https://rkohnmn.github.io/gearboxlab/)
+Most mechanical drivetrain calculators rely on static lookup tables ("M120 spring ≈ 400 FPS") that ignore battery internal resistance sag, armature inductance, back-EMF, spring preload nonlinearity, cylinder-to-barrel volume matching, and Premature Engagement (PME) timing collisions.
 
-GearboxLab is an interactive, browser-based mechanical visualization and electromechanical simulation sandbox for airsoft electric guns (AEGs). It unifies procedural 3D component visualization, a lumped-parameter physical solver, an A/B comparative workbench, virtual oscilloscope motor telemetry, and an automated fitment constraint engine into a single, self-contained HTML application.
+**GearboxLab** replaces static heuristics with a verifiable, browser-native digital twin modeled on Tokyo Marui-spec **V2 (M4/AR-15)** and **V3 (AK/G36)** electric airsoft gearboxes (AEGs)—an accessible, high-speed coupled DC-motor + compressible-gas + intermittent-gear-impact physical system. Everything ships inside a single standalone HTML application ([`gearboxlab.html`](gearboxlab.html)) with **zero build step**, **zero npm dependencies**, and **8 standalone Node.js verification suites**.
 
-**No build step, Node.js installation, or bundler is required**—simply open `index.html` in any modern web browser or deploy directly to GitHub Pages.
+| Audience | What You Can Do Immediately | Start Here |
+| :--- | :--- | :--- |
+| **Simulation & Numerical Engineers** | Inspect a `50 μs / 10 μs` RK4 coupled ODE kernel, 5-base-SI dimensional algebra (`40` units), IEEE-754 ULP proofs, ±95% ISO GUM confidence intervals, and FNV-1a signed `gearboxlab-repro-v1` replay bundles. | [Engineering Reference](docs/engineering-reference.md) · [Simulation & Numerics](docs/simulation-and-numerics.md) |
+| **WebGL & Systems Developers** | Explore a zero-build 16-module single-file architecture, Three.js r128 procedural cutaway CAD with tethered 3D part callouts, `131`-node Knowledge Graph, and `1.12M`-eval fuzzer. | [Architecture](docs/architecture.md) · [Subsystems](docs/subsystems.md) · [Contributing](CONTRIBUTING.md) |
+| **Airsoft Technicians & Builders** | Compare 8-slot V2/V3 builds side by side, catch `-1.8 ms` PME rack collisions before stripping pistons, overlay bench shunt CSVs (`RMSE`, `R²`), and search Pareto-optimal setups. | [Getting Started](docs/getting-started.md) · [User Guide](docs/user-guide.md) |
+
+---
+
+## Why Choose GearboxLab
+
+| Dimension | Static Calculators & Spreadsheets | Heavy Desktop CAE / Simulink Suites | **GearboxLab** |
+| :--- | :--- | :--- | :--- |
+| **Physical Fidelity** | Static rules of thumb; ignores sag, inductance, and return timing | Full 3D FEM/CFD (high setup overhead) | Coupled `50 μs` electromechanical + `10 μs` 1D polytropic RK4 ODEs (`0.0153%` convergence drift) |
+| **Deployment & Cost** | Simple web forms | Installers, toolchains, licenses | **Single `~500 KB` HTML file**; zero build, runs online, via `file://`, or air-gapped offline |
+| **Unit & Math Safety** | Unchecked unit conversions | Tool-dependent | **5-base-SI `Dim` algebra** (`84/84` live proofs) + **`MathKernel`** (`8/8` ULP audits) |
+| **Uncertainty & Calibration** | Single point estimates | Optional add-ons | **±95% ISO GUM CI bars** + **Dual-Trace Bench CSV Oscilloscope** (`RMSE`, `MAE`, `R²`) |
+| **Reproducibility & QA** | Manual screenshots | Complex project archives | **FNV-1a signed `gearboxlab-repro-v1` bundles**, 4-way diff attribution, **`1.12M`-eval fuzzer** |
+
+### Genuine Engineering Differentiators
+
+- **Deterministic & bit-exact:** Every configuration produces a 64-bit FNV-1a `stateHash` that reproduces bit-identically across runs and sandboxes (`6/6` reference presets unchanged from `v17` through `v27`).
+- **Epistemic transparency:** Outputs explicitly separate **Exact Geometric Identities** (`18.72:1` gear ratio, `N × 3.15 mm` stroke), **1D Modeled Physics** (with ±95% CI), and **Heuristic Screening** (shell load index—withholding CIs rather than fabricating them), while refusing invalid steady-state ROF when PME crashes occur.
+- **Code-synchronized Knowledge Graph:** `131` nodes and `325` directed edges trace every displayed output back to physical components, parameters, equations, ODE states, assumptions, limitations, and validation tests (`0` undocumented or disconnected nodes).
+- **Air-gapped & offline-resilient:** If Three.js CDN assets are blocked or offline, GearboxLab degrades the 3D viewport to an offline notice while keeping the RK4 solver, oscilloscope, Pareto optimizer, knowledge graph, and all `23/23` self-tests operational.
 
 ---
 
 ## Visual Showcase
 
-### 1. Interactive 3D Gearbox Rig & Live Telemetry HUD
-
-The core simulation bay features an interactive 3D cutaway mechanism with animated internal gearing, spring compression, and piston cycling. Dynamic 3D leader lines connect each of the eight subassemblies directly to their physical positions in space, paired with a 10-channel live Kinematics and Electromechanics telemetry panel.
-
-![01 - Interactive 3D Gearbox Rig](docs/screenshots/01-overview-3d-rig.png)
-
-*Key Highlights:*
-- **Real-Time Mechanical Stages:** Step through individual firing cycle phases—Stage 1 (0°–45° Inrush & Bevel Mesh), Stage 2 (45°–168° Sector Pickup & Cocking), Stage 3 (140°–210° Tappet Chambering), and Stage 4 (169°–360° Release & Air Slam)—or run continuous 60 FPS simulation.
-- **10-Point Engineering Telemetry:** Real-time calculation of gear reduction ratio, piston linear stroke, cyclic rate of fire (RPS), semi-auto trigger lock time, muzzle velocity, PME timing clearance, peak motor inrush current, average cycle current, shell window stress, and cylinder-to-barrel volumetric ratio.
-- **Epistemic Classification:** Visual badges explicitly distinguish deterministic geometry from approximate electromechanical modeling and heuristic structural stress estimates.
+<p align="center">
+  <img src="assets/hero-3d-studio.png" alt="GearboxLab 3D Studio showing the V2 G&G G2 13.65:1 high-torque cutaway gearbox alongside live ±95% confidence interval delta telemetry and cycle playback controls" width="100%">
+  <br>
+  <em><strong>GearboxLab 3D Studio</strong> running the <code>V2 G&amp;G G2 13.65:1</code> preset against the Stock V2 M4 baseline: real-time WebGL cutaway assembly, ±95% ISO GUM confidence bands, thermal/capacity telemetry, and cycle phase scrubbing.</em>
+</p>
 
 ---
 
-### 2. Dual-Channel A/B Build Comparator
+## Interactive Workflows
 
-Compare two complete gearbox configurations side by side to evaluate performance tradeoffs, component differentials, and electrical margins before turning a screw on a physical build.
+All demonstrations below are recorded directly from the running application in headless Chromium with zero mocked data.
 
-![02 - Dual-Channel A/B Build Comparator](docs/screenshots/02-ab-build-comparator.png)
+### 1. 3D Cutaway Exploration, Exploded View, Load-Path &amp; PME Collision Demo
 
-*Key Highlights:*
-- **Factory Baseline vs. High-Performance DSG:** Evaluate stock Tokyo Marui specifications against extreme aftermarket builds (e.g., Siegetek 8T Dual Sector Gear, Warhead 36k brushless motor, and 11.1V LiPo).
-- **Differential KPI Audit:** Instantaneous delta badges show rate-of-fire gains (+50.2 RPS), trigger response improvements (-73.8 ms lock time), and mechanical safety margins.
-- **8-Subassembly Mapping:** Side-by-side slot configuration covering shell metallurgy, spring rating, piston teeth, cylinder porting, motor winding/TPA, gear reduction, trigger switch/ETU, and battery chemistry.
+Orbit the V2 cutaway assembly, expand components along their assembly axes (`Exploded`), inspect tooth-level stress via the `Load-Path` shader, and trigger the `-1.8 ms` Premature Engagement failure diagnostic with inline SI equations (`Eng` mode).
 
----
+<p align="center">
+  <img src="assets/demo-3d-studio.gif" alt="Demonstration of orbiting the GearboxLab 3D cutaway model, switching to exploded assembly and gears load-path view, and triggering the -1.8 ms PME failure diagnostic in Engineering mode" width="100%">
+</p>
 
-### 3. Virtual Oscilloscope & Parameter Sensitivity Sweeps
+### 2. A/B Drivetrain Comparison, Bench Shunt CSV Overlay &amp; Sensitivity Sweeps
 
-Analyze armature current draw transients, motor counter-electromotive force (CEMF), and piston displacement profiles over time, validated with real-world physical shunt-resistor test data.
+Compare two complete 8-slot hardware builds side by side, inspect real-time delta ribbons (`ΔROF`, `ΔLock`, `ΔFPS`, `ΔPME`), overlay a 16-point shunt-resistor bench CSV onto the Dual-Trace Oscilloscope, and sweep gear ratio, spring rating, and motor TPA curves.
 
-![03 - Virtual Oscilloscope & Sweeps](docs/screenshots/03-oscilloscope-and-sweeps.png)
+<p align="center">
+  <img src="assets/demo-ab-oscilloscope.gif" alt="Demonstration of comparing builds in GearboxLab A/B view, loading the 16-point reference shunt CSV onto the dual-trace oscilloscope, and cycling sensitivity sweep modes" width="100%">
+</p>
 
-*Key Highlights:*
-- **Dual-Trace Oscilloscope:** Correlates mechanical piston displacement (mm) against electrical current draw (A) across milliseconds of cycle time.
-- **Physical Bench CSV Overlay:** Import custom bench oscilloscope CSV captures or load the built-in 16-point digitized shunt-resistor reference profile to compute real-time RMS residuals against the mathematical model.
-- **Parametric Sensitivity Sweeps:** Graph continuous sensitivity curves for Gear Ratio vs. Cyclic Rate (RPS ± 8%), Spring Rating vs. Velocity (FPS), and Motor Torque vs. Lock Time (ms).
+### 3. Multi-Objective Pareto Search, Elasticity Tornado &amp; Live Self-Tests
 
----
+Search constrained design spaces for non-dominated Pareto builds (distinguishing nominal Pareto points from strictly robust `±95% CI` builds), inspect local parameter elasticities, and execute all `23/23` invariant self-tests live in the browser.
 
-### 4. Diagnostic Engineering: Premature Engagement (PME) Failure Challenge
-
-Simulate catastrophic mechanical failure modes, understand the physical root causes, and solve timing collisions using interactive diagnostic challenges.
-
-![04 - Diagnostic PME Collision Challenge](docs/screenshots/04-diagnostic-pme-collision.png)
-
-*Key Highlights:*
-- **Real-Time Fault Simulation:** Demonstrates the consequence of pairing high-speed gearing (13.65:1) and a high-RPM brushless motor with a weak M100 spring and a full-weight 15-tooth piston, resulting in a critical -1.8 ms sector-to-piston teeth collision.
-- **Visual Alert Banners:** Immediate diagnostic feedback alerts the user when the sector gear free-rotation window is shorter than the pneumatic piston forward return time.
-- **Interactive Remediation:** Guided exercises teach builders how to eliminate PME through piston short-stroking, swiss-cheesing for mass reduction, or upgrading to progressive return springs.
+<p align="center">
+  <img src="assets/demo-pareto-constraints.gif" alt="Demonstration of running the Multi-Objective Robust Pareto Search across objective pairs, inspecting sensitivity tornado elasticities, and executing the 23/23 in-browser regression self-test suite" width="100%">
+</p>
 
 ---
 
-### 5. 8-Subassembly Bill of Materials (BOM) & Fitment Engine
+## Annotated Feature Gallery
 
-Inspect complete manufacturing specifications, materials, dimensional tolerances, and automated cross-platform fitment constraint warnings.
+### 1. Interactive 3D Cutaway Workbench &amp; Live ±95% CI Telemetry
 
-![05 - BOM & Fitment Engine](docs/screenshots/05-bom-and-fitment-advisories.png)
+<p align="center">
+  <img src="assets/gallery-01-3d-workbench.png" alt="Annotated screenshot of GearboxLab 3D Studio highlighting the platform/preset rig, 3D cutaway assembly, live ±95% CI delta HUD, and stage/phase playback dock" width="100%">
+</p>
 
-*Key Highlights:*
-- **Searchable Material BOM:** Comprehensive breakdown covering Die-Cast Zamak-5 zinc alloy, C26000 cartridge brass, MIM 4140 steel, CNC 7075-T6 aluminum, and polyacetal components.
-- **3D Viewport Hierarchy:** Isolate or hide individual subassemblies in the 3D viewport directly from the BOM table.
-- **Automated Engineering Constraint Engine:** Real-time validation checks for platform incompatibilities (e.g., V2 long-shaft motors in V3 cages, 11mm vs. 14mm spring guide ears, un-radiused shell window stress concentration, and contact arcing under high-discharge LiPo batteries).
+### 2. Exploded Assembly &amp; V3 Load-Path Mechanical Stress
 
----
+<p align="center">
+  <img src="assets/gallery-02-exploded-loadpath.png" alt="Annotated side-by-side screenshots showing the 90% exploded V2 assembly on the left and the V3 AK caged gearset with Load-Path stress colorization on the right" width="100%">
+</p>
 
-### 6. Architectural Differentiation: Version 3 (AK-74 / G36) Caged Platform
+### 3. Premature Engagement (PME) Detection &amp; Inline SI Equations (`Eng` Mode)
 
-Explore the foundational mechanical and structural design differences between the AR-15 based Version 2 and the AK / G36 based Version 3 airsoft gearbox architectures.
+<p align="center">
+  <img src="assets/gallery-03-pme-diagnostics.png" alt="Annotated screenshot of GearboxLab detecting a -1.8 ms PME collision failure, marking invalid steady-state metrics, displaying Cause-Consequence-Fix guidance, and showing inline SI equations in Eng mode" width="100%">
+</p>
 
-![06 - V3 Caged Architecture](docs/screenshots/06-v3-caged-architecture.png)
+### 4. Dual-Channel A/B Configurator, Virtual Oscilloscope &amp; Bench CSV Validation
 
-*Key Highlights:*
-- **Rigid Motor Cage Architecture:** Visualizes the bolt-on motor cage that locks the short-neck motor to the gearbox shell independently of the weapon's external grip.
-- **Two-Piece Trigger Linkage:** Demonstrates the sliding mechanical trigger block used in AK platforms versus the internal switch trolley of V2 systems.
-- **14mm Wide-Ear Guide & Shell Stress:** Illustrates reinforced top-cover sliding rails and wide-ear spring guide fitment with updated structural load factor estimates.
+<p align="center">
+  <img src="assets/gallery-04-ab-oscilloscope.png" alt="Annotated screenshot of the A/B Drivetrain Workbench comparing Channel A and Channel B across 8 hardware slots, dual-trace piston displacement and current oscilloscope with bench CSV overlay, and sensitivity sweep curves" width="100%">
+</p>
 
----
+### 5. Multi-Objective Pareto Frontier, Causal DAG &amp; Regression Self-Tests
 
-## Architectural Comparison: V2 vs. V3 Gearboxes
+<p align="center">
+  <img src="assets/gallery-05-pareto-and-research.png" alt="Annotated screenshot of the Multi-Objective Pareto Frontier chart, Parameter Dependency Graph DAG, Sensitivity Tornado elasticity chart, and 22/22 passing automated regression self-tests" width="100%">
+</p>
 
-| Design Attribute | Version 2 (M4 / AR Platform) | Version 3 (AK-74 / G36 Platform) | Engineering Tradeoff |
-|---|---|---|---|
-| **Motor Mounting** | Long-neck shaft inside pistol grip | Short-neck shaft in bolted rigid motor cage | V3 maintains consistent pinion-to-bevel gear mesh regardless of grip screw tension or receiver play. |
-| **Trigger Mechanism** | Internal sliding trolley switch / Optical ETU | External two-piece mechanical linkage / V3 ETU | V2 trigger assemblies are enclosed; V3 linkages articulate externally along the gearbox flank. |
-| **Spring Guide Interface** | 11.0 mm cylindrical base with 2 locking lugs | 14.0 mm wide-eared rectangular locking collar | V3 spring guides distribute torsional recoil over a wider rear surface area. |
-| **Nozzle Length** | Typically 21.40 mm standard | Typically 19.70 mm to 20.70 mm standard | Nozzles are platform-specific to ensure airtight hop-up bucking seal. |
-| **Front Window Stress** | Sharp 90° corners susceptible to fatigue fracture | Reinforced radiused geometry and top reinforcement bar | V2 shells benefit significantly from manual radius work when running springs exceeding M120. |
+### 6. Runtime SI Physics Verifier, Conservation Ledger &amp; Parametric Discovery Engine
 
----
+<p align="center">
+  <img src="assets/gallery-06-physics-compiler.png" alt="Annotated screenshot of the 13/13 verified SI Physics Compiler, Conservation Law Ledger showing 0.019% electrical residual and 0.0153% RK4 drift, and the Parametric Discovery and Bisection Engine" width="100%">
+</p>
 
-## Governing Physical Equations & Modeling Scope
+### 7. Verified Solver Benchmarks &amp; 160-Config Adversarial Domain Map
 
-GearboxLab makes a rigorous epistemic distinction between deterministic physical relationships, lumped-parameter electromechanical simulations, and heuristic stress estimates:
-
-### 1. Deterministic Mechanical Relationships
-- **Compound Gear Reduction:**
-  $$\text{Ratio} = \left(\frac{Z_{\text{spur,outer}}}{Z_{\text{bevel,inner}}}\right) \times \left(\frac{Z_{\text{sector,outer}}}{Z_{\text{spur,inner}}}\right)$$
-- **Piston Linear Displacement:**
-  $$\Delta x = N_{\text{teeth}} \times p_{\text{linear}} \quad (p_{\text{linear}} \approx 3.15\text{ mm/tooth})$$
-- **Cylinder to Barrel Volume Ratio:**
-  $$V_{\text{ratio}} = \frac{\pi \cdot r_{\text{cyl}}^2 \cdot L_{\text{effective}}}{\pi \cdot r_{\text{barrel}}^2 \cdot L_{\text{barrel}}}$$
-
-### 2. Lumped-Parameter Electromechanical Approximations
-- **Motor Electrical Transient:**
-  $$V_{\text{batt}} - I(t) \cdot (R_{\text{batt}} + R_{\text{wire}} + R_{\text{motor}}) - K_e \cdot \omega(t) = L \frac{dI}{dt}$$
-- **Cyclic Rate of Fire (RPS):**
-  $$\text{RPS} \approx \frac{\omega_{\text{loaded}}}{2\pi \cdot \text{Ratio}}$$
-- **PME Critical Timing Criterion:**
-  $$t_{\text{return}} < t_{\text{free\_window}} \quad \text{where } t_{\text{free\_window}} = \frac{360^\circ - \theta_{\text{engagement}}}{360^\circ \cdot \text{RPS}}$$
-
-### 3. Heuristic Structural Calculations
-- **Shell Window Load Factor:** Evaluates cyclic impact force derived from spring potential energy and piston mass against the tensile yield strength of Zamak-5 ($330\text{ MPa}$) or 7075-T6 ($572\text{ MPa}$).
+<p align="center">
+  <img src="assets/benchmark-pareto-and-waveforms.png" alt="Live verified RK4 motor current waveforms including 85A brushless clamp, 3-objective Pareto frontier projection, and 160-build adversarial robustness domain map with 0 numerical failures" width="100%">
+  <br>
+  <em>Live outputs generated directly from <code>gearboxlab.html</code> (v27): (A) 50 μs RK4 motor current traces including 85 A brushless ESC current clamping, (B) 2D projection of the 3-objective Pareto frontier (14 Pareto / 11 strictly robust ±95% CI), and (C) 160-build adversarial robustness domain map (0 numerical failures).</em>
+</p>
 
 ---
 
-## Technology Stack & Zero-Build Design
+## Engineering Capabilities
 
-- **Core Technologies:** HTML5, Vanilla JavaScript (ES6+), Vanilla CSS3
-- **3D Graphics:** Canvas 2D projection and procedural WebGL rendering pipeline
-- **Audio Synthesizer:** Web Audio API generating dynamic motor winding, gear whir, piston slam, and mechanical cycle acoustic signatures
-- **Data Formats:** JSON build export/import, CSV bench test profile import/export, and DOM PNG snapshot generation
-- **Dependencies:** **Zero external dependencies or CDN links required.** The entire application is self-contained in `index.html`.
+| Subsystem | What It Actually Implements | Verification Evidence |
+| :--- | :--- | :--- |
+| **Coupled RK4 Digital Twin (`Solver`)** | `50 μs` electromechanical + `10 μs` polytropic pneumatic (`n = 1.38`) fixed-step RK4 integrator, ISO GUM ±95% CI propagation, and `13`-check runtime physics verifier. | `0.879 ms` avg uncached full solve; `0.080 ms` fast solve (`11×` speedup). |
+| **Canonical Math (`MathKernel`)** | `13` frozen IEEE-754 primitives (exact rational gear ratios, factored difference of squares, endpoint-exact `lerp`, `springEnergy`, `batteryOpVoltage`). | `8/8` static duplicate-free audit; `8/8` ULP equivalence tests. |
+| **Dimensional Algebra (`Dim`)** | 5-base-SI dimensional checker (`40` registered units) blocking incompatible additions, comparisons, and fractional exponents; auto-converts CSV (`s/mA/cm → ms/A/mm`). | `9/9` dimensional audit checks; `84/84` live SI proofs across 6 presets. |
+| **3D Cutaway CAD Viewport (`Gearbox3DStage`)** | Procedural Three.js r128 cutaway gearbox with 168-segment instanced helical spring, tethered 3D part callouts, Load-Path overlay, and offline fallback when `THREE` is absent. | Full `23/23` offline boot verified without `THREE`. |
+| **Bench Oscilloscope Validation** | Parses real-world motor current / displacement CSV traces with unit-aware header parsing, reporting `RMSE (A)`, `MAE (A)`, and `R²`. | Verified on built-in `SAMPLE_BENCH_CSV` + `50,000` fuzzed CSV inputs. |
+| **Multi-Objective Robust Optimizer (`OptEngine`)** | Seeded Pareto frontier search across competing objectives (`ROF`, `steadyCurrentA`, `lockTimeMs`) with ±95% CI worst-case robustness filtering and strict constraint validation (`minFps`, `maxFps`, `minEnergyJ`, `maxEnergyJ`, `minPmeMs`, `maxSteadyCurrentA`, `maxShellLoadPct`). | `14/14` Pareto solutions bit-exact on full-precision replay (`runHash=88288239F0BCFDB7`). |
+| **Experiment Reproducibility (`Repro`)** | Captures all 9 provenance domains (including custom `LabKernel` parts) into FNV-1a signed JSON bundles with 4-way root-cause diff attribution (`CHANGED_INPUTS`, `CHANGED_MODEL`, `NUMERICAL_BEHAVIOR`, `EXECUTION_ENVIRONMENT`). | `6/6` cross-sandbox reproducibility &amp; tamper-rejection checks. |
+| **Connected Knowledge Graph (`KnowledgeGraph`)** | Live graph linking `8` components, `28` parameters, `27` equations, `8` states, `12` outputs, `14` constraints, `23` tests, `6` assumptions, and `5` limitations. | `8/8` code-to-graph sync checks; `0` undocumented or disconnected nodes. |
+| **Plugin &amp; Extension Kernel (`LabKernel`)** | Runtime custom part registration (`registerPart`), multi-fidelity model comparator (`registerModel`, `compareModels`), multi-hop schema migrations (`v1 → v2`), and diagnostic event bus (`on`, `emit`, `getLastErrors`). | Verified by `TEST-21` and `TEST-22` (including cache invalidation &amp; clean replay). |
 
 ---
 
-## Quick Start & Deployment
+## Quick Start
 
-### Run Locally
-
-Because GearboxLab has zero external build dependencies, you can run it immediately with any static file server:
+### Launch in Browser (Zero Build)
 
 ```bash
-# Clone the repository
 git clone https://github.com/rkohnmn/gearboxlab.git
 cd gearboxlab
-
-# Start a local web server (Python 3)
-python -m http.server 8080
-
-# Open in your browser
-# Navigate to http://localhost:8080/
 ```
 
-### Publish to GitHub Pages
+Open [`gearboxlab.html`](gearboxlab.html) directly in any modern Chromium, Firefox, or Safari browser — or serve locally:
 
-1. Push this repository to GitHub.
-2. In your repository settings, navigate to **Settings → Pages**.
-3. Under **Build and deployment → Branch**, select `main` (or `master`) and `/ (root)`, then click **Save**.
-4. GitHub Pages will build and deploy the application within seconds.
-5. Update the live demo link at the top of this `README.md` with your published URL.
+```bash
+python3 -m http.server 8000    # Windows: python -m http.server 8000
+# Visit http://localhost:8000/gearboxlab.html
+```
+
+> **Offline / Air-Gapped Note:** The 3D viewport loads Three.js r128 from `cdnjs.cloudflare.com`. If offline or behind a firewall, GearboxLab automatically degrades the 3D viewport to an offline notice while keeping the RK4 solver, oscilloscope, optimizer, knowledge graph, and research workbench 100% operational.
+
+### Run the Full Verification Suite (Node.js ≥ 18, Zero Dependencies)
+
+```bash
+node gearboxlab_verify.js                  # Unified gate: all 8 suites + offline boot + doc/symbol checks
+# Or run focused checks:
+node gearboxlab_verify.js --quick          # Fast gate (~12s, skips 1.12M-eval fuzzer)
+node gearboxlab_selfdoc.js --check         # 23/23 built-in self-tests + doc/schema drift gate
+node gearboxlab_math_equiv.js              # MathKernel static audit + IEEE-754 ULP proofs
+node gearboxlab_dim_audit.js               # 5-base-SI dimensional audit (84 live proofs)
+node gearboxlab_robustness_lab.js          # 160-config adversarial operating domain map
+node gearboxlab_knowledge_graph.js         # 131-node KG sync & negative-injection audit
+node gearboxlab_repro.js                   # Cross-sandbox replay & 4-way root-cause attribution
+node gearboxlab_opt_engine.js              # Multi-objective Pareto & independent replay gate
+node gearboxlab_fuzzer.js --seed 20261223  # 1,122,536-eval 6-tier invariant fuzzer (~6.0 s)
+```
 
 ---
 
-## Authorship & AI Attribution
+## Architecture Overview
 
-- **Robbie Kohn:** Project direction, physical research into airsoft gearbox mechanics, formulation and interpretation of governing equations, physical assumptions, and experimental design.
-- **Argon 4:** All procedural 3D modeling, component geometry, mechanical rigging, cycle animations, and interactive visual simulation code.
-- **Third-Party Citations & Reference Data:** Primary engineering references, JVAN compound gear tooth counts, spring Hooke force constants, and shunt oscilloscope telemetry sources are cataloged in detail in Section 04 of the application.
+GearboxLab is organized into **16 exported JavaScript modules** (`window.AirsoftLab`) plus the internal UI `Controller` inside [`gearboxlab.html`](gearboxlab.html), grouped into four architectural layers:
+
+```mermaid
+flowchart TB
+  subgraph Foundation["Layer 1: Mathematical & Physical Kernel"]
+    MK["MathKernel (13 IEEE-754 primitives)"]
+    DIM["Dim (5-base-SI algebra, 40 units)"]
+    CAT["Catalog & Compatibility (V2/V3, 8 slots)"]
+    SOL["Solver (50us Elec + 10us Pneu RK4, GUM CI, LRU Cache)"]
+  end
+
+  subgraph Intelligence["Layer 2: Verification, Provenance & Optimization"]
+    KG["KnowledgeGraph (131 nodes, 325 edges)"]
+    SD["SelfDoc (Live Markdown & JSON Schema)"]
+    REP["Repro (Signed Bundles & 4-Way Attribution)"]
+    OPT["OptEngine (Pareto + ±95% CI Robustness)"]
+    DISC["Discovery & Research (23 Self-Tests)"]
+  end
+
+  subgraph Extension["Layer 3: Plugin & Extension Kernel"]
+    LK["LabKernel (Parts, Models, Migrations, Event Bus)"]
+  end
+
+  subgraph UI["Layer 4: Interactive Workbench"]
+    ST["Store & Controller (A/B Diff, Telemetry, Audit)"]
+    CH["Charts (Oscilloscope, Sweeps, Pareto Canvas)"]
+    CAD["Gearbox3DStage (Three.js r128 + Offline Fallback)"]
+  end
+
+  MK --> SOL
+  DIM --> SOL
+  CAT --> SOL
+  SOL --> KG & SD & REP & OPT & DISC
+  LK --> CAT & SOL & REP
+  SOL --> ST --> CH & CAD
+```
+
+See [docs/architecture.md](docs/architecture.md) for all 7 architecture diagrams and [docs/subsystems.md](docs/subsystems.md) for exact source line ranges and exported symbols of every module.
 
 ---
 
-## Educational Disclaimer
+## Programmatic Console &amp; Node.js Examples
 
-GearboxLab is an **educational visualization and engineering exploration tool**, not a validated CAD system or certified finite-element analysis suite. Component geometries, rate of fire predictions, current inrush curves, and structural load metrics are simplified analytical approximations intended for conceptual learning. Always verify quantitative specifications against primary manufacturer data and physical testing before modifying high-energy mechanical equipment.
+### 1. Register a Prototype Spring and Replay Reproducibly
+
+```javascript
+const { Catalog, LabKernel, Repro } = window.AirsoftLab;
+
+// Register a custom prototype M140 spring at runtime
+LabKernel.registerPart('spring', {
+  id: 'proto_m140_ti', name: 'Prototype M140 Titanium', shortName: 'Proto M140',
+  manufacturer: 'Lab', partNumber: 'LAB-140', compat: ['V2'],
+  ratingMetric: 140, preloadN: 76, fullCompressedN: 168, coils: 15,
+  guideBearing: true, sourceUrl: 'local', fitmentWarnings: [], notes: 'Prototype'
+});
+
+const cfg = { ...Catalog.PRESET_BUILDS.v2_stock_m4, slots: { ...Catalog.PRESET_BUILDS.v2_stock_m4.slots, spring: 'proto_m140_ti' } };
+const bundle = Repro.captureExperiment({ config: cfg, name: 'Proto M140 Trial' });
+// bundle.customParts preserves the prototype definition for clean-session replay
+const replay = Repro.replayExperiment(bundle);
+console.log(replay.comparison.status); // "BIT_EXACT_MATCH"
+```
+
+### 2. Run a Constrained Multi-Objective Pareto Search
+
+```javascript
+const { OptEngine } = window.AirsoftLab;
+const run = OptEngine.optimize({
+  gbType: 'V2',
+  budget: 160,
+  seed: 20261209,
+  constraints: { minPmeMs: 2.0, maxEnergyJ: 1.14, maxFps: 350, maxSteadyCurrentA: 35 }
+});
+console.log(`${run.paretoCount} Pareto builds (${run.robustCount} strictly robust ±95% CI)`);
+```
 
 ---
 
-## License
+## Supported Configurations &amp; Known Limitations
 
-This project is made available for educational and non-commercial research purposes. Refer to the repository license configuration for reuse permissions.
+- **Supported Platforms:** Tokyo Marui-spec **V2** (M4/AR-15) and **V3** (AK/G36) AEG gearboxes across 8 component slots (`shell`, `spring`, `piston`, `cylinder`, `motor`, `gears`, `etu`, `battery`), 6 validated reference presets, and custom runtime parts via `LabKernel.registerPart`.
+- **Known Limitations (Transparent Disclosure):**
+  1. **1D lumped-parameter pneumatics:** Models cylinder compression and barrel acceleration as a 1D polytropic process (`n = 1.38`); does not model 2D/3D nozzle turbulence, hop-up bucking spin dynamics, or supersonic choking.
+  2. **Single-threaded RK4 scratch buffers:** `_eK1.._pK4` `Float64Array` buffers are non-reentrant (isolated to single-threaded execution until moved into Web Workers).
+  3. **Limited empirical bench corpus:** Ships with one built-in oscilloscope trace (`SAMPLE_BENCH_CSV`); broader multi-build empirical calibration data is a top community priority.
+  4. **Browser DOM tests &amp; HTML escaping:** Automated CI suites run in Node.js VM sandboxes; Playwright CI smoke checks and universal `escHtml()` sanitization across `46` `innerHTML` paths are tracked as P1 items in [ROADMAP.md](ROADMAP.md).
+
+Full details: [docs/known-limitations.md](docs/known-limitations.md).
+
+---
+
+## Documentation Index
+
+Start at the **[Documentation Hub](docs/index.md)** or jump directly to any guide:
+
+| Document | Purpose |
+| :--- | :--- |
+| [docs/getting-started.md](docs/getting-started.md) | Installation, browser launch, offline mode, and CLI verification |
+| [docs/user-guide.md](docs/user-guide.md) | Walkthrough of presets, oscilloscope, bench CSV import, A/B diff, and Pareto explorer |
+| [docs/architecture.md](docs/architecture.md) | 7 Mermaid diagrams covering architecture, simulation flow, data flow, 3D pipeline, and testing |
+| [docs/subsystems.md](docs/subsystems.md) | Module-by-module guide to all 16 exported namespaces with exact line numbers |
+| [docs/engineering-reference.md](docs/engineering-reference.md) | Complete equation reference (14 SI equations + 13 `MathKernel` primitives, domains, tests) |
+| [docs/simulation-and-numerics.md](docs/simulation-and-numerics.md) | RK4 integration, convergence analysis, IEEE-754 arithmetic, and stability |
+| [docs/dimensional-analysis.md](docs/dimensional-analysis.md) | 5-base-SI unit algebra, catalog unit conventions, and import/export boundaries |
+| [docs/configuration-and-constraints.md](docs/configuration-and-constraints.md) | JSON configuration schema, 13 runtime physics constraints, and invariants |
+| [docs/testing-and-benchmarks.md](docs/testing-and-benchmarks.md) | Unified verification runner, all 8 harnesses, fuzzing tiers, and benchmarks |
+| [docs/known-limitations.md](docs/known-limitations.md) | Physical, numerical, architectural, and UI/security boundaries |
+| [docs/troubleshooting-and-faq.md](docs/troubleshooting-and-faq.md) | Common issues, cache behavior, offline mode, and engineering FAQ |
+| [gearboxlab_selfdoc.md](gearboxlab_selfdoc.md) | Auto-generated live API &amp; benchmark reference (CI drift-checked) |
+| [docs/archaeology-report.md](docs/archaeology-report.md) | Architectural archaeology excavation (`v4 → v21`) |
+| [docs/releasing.md](docs/releasing.md) | SemVer policy, `v*` tag conventions, pre-release checklist, and rollback procedure |
+
+---
+
+## Contributing, Release Status &amp; License
+
+- **Want to Contribute?** See [CONTRIBUTING.md](CONTRIBUTING.md) (includes a contribution guide by skillset—from bench CSV datasets and `LabKernel` physics plugins to UI sanitization) and open priorities in [ROADMAP.md](ROADMAP.md).
+- **Community &amp; Support:** [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [SUPPORT.md](SUPPORT.md), [SECURITY.md](SECURITY.md), and [.github/DISCUSSION_GUIDELINES.md](.github/DISCUSSION_GUIDELINES.md).
+- **Releases &amp; History:** [CHANGELOG.md](CHANGELOG.md), [docs/releasing.md](docs/releasing.md), [docs/release-notes-v27.md](docs/release-notes-v27.md), and [docs/github-release-draft-v0.27.0.md](docs/github-release-draft-v0.27.0.md).
+- **License:** Licensed under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+Research, governing equations, and experimental design by **Robbie Kohn**; original procedural 3D modeling concept and rigging by **Argon 4**. Built on classical DC motor electromechanical theory, 1D polytropic gas dynamics, ISO/IEC Guide 98-3 (GUM) uncertainty propagation, and [Three.js r128](https://threejs.org/) for WebGL CAD visualization.
