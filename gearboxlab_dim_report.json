@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-09T17:13:57.998Z",
+  "version": "v19-dimensional-framework",
+  "summary": {
+    "dimensionalAuditPassed": "9/9",
+    "appSelfTestsPassed": "23/23",
+    "registeredUnits": 40,
+    "catalogAudit": {
+      "totalNumericFields": 30,
+      "explicitUnitFields": 26,
+      "dimensionlessOrCountFields": 4,
+      "ambiguousFields": []
+    }
+  },
+  "tests": [
+    {
+      "category": "INCOMPATIBLE_OPS",
+      "id": "DIM-01",
+      "name": "Reject incompatible addition (V + A, m + s, J + W, N + Pa)",
+      "pass": true,
+      "detail": "4/4 invalid additions/subtractions rejected with DimensionalError"
+    },
+    {
+      "category": "INCOMPATIBLE_OPS",
+      "id": "DIM-02",
+      "name": "Reject incompatible comparisons & cross-dimension conversions",
+      "pass": true,
+      "detail": "4/4 cross-dimension comparisons & conversions rejected"
+    },
+    {
+      "category": "CONVERSION_FACTORS",
+      "id": "DIM-03",
+      "name": "Exact SI scale factors for all subsystem conversions",
+      "pass": true,
+      "detail": "8/8 conversion factors & mixed-prefix SI addition exact"
+    },
+    {
+      "category": "EXPONENTS",
+      "id": "DIM-04",
+      "name": "Reject odd-exponent sqrt and fractional exponents on dimensioned quantities",
+      "pass": true,
+      "detail": "4/4 invalid exponents blocked; dimensionless polytropic & sqrt(J/kg)=m/s verified"
+    },
+    {
+      "category": "PHYSICS_EQUATIONS",
+      "id": "DIM-05",
+      "name": "Verify all 14 governing equations across all 6 preset builds (84 live proofs)",
+      "pass": true,
+      "detail": "84/84 live SI dimensional proofs passed across 6 presets"
+    },
+    {
+      "category": "SUBSYSTEM_CONSISTENCY",
+      "id": "DIM-06",
+      "name": "Verify cross-subsystem unit consistency (digitalTwin, fps, mN·m/A, mΩ, mN·s)",
+      "pass": true,
+      "detail": "keMnma=4.3536 mN·m/A; fpsActual=294 FPS matches Dim.fromSI; impulse/momentum aligned"
+    },
+    {
+      "category": "CATALOG_UNITS",
+      "id": "DIM-07",
+      "name": "Audit every numeric field in PARTS_CATALOG for explicit unit suffixes or dimensionless classification",
+      "pass": true,
+      "detail": "30 distinct numeric catalog fields audited (26 explicit unit suffix, 4 dimensionless/count, 0 ambiguous)"
+    },
+    {
+      "category": "IMPORT_EXPORT",
+      "id": "DIM-08",
+      "name": "CSV import boundary converts s->ms, mA->A, cm/m->mm identically to native ms/A/mm",
+      "pass": true,
+      "detail": "s/mA/cm -> ms/A/mm boundary conversion bit-identical; headerless seconds warning triggered"
+    },
+    {
+      "category": "IMPORT_EXPORT",
+      "id": "DIM-09",
+      "name": "JSON experiment manifest exports explicit unitRegistry for every physical metric",
+      "pass": true,
+      "detail": "19 exported metrics explicitly bound to verified SI units"
+    }
+  ],
+  "appSelfTests": {
+    "passed": 23,
+    "total": 23,
+    "durationMs": 2972.8
+  }
+}

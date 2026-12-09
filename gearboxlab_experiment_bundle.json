@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "gearboxlab-repro-v1",
+  "experimentName": "V2 Stock M4 Reference Bench Experiment",
+  "initialConfiguration": {
+    "config": {
+      "id": "v2_stock_m4",
+      "label": "TM V2 Stock M4A1 Baseline (18.72:1)",
+      "gbType": "V2",
+      "slots": {
+        "shell": "v2_zamak_stock",
+        "spring": "m100_v2_stock",
+        "piston": "stock_poly_15t",
+        "cylinder": "brass_34_port",
+        "motor": "v2_18k_ferrite_long",
+        "gears": "tm_18_72_stock",
+        "etu": "v2_mech_contacts",
+        "battery": "lipo_74v_stick"
+      }
+    },
+    "configHash": "D7E8672078748689"
+  },
+  "modelVersion": {
+    "solverVersion": "3.0.0-RK4-TWIN",
+    "mathKernelHash": "DF08F668CC282B9B",
+    "dimUnitsCount": 40
+  },
+  "simulationParameters": {
+    "fastMode": false,
+    "dtElecS": 0.00005,
+    "dtPneuS": 0.00001,
+    "polyExponentN": 1.38,
+    "pAtmPa": 101325
+  },
+  "inputDatasets": {
+    "benchCsv": "# Reference Shunt Telemetry (18:1 + Ferrite 7.4V)\ntime_ms,current_a,piston_mm\n0.0,2.2,0.0\n3.5,46.5,2.8\n7.0,26.0,7.2\n10.5,21.5,12.5\n14.0,22.8,18.2\n17.5,24.2,24.1\n21.0,26.1,30.4\n24.5,28.4,36.8\n28.0,30.5,42.5\n31.5,32.1,47.1\n35.0,4.8,31.0\n38.5,3.2,11.5\n42.0,2.5,0.0\n49.0,2.3,0.0\n56.0,2.2,0.0\n62.0,2.2,0.0",
+    "benchCsvHash": "A65389C521AD5373"
+  },
+  "randomSeeds": {
+    "prngSeed": 20261209,
+    "stochasticMode": "SEEDED_PRNG"
+  },
+  "numericalSettings": {
+    "ieee754Float64": true,
+    "integrator": "RK4_FIXED_STEP",
+    "roundingPolicy": "CANONICAL_MATHKERNEL",
+    "probeRational1872": 18.72,
+    "probeTranscendental": 7192771.375468071
+  },
+  "environmentalDependencies": {
+    "userAgent": "node-repro-origin-A",
+    "endianness": "LE",
+    "float64PrecisionBits": 53,
+    "timezoneOffsetMin": 300
+  },
+  "generatedOutputs": {
+    "stateHash": "6A99A64455740A16",
+    "fpsActual": 294,
+    "rofRps": 12.5,
+    "lockTimeMs": 78.6,
+    "muzzleEnergyJ": 1,
+    "pmeMarginMs": 28.8,
+    "peakCurrentA": 47.5,
+    "steadyCurrentA": 9.2,
+    "digitalTwin": {
+      "keMnma": 4.3536,
+      "ktMnma": 4.3536,
+      "peakForceN": 86,
+      "strokeMm": 47.25,
+      "vActualMs": 89.602,
+      "keNmA": 4.3536,
+      "ktNmA": 4.3536,
+      "rTotMohm": 149,
+      "peakPressureBar": 4.17,
+      "barrelTransitMs": 9.39,
+      "spinUpMs": 20.65,
+      "eBatCycleJ": 5.686,
+      "eJouleCycleJ": 1.161,
+      "eCoreCycleJ": 1.127,
+      "eGearLossJ": 0.374,
+      "eSpringWorkJ": 3.023,
+      "eSpringAnalyticalJ": 3.024,
+      "dEStoredC3": 0.0004,
+      "elecEnergyResidualPct": 0.019,
+      "virtualWorkResidualPct": -0.043,
+      "bbImpulseMns": 22.395,
+      "bbMomentumMns": 22.401,
+      "bbMomentumResidualPct": -0.027,
+      "ePistonImpactJ": 0.311,
+      "eFrictionOringJ": 1.406,
+      "eFrictionHopJ": 0.024,
+      "eGasExhaustAndNozzleLossJ": 0.28,
+      "pneuEnergyResidualPct": 0,
+      "ballisticEffPct": 33.2,
+      "rk4ConvergencePct": 0.0153,
+      "peakPowerW": 123.5,
+      "meanPowerW": 71,
+      "crestFactor": 1.61,
+      "dutyCyclePct": 48.3,
+      "wallToBbEffPct": 17.7,
+      "peakPistonVelMs": 9.79,
+      "pistonImpactVelMs": 5.79,
+      "motorStalled": false,
+      "wSpringPneuJ": 3.024,
+      "wPistonOnGasJ": 1.308,
+      "configHash": "D7E8672078748689",
+      "stateHash": "6A99A64455740A16"
+    },
+    "benchDiagnostics": {
+      "rmsCurrentErrorA": 12.74,
+      "maeCurrentErrorA": 11.06,
+      "r2Current": 0.162,
+      "durationMs": 62
+    }
+  },
+  "validationStatus": {
+    "physicsCompilerPassed": 13,
+    "physicsCompilerTotal": 13,
+    "dimEquationsPassed": 14,
+    "dimEquationsTotal": 14,
+    "epistemicStatus": "VERIFIED"
+  },
+  "capturedAt": "2026-12-09T17:14:05.983Z",
+  "bundleHash": "FCD039F5597EDDA3"
+}

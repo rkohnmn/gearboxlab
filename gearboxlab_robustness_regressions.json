@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ROB-REG-01",
+    "name": "PME hazard is PHYSICALLY_UNSTABLE, NOT NUMERICALLY_UNSTABLE",
+    "preset": "v2_pme_hazard",
+    "expectedRegion": "PHYSICALLY_UNSTABLE",
+    "maxNumDriftPct": 1
+  },
+  {
+    "id": "ROB-REG-02",
+    "name": "Extreme M170+high-Rbat stall is PHYSICALLY_UNSTABLE, NOT NUMERICALLY_UNSTABLE",
+    "preset": "v2_stock_m4",
+    "spec": {
+      "springScale": 2.2,
+      "rBatScale": 3
+    },
+    "expectedRegion": "PHYSICALLY_UNSTABLE",
+    "maxNumDriftPct": 1
+  },
+  {
+    "id": "ROB-REG-03",
+    "name": "Stock M4 V2 is STABLE_NOMINAL with <0.5% dt-refinement drift",
+    "preset": "v2_stock_m4",
+    "expectedRegion": "STABLE_NOMINAL",
+    "maxNumDriftPct": 0.5
+  },
+  {
+    "id": "ROB-REG-04",
+    "name": "Slow near-stall cycle preserves conservation residuals <2%",
+    "preset": "v2_stock_m4",
+    "spec": {
+      "springScale": 1.55,
+      "rBatScale": 2
+    },
+    "expectedNotNumerical": true,
+    "maxNumDriftPct": 1.5
+  }
+]

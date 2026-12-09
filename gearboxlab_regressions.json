@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "totalHistoricalRuns": 27,
+  "cases": [
+    {
+      "hash": "c721829ca691",
+      "discoveredAt": "2026-12-09T00:13:44.276Z",
+      "category": "extreme",
+      "invariant": "INV-TRACE-FINITE",
+      "message": "Non-finite trace point: {\"tMs\":2.2,\"pistonMm\":0,\"secondaryVal\":null}",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "noLoadCurrentA": null
+        }
+      }
+    },
+    {
+      "hash": "bedadf564f82",
+      "discoveredAt": "2026-12-09T00:13:44.291Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-FINITE",
+      "message": "Non-finite output shellSafetyFactor=NaN",
+      "minimalInput": {
+        "slot": "piston",
+        "overrides": {}
+      }
+    },
+    {
+      "hash": "53bf1014c69b",
+      "discoveredAt": "2026-12-09T00:13:44.300Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-FINITE",
+      "message": "Non-finite output armatureTempRise100ShotsC=NaN",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {}
+      }
+    },
+    {
+      "hash": "2c74efe77bba",
+      "discoveredAt": "2026-12-09T00:13:44.337Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-POSITIVE-TIME",
+      "message": "Non-positive timing: rof=12.5, cyc=80.1, ret=0",
+      "minimalInput": {
+        "slot": "piston",
+        "overrides": {
+          "massG": 0.009045
+        }
+      }
+    },
+    {
+      "hash": "2ed4937a3814",
+      "discoveredAt": "2026-12-09T00:13:44.393Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-POSITIVE-TIME",
+      "message": "Non-positive timing: rof=83.3, cyc=12, ret=0",
+      "minimalInput": {
+        "slot": "spring",
+        "overrides": {
+          "fullCompressedN": 244300000
+        }
+      }
+    },
+    {
+      "hash": "9f76c051bd2f",
+      "discoveredAt": "2026-12-09T00:13:44.437Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-POSITIVE-TIME",
+      "message": "Non-positive timing: rof=14.5, cyc=68.9, ret=0",
+      "minimalInput": {
+        "slot": "piston",
+        "overrides": {
+          "teethEngaged": 0.000001
+        }
+      }
+    },
+    {
+      "hash": "6f4619408e7c",
+      "discoveredAt": "2026-12-09T00:13:44.523Z",
+      "category": "extreme",
+      "invariant": "INV-EXTREME-NO-THROW",
+      "message": "Threw on extreme params: Cannot read properties of null (reading 'toFixed')",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "noLoadCurrentA": null,
+          "freeRpm11v": 5648
+        }
+      }
+    },
+    {
+      "hash": "c961def137b6",
+      "discoveredAt": "2026-12-09T00:13:44.528Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-FINITE",
+      "message": "Non-finite output armatureTempRise100ShotsC=NaN",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "armatureResistanceOhm": "bad"
+        }
+      }
+    },
+    {
+      "hash": "0aa06e5485a2",
+      "discoveredAt": "2026-12-09T00:13:44.535Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-FINITE",
+      "message": "Non-finite output lockTimeMs=NaN",
+      "minimalInput": {
+        "slot": "etu",
+        "overrides": {}
+      }
+    },
+    {
+      "hash": "214e865aa6e0",
+      "discoveredAt": "2026-12-09T00:13:44.568Z",
+      "category": "extreme",
+      "invariant": "INV-LAW-ELEC-CLOSURE",
+      "message": "Electrical energy residual -332231969240.548% > 1.0%",
+      "minimalInput": {
+        "slot": "spring",
+        "overrides": {
+          "fullCompressedN": -158.4
+        }
+      }
+    },
+    {
+      "hash": "bedfbf805361",
+      "discoveredAt": "2026-12-09T00:13:44.579Z",
+      "category": "extreme",
+      "invariant": "INV-LAW-ELEC-CLOSURE",
+      "message": "Electrical energy residual -8.789107852873624e+53% > 1.0%",
+      "minimalInput": {
+        "slot": "etu",
+        "overrides": {
+          "switchResistanceOhm": 244300000
+        }
+      }
+    },
+    {
+      "hash": "79183f7b80df",
+      "discoveredAt": "2026-12-09T00:13:44.639Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-POSITIVE-TIME",
+      "message": "Non-positive timing: rof=14.5, cyc=68.9, ret=0",
+      "minimalInput": {
+        "slot": "gears",
+        "overrides": {
+          "sectorTeeth": 0.000001
+        }
+      }
+    },
+    {
+      "hash": "5a66ba33d64b",
+      "discoveredAt": "2026-12-09T00:13:44.658Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-POSITIVE-TIME",
+      "message": "Non-positive timing: rof=14.5, cyc=68.9, ret=0",
+      "minimalInput": {
+        "slot": "piston",
+        "overrides": {
+          "teethEngaged": 0
+        }
+      }
+    },
+    {
+      "hash": "b382bf59ad8e",
+      "discoveredAt": "2026-12-09T00:13:44.708Z",
+      "category": "extreme",
+      "invariant": "INV-PHYS-FINITE",
+      "message": "Non-finite output lockTimeMs=-Infinity",
+      "minimalInput": {
+        "slot": "piston",
+        "overrides": {
+          "massG": 244300000,
+          "teethEngaged": null
+        }
+      }
+    },
+    {
+      "hash": "864d541de9e5",
+      "discoveredAt": "2026-12-09T00:13:44.734Z",
+      "category": "extreme",
+      "invariant": "INV-EXTREME-NO-THROW",
+      "message": "Threw on extreme params: bestE.currentA.toFixed is not a function",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "noLoadCurrentA": "bad"
+        }
+      }
+    },
+    {
+      "hash": "27a45b3f29cd",
+      "discoveredAt": "2026-12-09T00:14:23.774Z",
+      "category": "extreme",
+      "invariant": "INV-LAW-ELEC-CLOSURE",
+      "message": "Electrical energy residual 12.726% > 1.0%",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "freeRpm11v": 9023
+        }
+      }
+    },
+    {
+      "hash": "be687ba00fcd",
+      "discoveredAt": "2026-12-09T00:14:24.060Z",
+      "category": "extreme",
+      "invariant": "INV-LAW-ELEC-CLOSURE",
+      "message": "Electrical energy residual 12.726% > 1.0%",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "freeRpm11v": 8798
+        }
+      }
+    },
+    {
+      "hash": "bb63e4a0a2ed",
+      "discoveredAt": "2026-12-09T00:14:24.118Z",
+      "category": "extreme",
+      "invariant": "INV-LAW-ELEC-CLOSURE",
+      "message": "Electrical energy residual 20.745% > 1.0%",
+      "minimalInput": {
+        "slot": "etu",
+        "overrides": {
+          "switchResistanceOhm": 244.3
+        }
+      }
+    },
+    {
+      "hash": "804da924d484",
+      "discoveredAt": "2026-12-09T00:14:40.328Z",
+      "category": "extreme",
+      "invariant": "INV-EXTREME-NO-THROW",
+      "message": "Threw on extreme params: (spring.preloadN + ((spring.fullCompressedN - spring.preloadN) * (core.effTeeth / 15))).toFixed is not a function",
+      "minimalInput": {
+        "slot": "spring",
+        "overrides": {
+          "preloadN": "bad"
+        }
+      }
+    },
+    {
+      "hash": "606a2403757f",
+      "discoveredAt": "2026-12-09T00:27:47.897Z",
+      "category": "physics",
+      "invariant": "INV-STALL-EPISTEMIC",
+      "message": "In-catalog V2 ferrite 7.4V + M150 + 13:1 + mech trolley stalls motor; must report 0 RPS & INVALID",
+      "minimalInput": {
+        "shell": "v2_tm_standard",
+        "spring": "m150_heavy",
+        "piston": "shs_14t_full_steel",
+        "cylinder": "stock_ported_300_025",
+        "motor": "v2_18k_ferrite_long",
+        "gears": "shs_13_1_speed",
+        "etu": "v2_mech_trolley",
+        "battery": "lipo_74v_stick"
+      }
+    },
+    {
+      "hash": "b849a7f67586",
+      "discoveredAt": "2026-12-09T00:27:47.897Z",
+      "category": "csv",
+      "invariant": "INV-CSV-EMPTY-COL3",
+      "message": "Trailing comma in CSV must not parse empty 3rd column as 0.0mm piston position",
+      "minimalInput": "time_ms,current_a,piston_mm\n0,12,\n5,25,\n10,18,\n"
+    },
+    {
+      "hash": "f647da536294",
+      "discoveredAt": "2026-12-09T00:27:47.897Z",
+      "category": "csv",
+      "invariant": "INV-CSV-DURATION",
+      "message": "Unsorted headerless CSV must sort timestamps and compute non-negative durationMs",
+      "minimalInput": "30,18\n10,25\n0,12\n"
+    },
+    {
+      "hash": "e2c8aec35d68",
+      "discoveredAt": "2026-12-09T00:27:50.089Z",
+      "category": "physics",
+      "invariant": "INV-TRACE-CONTINUITY",
+      "message": "Unphysical pull-stroke jump +15.43mm at i=1",
+      "minimalInput": {
+        "shell": "v2_cnc_7075",
+        "spring": "m150_heavy",
+        "piston": "stock_poly_15t",
+        "cylinder": "brass_full_type0",
+        "motor": "v2_warhead_36k_long",
+        "gears": "shs_13_1_speed",
+        "etu": "v3_mech_contacts",
+        "battery": "lipo_74v_stick"
+      }
+    },
+    {
+      "hash": "acb4cfc202da",
+      "discoveredAt": "2026-12-09T00:27:50.707Z",
+      "category": "physics",
+      "invariant": "INV-LAW-VWORK",
+      "message": "Virtual work residual 1.079% > 1.0%",
+      "minimalInput": {
+        "shell": "v3_cnc_7075",
+        "spring": "m110_v3_ak",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_34_port",
+        "motor": "v3_warhead_36k_short",
+        "gears": "shs_13_1_speed",
+        "etu": "v3_gate_titan",
+        "battery": "lipo_111v_stick"
+      }
+    },
+    {
+      "hash": "fa6661f5b931",
+      "discoveredAt": "2026-12-09T00:27:50.743Z",
+      "category": "physics",
+      "invariant": "INV-TRACE-CONTINUITY",
+      "message": "Unphysical pull-stroke jump +9.46mm at i=1",
+      "minimalInput": {
+        "shell": "v2_g2_reinforced",
+        "spring": "m150_heavy",
+        "piston": "stock_poly_15t",
+        "cylinder": "brass_full_type0",
+        "motor": "v3_18k_ferrite_short",
+        "gears": "shs_13_1_speed",
+        "etu": "v2_mech_contacts",
+        "battery": "lipo_74v_stick"
+      }
+    },
+    {
+      "hash": "cd0d6bf0e7ab",
+      "discoveredAt": "2026-12-09T00:27:50.904Z",
+      "category": "physics",
+      "invariant": "INV-LAW-VWORK",
+      "message": "Virtual work residual -1.034% > 1.0%",
+      "minimalInput": {
+        "shell": "v2_cnc_7075",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_warhead_36k_long",
+        "gears": "shs_13_1_speed",
+        "etu": "v3_titan_82_precock",
+        "battery": "lipo_111v_stick"
+      }
+    },
+    {
+      "hash": "32f4a1a004c2",
+      "discoveredAt": "2026-12-09T00:27:51.636Z",
+      "category": "extreme",
+      "invariant": "INV-TRACE-CONTINUITY",
+      "message": "Unphysical pull-stroke jump +8.90mm at i=3",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "freeRpm11v": 59260
+        }
+      }
+    },
+    {
+      "hash": "e789fe194ffc",
+      "discoveredAt": "2026-12-09T00:27:51.915Z",
+      "category": "extreme",
+      "invariant": "INV-TRACE-CONTINUITY",
+      "message": "Unphysical pull-stroke jump +12.55mm at i=1",
+      "minimalInput": {
+        "slot": "spring",
+        "overrides": {
+          "fullCompressedN": 330
+        }
+      }
+    },
+    {
+      "hash": "88f8b1a074db",
+      "discoveredAt": "2026-12-09T00:27:52.433Z",
+      "category": "extreme",
+      "invariant": "INV-TRACE-CONTINUITY",
+      "message": "Unphysical pull-stroke jump +8.90mm at i=3",
+      "minimalInput": {
+        "slot": "motor",
+        "overrides": {
+          "freeRpm11v": 244300000
+        }
+      }
+    },
+    {
+      "hash": "ee509e0271d5",
+      "discoveredAt": "2026-12-09T00:27:52.912Z",
+      "category": "extreme",
+      "invariant": "INV-TRACE-CONTINUITY",
+      "message": "Unphysical pull-stroke jump +10.93mm at i=1",
+      "minimalInput": {
+        "slot": "spring",
+        "overrides": {
+          "fullCompressedN": 244300000
+        }
+      }
+    }
+  ]
+}

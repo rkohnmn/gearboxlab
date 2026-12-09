@@ -1,0 +1,1098 @@
+{
+  "generatedAt": "2026-12-09T17:14:15.493Z",
+  "version": "v25-opt-engine",
+  "runHash": "88288239F0BCFDB7",
+  "reproducible": true,
+  "evaluatedCount": 160,
+  "feasibleCount": 101,
+  "paretoCount": 14,
+  "robustCount": 11,
+  "verification": {
+    "independentFullPrecisionExact": "14/14",
+    "dominanceViolations": 0,
+    "constraintViolations": 0,
+    "selfTestsPassed": "23/23"
+  },
+  "objectives": [
+    {
+      "metric": "rofRps",
+      "goal": "maximize",
+      "label": "Cyclic ROF (RPS)"
+    },
+    {
+      "metric": "steadyCurrentA",
+      "goal": "minimize",
+      "label": "Avg Current (A)"
+    },
+    {
+      "metric": "lockTimeMs",
+      "goal": "minimize",
+      "label": "Semi Lock Time (ms)"
+    }
+  ],
+  "constraints": {
+    "minPmeMs": 2,
+    "maxEnergyJ": 1.65,
+    "maxShellLoadPct": 90
+  },
+  "tradeoffs": [
+    "Frontier span: maximizing rofRps (44.6 vs 11, Δ=33.60) trades off steadyCurrentA (10.7 vs 4.2, Δ=6.50).",
+    "Robustness under ±95% CI: 11/14 Pareto builds remain strictly feasible under worst-case tolerances; safest robust build keeps worst-case PME at +53.4 ms."
+  ],
+  "archetypes": {
+    "extremeObj0": {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m120_qcs_bearing",
+        "piston": "shs_15t_steel_rack",
+        "cylinder": "brass_34_port",
+        "motor": "v2_zci_22tpa_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_gate_titan",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "C91280A4A1C73C69",
+      "stateHash": "FDA45801E1A1DC33",
+      "independentlyReEvaluated": true,
+      "robustFeasible": false,
+      "robustness": {
+        "robustFeasible": false,
+        "worstCase": {
+          "pmeMarginMs": 1.6,
+          "muzzleEnergyJHi": 1.11,
+          "steadyCurrentAHi": 11.7
+        },
+        "robustViolations": [
+          "WORST_PME(1.6ms)"
+        ]
+      },
+      "metrics": {
+        "rofRps": 44.6,
+        "steadyCurrentA": 10.7,
+        "lockTimeMs": 20,
+        "muzzleEnergyJ": 0.99,
+        "pmeMarginMs": 2.4,
+        "fpsActual": 292,
+        "shellLoadUtilizationPct": 32
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2.5,
+        "steadyCurrentACi95": 1,
+        "pmeMarginMsCi95": 0.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Battery R_int (±12%)",
+            "pct": 71
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 61
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 22-TPA (25k) · M120 + Bearing QCS · 11.1V 3S 65C Brick"
+    },
+    "extremeObj1": {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "tm_18_72_stock",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_74v_stick"
+      },
+      "configHash": "03ABEA9CF9786C0E",
+      "stateHash": "214B242E74F91FF3",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 53.4,
+          "muzzleEnergyJHi": 0.56,
+          "steadyCurrentAHi": 4.5
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 11,
+        "steadyCurrentA": 4.2,
+        "lockTimeMs": 17.9,
+        "muzzleEnergyJ": 0.5,
+        "pmeMarginMs": 57.2,
+        "fpsActual": 207,
+        "shellLoadUtilizationPct": 21
+      },
+      "uncertainty": {
+        "rofRpsCi95": 0.6,
+        "steadyCurrentACi95": 0.3,
+        "pmeMarginMsCi95": 3.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 45
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 40
+          }
+        ]
+      },
+      "summary": "18.72:1 Std SSG · V2 Long 28-TPA Neo · M100 + V2 Guide · 7.4V 2S Stick (25C)"
+    },
+    "balancedKnee": {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_zamak_stock",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_34_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "AF0E14FE24B654B8",
+      "stateHash": "7699DAEB94B9AF36",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 4.2,
+          "muzzleEnergyJHi": 0.59,
+          "steadyCurrentAHi": 7
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 33.6,
+        "steadyCurrentA": 6.5,
+        "lockTimeMs": 15.9,
+        "muzzleEnergyJ": 0.53,
+        "pmeMarginMs": 5.1,
+        "fpsActual": 214,
+        "shellLoadUtilizationPct": 39
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.9,
+        "steadyCurrentACi95": 0.5,
+        "pmeMarginMsCi95": 0.9,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 100
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 42
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 67
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 28-TPA Neo · M100 + V2 Guide · 11.1V 3S 65C Brick"
+    },
+    "mostRobust": {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "tm_18_72_stock",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_74v_stick"
+      },
+      "configHash": "03ABEA9CF9786C0E",
+      "stateHash": "214B242E74F91FF3",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 53.4,
+          "muzzleEnergyJHi": 0.56,
+          "steadyCurrentAHi": 4.5
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 11,
+        "steadyCurrentA": 4.2,
+        "lockTimeMs": 17.9,
+        "muzzleEnergyJ": 0.5,
+        "pmeMarginMs": 57.2,
+        "fpsActual": 207,
+        "shellLoadUtilizationPct": 21
+      },
+      "uncertainty": {
+        "rofRpsCi95": 0.6,
+        "steadyCurrentACi95": 0.3,
+        "pmeMarginMsCi95": 3.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 45
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 40
+          }
+        ]
+      },
+      "summary": "18.72:1 Std SSG · V2 Long 28-TPA Neo · M100 + V2 Guide · 7.4V 2S Stick (25C)"
+    }
+  },
+  "paretoFrontier": [
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m120_qcs_bearing",
+        "piston": "shs_15t_steel_rack",
+        "cylinder": "brass_34_port",
+        "motor": "v2_zci_22tpa_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_gate_titan",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "C91280A4A1C73C69",
+      "stateHash": "FDA45801E1A1DC33",
+      "independentlyReEvaluated": true,
+      "robustFeasible": false,
+      "robustness": {
+        "robustFeasible": false,
+        "worstCase": {
+          "pmeMarginMs": 1.6,
+          "muzzleEnergyJHi": 1.11,
+          "steadyCurrentAHi": 11.7
+        },
+        "robustViolations": [
+          "WORST_PME(1.6ms)"
+        ]
+      },
+      "metrics": {
+        "rofRps": 44.6,
+        "steadyCurrentA": 10.7,
+        "lockTimeMs": 20,
+        "muzzleEnergyJ": 0.99,
+        "pmeMarginMs": 2.4,
+        "fpsActual": 292,
+        "shellLoadUtilizationPct": 32
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2.5,
+        "steadyCurrentACi95": 1,
+        "pmeMarginMsCi95": 0.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Battery R_int (±12%)",
+            "pct": 71
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 61
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 22-TPA (25k) · M120 + Bearing QCS · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_zamak_stock",
+        "spring": "m120_qcs_bearing",
+        "piston": "ss12_lightweight",
+        "cylinder": "brass_34_port",
+        "motor": "v2_zci_22tpa_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_stick"
+      },
+      "configHash": "C36F059C2CEB948E",
+      "stateHash": "6F5408E642CCCA0A",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 2.5,
+          "muzzleEnergyJHi": 0.92,
+          "steadyCurrentAHi": 12
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 43.8,
+        "steadyCurrentA": 11.1,
+        "lockTimeMs": 14.5,
+        "muzzleEnergyJ": 0.82,
+        "pmeMarginMs": 3.2,
+        "fpsActual": 266,
+        "shellLoadUtilizationPct": 55
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2.5,
+        "steadyCurrentACi95": 0.9,
+        "pmeMarginMsCi95": 0.7,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 98
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 36
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 62
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 22-TPA (25k) · M120 + Bearing QCS · 11.1V 3S Stick (30C)"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_cnc_7075",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_full_type0",
+        "motor": "v2_warhead_36k_long",
+        "gears": "shs_13_1_speed",
+        "etu": "v2_mech_contacts",
+        "battery": "lipo_111v_stick"
+      },
+      "configHash": "936A8490218F413E",
+      "stateHash": "760FDD1A05C73EFC",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 6.5,
+          "muzzleEnergyJHi": 0.62,
+          "steadyCurrentAHi": 9.9
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 43.3,
+        "steadyCurrentA": 8.4,
+        "lockTimeMs": 37.5,
+        "muzzleEnergyJ": 0.56,
+        "pmeMarginMs": 7.5,
+        "fpsActual": 207,
+        "shellLoadUtilizationPct": 13
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2.2,
+        "steadyCurrentACi95": 1.5,
+        "pmeMarginMsCi95": 1,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 100
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Battery R_int (±12%)",
+            "pct": 51
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 68
+          }
+        ]
+      },
+      "summary": "13.65:1 High-Speed · V2 Long 36k Brushless · M100 + V2 Guide · 11.1V 3S Stick (30C)"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_34_port",
+        "motor": "v2_18k_ferrite_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_gate_titan",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "BB2AD5EB895AEF22",
+      "stateHash": "CB48F8DB374B7167",
+      "independentlyReEvaluated": true,
+      "robustFeasible": false,
+      "robustness": {
+        "robustFeasible": false,
+        "worstCase": {
+          "pmeMarginMs": 1.4,
+          "muzzleEnergyJHi": 0.59,
+          "steadyCurrentAHi": 8.8
+        },
+        "robustViolations": [
+          "WORST_PME(1.4ms)"
+        ]
+      },
+      "metrics": {
+        "rofRps": 42.5,
+        "steadyCurrentA": 8.2,
+        "lockTimeMs": 24,
+        "muzzleEnergyJ": 0.53,
+        "pmeMarginMs": 2.2,
+        "fpsActual": 214,
+        "shellLoadUtilizationPct": 21
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2.3,
+        "steadyCurrentACi95": 0.6,
+        "pmeMarginMsCi95": 0.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 75
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 51
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 18k Ferrite · M100 + V2 Guide · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_cnc_7075",
+        "spring": "m120_qcs_bearing",
+        "piston": "shs_15t_steel_rack",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_18k_ferrite_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "F4F6310008D9B41C",
+      "stateHash": "FE8F31A6CE2A6861",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 2.4,
+          "muzzleEnergyJHi": 1.04,
+          "steadyCurrentAHi": 11.6
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 41.6,
+        "steadyCurrentA": 10.3,
+        "lockTimeMs": 15.2,
+        "muzzleEnergyJ": 0.93,
+        "pmeMarginMs": 3.2,
+        "fpsActual": 284,
+        "shellLoadUtilizationPct": 20
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2.2,
+        "steadyCurrentACi95": 1.3,
+        "pmeMarginMsCi95": 0.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 97
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 39
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 61
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 18k Ferrite · M120 + Bearing QCS · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_cnc_7075",
+        "spring": "m100_v2_stock",
+        "piston": "ss12_lightweight",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_warhead_36k_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_gate_titan",
+        "battery": "lipo_74v_stick"
+      },
+      "configHash": "FD57A8434CE544D1",
+      "stateHash": "359E9AF3C583F92D",
+      "independentlyReEvaluated": true,
+      "robustFeasible": false,
+      "robustness": {
+        "robustFeasible": false,
+        "worstCase": {
+          "pmeMarginMs": 1.7,
+          "muzzleEnergyJHi": 0.59,
+          "steadyCurrentAHi": 11.4
+        },
+        "robustViolations": [
+          "WORST_PME(1.7ms)"
+        ]
+      },
+      "metrics": {
+        "rofRps": 40.6,
+        "steadyCurrentA": 10.1,
+        "lockTimeMs": 23.5,
+        "muzzleEnergyJ": 0.52,
+        "pmeMarginMs": 2.5,
+        "fpsActual": 212,
+        "shellLoadUtilizationPct": 14
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2,
+        "steadyCurrentACi95": 1.3,
+        "pmeMarginMsCi95": 0.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 95
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 55
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Battery R_int (±12%)",
+            "pct": 41
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 36k Brushless · M100 + V2 Guide · 7.4V 2S Stick (25C)"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_zamak_stock",
+        "spring": "m130_progressive",
+        "piston": "dsg_8t_speed",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_warhead_36k_long",
+        "gears": "shs_16_1_cnc",
+        "etu": "v2_gate_titan",
+        "battery": "lipo_111v_stick"
+      },
+      "configHash": "71C79508648D67C3",
+      "stateHash": "EB7D4A5BB116EB2F",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 12.6,
+          "muzzleEnergyJHi": 1.01,
+          "steadyCurrentAHi": 10.3
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 35.6,
+        "steadyCurrentA": 9.7,
+        "lockTimeMs": 20.4,
+        "muzzleEnergyJ": 0.9,
+        "pmeMarginMs": 13.8,
+        "fpsActual": 278,
+        "shellLoadUtilizationPct": 65
+      },
+      "uncertainty": {
+        "rofRpsCi95": 2,
+        "steadyCurrentACi95": 0.6,
+        "pmeMarginMsCi95": 1.2,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 100
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 39
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 84
+          }
+        ]
+      },
+      "summary": "16.80:1 CNC · V2 Long 36k Brushless · M130 Non-Linear · 11.1V 3S Stick (30C)"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_zamak_stock",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_34_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "AF0E14FE24B654B8",
+      "stateHash": "7699DAEB94B9AF36",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 4.2,
+          "muzzleEnergyJHi": 0.59,
+          "steadyCurrentAHi": 7
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 33.6,
+        "steadyCurrentA": 6.5,
+        "lockTimeMs": 15.9,
+        "muzzleEnergyJ": 0.53,
+        "pmeMarginMs": 5.1,
+        "fpsActual": 214,
+        "shellLoadUtilizationPct": 39
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.9,
+        "steadyCurrentACi95": 0.5,
+        "pmeMarginMsCi95": 0.9,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 100
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 42
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 67
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 28-TPA Neo · M100 + V2 Guide · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m150_heavy",
+        "piston": "dsg_8t_speed",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "siegetek_dsg_9t",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "491FB1984F0FA410",
+      "stateHash": "A3CF4B2516E5D1F9",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 7.7,
+          "muzzleEnergyJHi": 1.31,
+          "steadyCurrentAHi": 12.3
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 32.4,
+        "steadyCurrentA": 11.2,
+        "lockTimeMs": 12.4,
+        "muzzleEnergyJ": 1.17,
+        "pmeMarginMs": 8.5,
+        "fpsActual": 317,
+        "shellLoadUtilizationPct": 46
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.8,
+        "steadyCurrentACi95": 1.1,
+        "pmeMarginMsCi95": 0.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 98
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 48
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 52
+          }
+        ]
+      },
+      "summary": "8T×2 DSG (9.36:1) · V2 Long 28-TPA Neo · M150 Heavy Spring · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_zamak_stock",
+        "spring": "m150_heavy",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_full_type0",
+        "motor": "v2_zci_22tpa_long",
+        "gears": "shs_16_1_cnc",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "B79E6862A5262DE4",
+      "stateHash": "8568234FAD9A26FF",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 21.5,
+          "muzzleEnergyJHi": 1.33,
+          "steadyCurrentAHi": 11.3
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 24.9,
+        "steadyCurrentA": 10,
+        "lockTimeMs": 13.9,
+        "muzzleEnergyJ": 1.19,
+        "pmeMarginMs": 23.1,
+        "fpsActual": 303,
+        "shellLoadUtilizationPct": 83
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.4,
+        "steadyCurrentACi95": 1.3,
+        "pmeMarginMsCi95": 1.6,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 98
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Battery R_int (±12%)",
+            "pct": 41
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 52
+          }
+        ]
+      },
+      "summary": "16.80:1 CNC · V2 Long 22-TPA (25k) · M150 Heavy Spring · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_cnc_7075",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_full_type0",
+        "motor": "v2_warhead_36k_long",
+        "gears": "shs_16_1_cnc",
+        "etu": "v2_gate_titan",
+        "battery": "lipo_74v_stick"
+      },
+      "configHash": "6CDD6E398C1D8751",
+      "stateHash": "8510F6E93727D9EF",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 20,
+          "muzzleEnergyJHi": 0.62,
+          "steadyCurrentAHi": 6.7
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 23.6,
+        "steadyCurrentA": 6.2,
+        "lockTimeMs": 25.9,
+        "muzzleEnergyJ": 0.56,
+        "pmeMarginMs": 21.8,
+        "fpsActual": 207,
+        "shellLoadUtilizationPct": 13
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.3,
+        "steadyCurrentACi95": 0.5,
+        "pmeMarginMsCi95": 1.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 37
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 31
+          }
+        ]
+      },
+      "summary": "16.80:1 CNC · V2 Long 36k Brushless · M100 + V2 Guide · 7.4V 2S Stick (25C)"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_34_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "shs_13_1_speed",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_brick"
+      },
+      "configHash": "474CDB5A022E8009",
+      "stateHash": "E8E3E3C5D22BACCB",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 20.3,
+          "muzzleEnergyJHi": 0.59,
+          "steadyCurrentAHi": 5.3
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 23.3,
+        "steadyCurrentA": 4.9,
+        "lockTimeMs": 14.7,
+        "muzzleEnergyJ": 0.53,
+        "pmeMarginMs": 22.2,
+        "fpsActual": 214,
+        "shellLoadUtilizationPct": 21
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.3,
+        "steadyCurrentACi95": 0.4,
+        "pmeMarginMsCi95": 1.9,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 100
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 54
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 69
+          }
+        ]
+      },
+      "summary": "13.65:1 High-Speed · V2 Long 28-TPA Neo · M100 + V2 Guide · 11.1V 3S 65C Brick"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_cnc_7075",
+        "spring": "m150_heavy",
+        "piston": "dsg_8t_speed",
+        "cylinder": "brass_full_type0",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "shs_13_1_speed",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_111v_stick"
+      },
+      "configHash": "8CCC63E219E12643",
+      "stateHash": "2939E82E95A97E0F",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 24.3,
+          "muzzleEnergyJHi": 1.33,
+          "steadyCurrentAHi": 9.6
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 22.3,
+        "steadyCurrentA": 8.6,
+        "lockTimeMs": 13.7,
+        "muzzleEnergyJ": 1.19,
+        "pmeMarginMs": 26.1,
+        "fpsActual": 303,
+        "shellLoadUtilizationPct": 29
+      },
+      "uncertainty": {
+        "rofRpsCi95": 1.3,
+        "steadyCurrentACi95": 1,
+        "pmeMarginMsCi95": 1.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 98
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 60
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 47
+          }
+        ]
+      },
+      "summary": "13.65:1 High-Speed · V2 Long 28-TPA Neo · M150 Heavy Spring · 11.1V 3S Stick (30C)"
+    },
+    {
+      "cfg": {
+        "gbType": "V2",
+        "shell": "v2_g2_reinforced",
+        "spring": "m100_v2_stock",
+        "piston": "dsg_8t_speed",
+        "cylinder": "stainless_12_port",
+        "motor": "v2_asg_28tpa_long",
+        "gears": "tm_18_72_stock",
+        "etu": "v2_titan_82_precock",
+        "battery": "lipo_74v_stick"
+      },
+      "configHash": "03ABEA9CF9786C0E",
+      "stateHash": "214B242E74F91FF3",
+      "independentlyReEvaluated": true,
+      "robustFeasible": true,
+      "robustness": {
+        "robustFeasible": true,
+        "worstCase": {
+          "pmeMarginMs": 53.4,
+          "muzzleEnergyJHi": 0.56,
+          "steadyCurrentAHi": 4.5
+        },
+        "robustViolations": []
+      },
+      "metrics": {
+        "rofRps": 11,
+        "steadyCurrentA": 4.2,
+        "lockTimeMs": 17.9,
+        "muzzleEnergyJ": 0.5,
+        "pmeMarginMs": 57.2,
+        "fpsActual": 207,
+        "shellLoadUtilizationPct": 21
+      },
+      "uncertainty": {
+        "rofRpsCi95": 0.6,
+        "steadyCurrentACi95": 0.3,
+        "pmeMarginMsCi95": 3.8,
+        "dominantDrivers": [
+          {
+            "metric": "rofRps",
+            "driver": "Motor K_e / magnet (±3%)",
+            "pct": 99
+          },
+          {
+            "metric": "steadyCurrentA",
+            "driver": "Spring rate k (±4%)",
+            "pct": 45
+          },
+          {
+            "metric": "lockTimeMs",
+            "driver": "Spring rate k (±4%)",
+            "pct": 40
+          }
+        ]
+      },
+      "summary": "18.72:1 Std SSG · V2 Long 28-TPA Neo · M100 + V2 Guide · 7.4V 2S Stick (25C)"
+    }
+  ]
+}

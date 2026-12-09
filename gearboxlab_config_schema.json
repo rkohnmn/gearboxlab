@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GearboxLab Build Configuration Schema",
+  "solverVersion": "3.0.0-RK4-TWIN",
+  "type": "object",
+  "required": [
+    "gbType",
+    "shell",
+    "spring",
+    "piston",
+    "cylinder",
+    "motor",
+    "gears",
+    "etu",
+    "battery"
+  ],
+  "properties": {
+    "gbType": {
+      "type": "string",
+      "enum": [
+        "V2",
+        "V3"
+      ],
+      "description": "Gearbox shell architecture"
+    },
+    "shell": {
+      "type": "string",
+      "enum": [
+        "v2_zamak_stock",
+        "v2_g2_reinforced",
+        "v2_cnc_7075",
+        "v3_ak_stock",
+        "v3_cnc_7075"
+      ],
+      "description": "Selected part ID for shell"
+    },
+    "spring": {
+      "type": "string",
+      "enum": [
+        "m100_v2_stock",
+        "m110_v3_ak",
+        "m120_qcs_bearing",
+        "m130_progressive",
+        "m150_heavy"
+      ],
+      "description": "Selected part ID for spring"
+    },
+    "piston": {
+      "type": "string",
+      "enum": [
+        "stock_poly_15t",
+        "shs_15t_steel_rack",
+        "ss12_lightweight",
+        "dsg_8t_speed"
+      ],
+      "description": "Selected part ID for piston"
+    },
+    "cylinder": {
+      "type": "string",
+      "enum": [
+        "brass_34_port",
+        "brass_full_type0",
+        "stainless_12_port"
+      ],
+      "description": "Selected part ID for cylinder"
+    },
+    "motor": {
+      "type": "string",
+      "enum": [
+        "v2_18k_ferrite_long",
+        "v2_asg_28tpa_long",
+        "v2_zci_22tpa_long",
+        "v2_warhead_36k_long",
+        "v3_18k_ferrite_short",
+        "v3_asg_28tpa_short",
+        "v3_zci_22tpa_short",
+        "v3_warhead_36k_short"
+      ],
+      "description": "Selected part ID for motor"
+    },
+    "gears": {
+      "type": "string",
+      "enum": [
+        "tm_18_72_stock",
+        "shs_16_1_cnc",
+        "shs_13_1_speed",
+        "siegetek_dsg_9t"
+      ],
+      "description": "Selected part ID for gears"
+    },
+    "etu": {
+      "type": "string",
+      "enum": [
+        "v2_mech_contacts",
+        "v2_gate_titan",
+        "v2_titan_82_precock",
+        "v3_mech_contacts",
+        "v3_gate_titan",
+        "v3_titan_82_precock"
+      ],
+      "description": "Selected part ID for etu"
+    },
+    "battery": {
+      "type": "string",
+      "enum": [
+        "lipo_74v_stick",
+        "lipo_111v_stick",
+        "lipo_111v_brick"
+      ],
+      "description": "Selected part ID for battery"
+    }
+  },
+  "catalogParameterBounds": {
+    "shell": {
+      "partCount": 5,
+      "numericParameters": {
+        "massG": {
+          "type": "number",
+          "min": 164,
+          "max": 312
+        },
+        "yieldStrengthMPa": {
+          "type": "number",
+          "min": 330,
+          "max": 572
+        },
+        "ratedWindowForceN": {
+          "type": "number",
+          "min": 215,
+          "max": 510
+        },
+        "frictionFactor": {
+          "type": "number",
+          "min": 0.93,
+          "max": 1
+        }
+      }
+    },
+    "spring": {
+      "partCount": 5,
+      "numericParameters": {
+        "ratingMetric": {
+          "type": "number",
+          "min": 100,
+          "max": 150
+        },
+        "preloadN": {
+          "type": "number",
+          "min": 42,
+          "max": 86
+        },
+        "fullCompressedN": {
+          "type": "number",
+          "min": 86,
+          "max": 188
+        },
+        "coils": {
+          "type": "number",
+          "min": 14,
+          "max": 16
+        }
+      }
+    },
+    "piston": {
+      "partCount": 4,
+      "numericParameters": {
+        "massG": {
+          "type": "number",
+          "min": 13.4,
+          "max": 23.4
+        },
+        "teethEngaged": {
+          "type": "number",
+          "min": 8,
+          "max": 15
+        }
+      }
+    },
+    "cylinder": {
+      "partCount": 3,
+      "numericParameters": {
+        "portRatio": {
+          "type": "number",
+          "min": 0.56,
+          "max": 1
+        },
+        "barrelLengthMm": {
+          "type": "number",
+          "min": 220,
+          "max": 400
+        },
+        "bbMassG": {
+          "type": "number",
+          "min": 0.25,
+          "max": 0.28
+        },
+        "sealEfficiency": {
+          "type": "number",
+          "min": 0.98,
+          "max": 0.99
+        }
+      }
+    },
+    "motor": {
+      "partCount": 8,
+      "numericParameters": {
+        "freeRpm11v": {
+          "type": "number",
+          "min": 18000,
+          "max": 36000
+        },
+        "noLoadCurrentA": {
+          "type": "number",
+          "min": 1.5,
+          "max": 2.6
+        },
+        "armatureResistanceOhm": {
+          "type": "number",
+          "min": 0.042,
+          "max": 0.088
+        }
+      }
+    },
+    "gears": {
+      "partCount": 4,
+      "numericParameters": {
+        "sectorTeeth": {
+          "type": "number",
+          "min": 8,
+          "max": 16
+        },
+        "cyclesPerRev": {
+          "type": "number",
+          "min": 1,
+          "max": 2
+        },
+        "efficiency": {
+          "type": "number",
+          "min": 0.89,
+          "max": 0.92
+        },
+        "effectiveCycleRatio": {
+          "type": "number",
+          "min": 9.36,
+          "max": 9.36
+        }
+      }
+    },
+    "etu": {
+      "partCount": 6,
+      "numericParameters": {
+        "precockingPct": {
+          "type": "number",
+          "min": 0,
+          "max": 0.82
+        },
+        "switchResistanceOhm": {
+          "type": "number",
+          "min": 0.002,
+          "max": 0.03
+        },
+        "triggerDelayMs": {
+          "type": "number",
+          "min": 0.5,
+          "max": 7
+        }
+      }
+    },
+    "battery": {
+      "partCount": 3,
+      "numericParameters": {
+        "voltageNominal": {
+          "type": "number",
+          "min": 7.4,
+          "max": 11.1
+        },
+        "voltageCharged": {
+          "type": "number",
+          "min": 8.2,
+          "max": 12.45
+        },
+        "capacityMah": {
+          "type": "number",
+          "min": 1400,
+          "max": 2200
+        },
+        "cRating": {
+          "type": "number",
+          "min": 25,
+          "max": 65
+        },
+        "internalResistanceMohm": {
+          "type": "number",
+          "min": 6.5,
+          "max": 22
+        },
+        "wiringResistanceMohm": {
+          "type": "number",
+          "min": 5.5,
+          "max": 11
+        }
+      }
+    }
+  }
+}

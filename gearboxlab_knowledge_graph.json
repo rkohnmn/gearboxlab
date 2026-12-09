@@ -1,0 +1,2875 @@
+{
+  "schemaVersion": "gearboxlab-kg-v1",
+  "generatedAt": "2026-12-09T17:14:05.804Z",
+  "solverVersion": "3.0.0-RK4-TWIN",
+  "configHash": "D7E8672078748689",
+  "stateHash": "6A99A64455740A16",
+  "nodeTypes": [
+    "COMPONENT",
+    "PARAMETER",
+    "EQUATION",
+    "STATE",
+    "OUTPUT",
+    "CONSTRAINT",
+    "TEST",
+    "ASSUMPTION",
+    "LIMITATION"
+  ],
+  "nodes": [
+    {
+      "id": "component:shell",
+      "type": "COMPONENT",
+      "label": "Gearbox Shell & 8mm Bearings",
+      "slotKey": "shell",
+      "activePartId": "v2_zamak_stock",
+      "activePartName": "V2 Cast Zinc (8mm)"
+    },
+    {
+      "id": "component:spring",
+      "type": "COMPONENT",
+      "label": "QCS Spring Guide & Helical Spring",
+      "slotKey": "spring",
+      "activePartId": "m100_v2_stock",
+      "activePartName": "M100 + V2 Guide"
+    },
+    {
+      "id": "component:piston",
+      "type": "COMPONENT",
+      "label": "Piston, Steel Rack & Vented Head",
+      "slotKey": "piston",
+      "activePartId": "stock_poly_15t",
+      "activePartName": "Charcoal Nylon (15T)"
+    },
+    {
+      "id": "component:cylinder",
+      "type": "COMPONENT",
+      "label": "Cylinder, Head, Nozzle & Hop-Up",
+      "slotKey": "cylinder",
+      "activePartId": "brass_34_port",
+      "activePartName": "Brass 3/4 Port"
+    },
+    {
+      "id": "component:motor",
+      "type": "COMPONENT",
+      "label": "DC / BLDC Motor & 10T Pinion",
+      "slotKey": "motor",
+      "activePartId": "v2_18k_ferrite_long",
+      "activePartName": "V2 Long 18k Ferrite"
+    },
+    {
+      "id": "component:gears",
+      "type": "COMPONENT",
+      "label": "Bevel, Spur, Sector & AR Latch",
+      "slotKey": "gears",
+      "activePartId": "tm_18_72_stock",
+      "activePartName": "18.72:1 Std SSG"
+    },
+    {
+      "id": "component:etu",
+      "type": "COMPONENT",
+      "label": "Trigger, Contacts / ETU & Tappet",
+      "slotKey": "etu",
+      "activePartId": "v2_mech_contacts",
+      "activePartName": "V2 Mech Contacts"
+    },
+    {
+      "id": "component:battery",
+      "type": "COMPONENT",
+      "label": "16AWG Wiring & LiPo Battery",
+      "slotKey": "battery",
+      "activePartId": "lipo_74v_stick",
+      "activePartName": "7.4V 2S Stick (25C)"
+    },
+    {
+      "id": "param:battery.voltageNominal",
+      "type": "PARAMETER",
+      "label": "battery.voltageNominal",
+      "slot": "battery",
+      "field": "voltageNominal",
+      "value": 7.4
+    },
+    {
+      "id": "param:battery.voltageCharged",
+      "type": "PARAMETER",
+      "label": "battery.voltageCharged",
+      "slot": "battery",
+      "field": "voltageCharged",
+      "value": 8.2
+    },
+    {
+      "id": "param:battery.capacityMah",
+      "type": "PARAMETER",
+      "label": "battery.capacityMah",
+      "slot": "battery",
+      "field": "capacityMah",
+      "value": 1400
+    },
+    {
+      "id": "param:battery.cRating",
+      "type": "PARAMETER",
+      "label": "battery.cRating",
+      "slot": "battery",
+      "field": "cRating",
+      "value": 25
+    },
+    {
+      "id": "param:battery.internalResistanceMohm",
+      "type": "PARAMETER",
+      "label": "battery.internalResistanceMohm",
+      "slot": "battery",
+      "field": "internalResistanceMohm",
+      "value": 22
+    },
+    {
+      "id": "param:battery.wiringResistanceMohm",
+      "type": "PARAMETER",
+      "label": "battery.wiringResistanceMohm",
+      "slot": "battery",
+      "field": "wiringResistanceMohm",
+      "value": 11
+    },
+    {
+      "id": "param:etu.switchResistanceOhm",
+      "type": "PARAMETER",
+      "label": "etu.switchResistanceOhm",
+      "slot": "etu",
+      "field": "switchResistanceOhm",
+      "value": 0.028
+    },
+    {
+      "id": "param:etu.precockingPct",
+      "type": "PARAMETER",
+      "label": "etu.precockingPct",
+      "slot": "etu",
+      "field": "precockingPct",
+      "value": 0
+    },
+    {
+      "id": "param:etu.triggerDelayMs",
+      "type": "PARAMETER",
+      "label": "etu.triggerDelayMs",
+      "slot": "etu",
+      "field": "triggerDelayMs",
+      "value": 6.5
+    },
+    {
+      "id": "param:motor.freeRpm11v",
+      "type": "PARAMETER",
+      "label": "motor.freeRpm11v",
+      "slot": "motor",
+      "field": "freeRpm11v",
+      "value": 18000
+    },
+    {
+      "id": "param:motor.noLoadCurrentA",
+      "type": "PARAMETER",
+      "label": "motor.noLoadCurrentA",
+      "slot": "motor",
+      "field": "noLoadCurrentA",
+      "value": 2.2
+    },
+    {
+      "id": "param:motor.armatureResistanceOhm",
+      "type": "PARAMETER",
+      "label": "motor.armatureResistanceOhm",
+      "slot": "motor",
+      "field": "armatureResistanceOhm",
+      "value": 0.088
+    },
+    {
+      "id": "param:gears.stage1",
+      "type": "PARAMETER",
+      "label": "gears.stage1",
+      "slot": "gears",
+      "field": "stage1",
+      "value": [
+        10,
+        30
+      ]
+    },
+    {
+      "id": "param:gears.stage2",
+      "type": "PARAMETER",
+      "label": "gears.stage2",
+      "slot": "gears",
+      "field": "stage2",
+      "value": [
+        10,
+        32
+      ]
+    },
+    {
+      "id": "param:gears.stage3",
+      "type": "PARAMETER",
+      "label": "gears.stage3",
+      "slot": "gears",
+      "field": "stage3",
+      "value": [
+        20,
+        39
+      ]
+    },
+    {
+      "id": "param:gears.sectorTeeth",
+      "type": "PARAMETER",
+      "label": "gears.sectorTeeth",
+      "slot": "gears",
+      "field": "sectorTeeth",
+      "value": 16
+    },
+    {
+      "id": "param:gears.cyclesPerRev",
+      "type": "PARAMETER",
+      "label": "gears.cyclesPerRev",
+      "slot": "gears",
+      "field": "cyclesPerRev",
+      "value": 1
+    },
+    {
+      "id": "param:gears.efficiency",
+      "type": "PARAMETER",
+      "label": "gears.efficiency",
+      "slot": "gears",
+      "field": "efficiency",
+      "value": 0.89
+    },
+    {
+      "id": "param:spring.preloadN",
+      "type": "PARAMETER",
+      "label": "spring.preloadN",
+      "slot": "spring",
+      "field": "preloadN",
+      "value": 42
+    },
+    {
+      "id": "param:spring.fullCompressedN",
+      "type": "PARAMETER",
+      "label": "spring.fullCompressedN",
+      "slot": "spring",
+      "field": "fullCompressedN",
+      "value": 86
+    },
+    {
+      "id": "param:piston.massG",
+      "type": "PARAMETER",
+      "label": "piston.massG",
+      "slot": "piston",
+      "field": "massG",
+      "value": 18.5
+    },
+    {
+      "id": "param:piston.teethEngaged",
+      "type": "PARAMETER",
+      "label": "piston.teethEngaged",
+      "slot": "piston",
+      "field": "teethEngaged",
+      "value": 15
+    },
+    {
+      "id": "param:cylinder.portRatio",
+      "type": "PARAMETER",
+      "label": "cylinder.portRatio",
+      "slot": "cylinder",
+      "field": "portRatio",
+      "value": 0.78
+    },
+    {
+      "id": "param:cylinder.barrelLengthMm",
+      "type": "PARAMETER",
+      "label": "cylinder.barrelLengthMm",
+      "slot": "cylinder",
+      "field": "barrelLengthMm",
+      "value": 300
+    },
+    {
+      "id": "param:cylinder.bbMassG",
+      "type": "PARAMETER",
+      "label": "cylinder.bbMassG",
+      "slot": "cylinder",
+      "field": "bbMassG",
+      "value": 0.25
+    },
+    {
+      "id": "param:cylinder.sealEfficiency",
+      "type": "PARAMETER",
+      "label": "cylinder.sealEfficiency",
+      "slot": "cylinder",
+      "field": "sealEfficiency",
+      "value": 0.98
+    },
+    {
+      "id": "param:shell.frictionFactor",
+      "type": "PARAMETER",
+      "label": "shell.frictionFactor",
+      "slot": "shell",
+      "field": "frictionFactor",
+      "value": 1
+    },
+    {
+      "id": "param:shell.ratedWindowForceN",
+      "type": "PARAMETER",
+      "label": "shell.ratedWindowForceN",
+      "slot": "shell",
+      "field": "ratedWindowForceN",
+      "value": 215
+    },
+    {
+      "id": "eq:DIM-EQ-01",
+      "type": "EQUATION",
+      "label": "Ohm: I = V / R",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[V]/[Ohm] = [A]"
+    },
+    {
+      "id": "eq:DIM-EQ-02",
+      "type": "EQUATION",
+      "label": "Back-EMF: V_emf = K_e * ω",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[Nm/A]*[rad/s] = [V]"
+    },
+    {
+      "id": "eq:DIM-EQ-03",
+      "type": "EQUATION",
+      "label": "Torque: τ = K_t * I",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[Nm/A]*[A] = [N·m]"
+    },
+    {
+      "id": "eq:DIM-EQ-04",
+      "type": "EQUATION",
+      "label": "Rotational KE: 0.5 * J * ω²",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[kg·m²]*[s⁻²] = [J]"
+    },
+    {
+      "id": "eq:DIM-EQ-05",
+      "type": "EQUATION",
+      "label": "Inductive Energy: 0.5 * L * I²",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[H]*[A²] = [J]"
+    },
+    {
+      "id": "eq:DIM-EQ-06",
+      "type": "EQUATION",
+      "label": "Spring Work: F*L + 0.5*k*L²",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[N·m] + [N/m·m²] = [J]"
+    },
+    {
+      "id": "eq:DIM-EQ-07",
+      "type": "EQUATION",
+      "label": "Polytropic Gas: P0 * (V0/V)^n",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[Pa]*[1]^1.38 = [Pa]"
+    },
+    {
+      "id": "eq:DIM-EQ-08",
+      "type": "EQUATION",
+      "label": "Pneumatic Force: F = P * A",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[Pa]*[m²] = [N]"
+    },
+    {
+      "id": "eq:DIM-EQ-09",
+      "type": "EQUATION",
+      "label": "Impulse-Momentum: ∫F dt == m * v",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[N·s] - [kg·m/s] = [N·s]"
+    },
+    {
+      "id": "eq:DIM-EQ-10",
+      "type": "EQUATION",
+      "label": "Muzzle KE: E = 0.5 * m * v²",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[kg]*[m/s]² = [J]"
+    },
+    {
+      "id": "eq:DIM-EQ-11",
+      "type": "EQUATION",
+      "label": "0.20g Equiv Velocity: v = √(2E/m)",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "√([J]/[kg]) = [m/s]"
+    },
+    {
+      "id": "eq:DIM-EQ-12",
+      "type": "EQUATION",
+      "label": "Battery Pack Energy: E = Q * V",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[mAh->C]*[V] = [J]"
+    },
+    {
+      "id": "eq:DIM-EQ-13",
+      "type": "EQUATION",
+      "label": "Thermal Rise: ΔT = E / (m * c_p)",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[J]/([kg]*[J/(kg·K)]) = [K]"
+    },
+    {
+      "id": "eq:DIM-EQ-14",
+      "type": "EQUATION",
+      "label": "Cyclic Rate: f = 1 / T_cycle",
+      "source": "Dim.verifyPhysicsEquations",
+      "dimPass": true,
+      "detail": "[1]/[ms->s] = [Hz]"
+    },
+    {
+      "id": "eq:MK:MPS_TO_FPS",
+      "type": "EQUATION",
+      "label": "MathKernel.MPS_TO_FPS",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:lerp",
+      "type": "EQUATION",
+      "label": "MathKernel.lerp",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:crossingFraction",
+      "type": "EQUATION",
+      "label": "MathKernel.crossingFraction",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:diffOfSquares",
+      "type": "EQUATION",
+      "label": "MathKernel.diffOfSquares",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:kineticEnergy",
+      "type": "EQUATION",
+      "label": "MathKernel.kineticEnergy",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:springEnergy",
+      "type": "EQUATION",
+      "label": "MathKernel.springEnergy",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:batteryOpVoltage",
+      "type": "EQUATION",
+      "label": "MathKernel.batteryOpVoltage",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:batteryMaxContinuousA",
+      "type": "EQUATION",
+      "label": "MathKernel.batteryMaxContinuousA",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:gearTrainRatio",
+      "type": "EQUATION",
+      "label": "MathKernel.gearTrainRatio",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:rpmToRadS",
+      "type": "EQUATION",
+      "label": "MathKernel.rpmToRadS",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:msToFps",
+      "type": "EQUATION",
+      "label": "MathKernel.msToFps",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:polytropicPressure",
+      "type": "EQUATION",
+      "label": "MathKernel.polytropicPressure",
+      "source": "MathKernel"
+    },
+    {
+      "id": "eq:MK:wrapAngle",
+      "type": "EQUATION",
+      "label": "MathKernel.wrapAngle",
+      "source": "MathKernel"
+    },
+    {
+      "id": "state:theta",
+      "type": "STATE",
+      "label": "Motor Rotor Angle θ (rad)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:omega",
+      "type": "STATE",
+      "label": "Motor Angular Velocity ω (rad/s)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:I_arm",
+      "type": "STATE",
+      "label": "Armature Current I (A)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:x_piston",
+      "type": "STATE",
+      "label": "Piston Displacement x_p (m)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:v_piston",
+      "type": "STATE",
+      "label": "Piston Velocity v_p (m/s)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:P_cyl",
+      "type": "STATE",
+      "label": "Cylinder Pressure P_cyl (Pa)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:x_bb",
+      "type": "STATE",
+      "label": "BB Barrel Position x_bb (m)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "state:v_bb",
+      "type": "STATE",
+      "label": "BB Exit Velocity v_bb (m/s)",
+      "solver": "RK4_COUPLED"
+    },
+    {
+      "id": "output:fpsActual",
+      "type": "OUTPUT",
+      "label": "fpsActual",
+      "metricKey": "fpsActual",
+      "value": 294,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:fps020",
+      "type": "OUTPUT",
+      "label": "fps020",
+      "metricKey": "fps020",
+      "value": 329,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:muzzleEnergyJ",
+      "type": "OUTPUT",
+      "label": "muzzleEnergyJ",
+      "metricKey": "muzzleEnergyJ",
+      "value": 1,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:rofRps",
+      "type": "OUTPUT",
+      "label": "rofRps",
+      "metricKey": "rofRps",
+      "value": 12.5,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:lockTimeMs",
+      "type": "OUTPUT",
+      "label": "lockTimeMs",
+      "metricKey": "lockTimeMs",
+      "value": 78.6,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:pmeMarginMs",
+      "type": "OUTPUT",
+      "label": "pmeMarginMs",
+      "metricKey": "pmeMarginMs",
+      "value": 28.8,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:peakCurrentA",
+      "type": "OUTPUT",
+      "label": "peakCurrentA",
+      "metricKey": "peakCurrentA",
+      "value": 47.5,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:steadyCurrentA",
+      "type": "OUTPUT",
+      "label": "steadyCurrentA",
+      "metricKey": "steadyCurrentA",
+      "value": 9.2,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:armatureTempRise100ShotsC",
+      "type": "OUTPUT",
+      "label": "armatureTempRise100ShotsC",
+      "metricKey": "armatureTempRise100ShotsC",
+      "value": 1.8,
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:shotsPerPack",
+      "type": "OUTPUT",
+      "label": "shotsPerPack",
+      "metricKey": "shotsPerPack",
+      "unit": "fps",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:volRatio",
+      "type": "OUTPUT",
+      "label": "volRatio",
+      "metricKey": "volRatio",
+      "value": 1.91,
+      "unit": "1",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "output:ePistonImpactJ",
+      "type": "OUTPUT",
+      "label": "ePistonImpactJ",
+      "metricKey": "ePistonImpactJ",
+      "unit": "J",
+      "epistemicStatus": "DERIVED"
+    },
+    {
+      "id": "constraint:COMPAT_ARCH",
+      "type": "CONSTRAINT",
+      "label": "Gearbox V2/V3 Architecture & Fitment Compatibility",
+      "status": "ACTIVE"
+    },
+    {
+      "id": "constraint:DIM-KVL",
+      "type": "CONSTRAINT",
+      "label": "DIM-KVL",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "All terms = kg·m^2·s^-3·A^-1 (V)"
+    },
+    {
+      "id": "constraint:DIM-TORQUE",
+      "type": "CONSTRAINT",
+      "label": "DIM-TORQUE",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "All terms = kg·m^2·s^-2 (N·m)"
+    },
+    {
+      "id": "constraint:DIM-PNEU",
+      "type": "CONSTRAINT",
+      "label": "DIM-PNEU",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "All terms = kg·m·s^-2 (N)"
+    },
+    {
+      "id": "constraint:DIM-IMPULSE",
+      "type": "CONSTRAINT",
+      "label": "DIM-IMPULSE",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "Both sides = kg·m·s^-1 (N·s)"
+    },
+    {
+      "id": "constraint:LAW-KTKE",
+      "type": "CONSTRAINT",
+      "label": "LAW-KTKE",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "K_t = K_e = 4.3536 mN·m/A (Δ 0.000%)"
+    },
+    {
+      "id": "constraint:LAW-VWORK",
+      "type": "CONSTRAINT",
+      "label": "LAW-VWORK",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "∫τ dθ = 3.023 J vs ½(F₀+F₁)L = 3.024 J (0.043%)"
+    },
+    {
+      "id": "constraint:LAW-ELEC-E",
+      "type": "CONSTRAINT",
+      "label": "LAW-ELEC-E",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "E_in = 5.686 J | Residual 0.019%"
+    },
+    {
+      "id": "constraint:LAW-BB-MOM",
+      "type": "CONSTRAINT",
+      "label": "LAW-BB-MOM",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "∫F dt = 22.39 vs m·v = 22.40 mN·s (0.027%)"
+    },
+    {
+      "id": "constraint:LAW-PNEU-E",
+      "type": "CONSTRAINT",
+      "label": "LAW-PNEU-E",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "W_sp = 3.024 J | W_gas = 1.308 J | η_bal = 33.2% | Δ 0.000%"
+    },
+    {
+      "id": "constraint:SANITY-STALL",
+      "type": "CONSTRAINT",
+      "label": "SANITY-STALL",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "Cycles cleanly at 12.5 RPS"
+    },
+    {
+      "id": "constraint:SANITY-BOUNDS",
+      "type": "CONSTRAINT",
+      "label": "SANITY-BOUNDS",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "E_bb 1.00 J < E_sp 3.02 J | R_tot 149.0 mΩ"
+    },
+    {
+      "id": "constraint:SANITY-CRATE",
+      "type": "CONSTRAINT",
+      "label": "SANITY-CRATE",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "Avg 9.2 A vs Pack 35 A (25C)"
+    },
+    {
+      "id": "constraint:NUM-RK4",
+      "type": "CONSTRAINT",
+      "label": "NUM-RK4",
+      "pass": true,
+      "severity": "PASS",
+      "detail": "Δt vs Δt/2 max drift = 0.0153% (< 0.5%)"
+    },
+    {
+      "id": "asm:KT_KE_IDENTITY",
+      "type": "ASSUMPTION",
+      "label": "SI Electromechanical Identity K_t ≡ K_e (N·m/A ≡ V·s/rad)"
+    },
+    {
+      "id": "asm:POLYTROPIC_N138",
+      "type": "ASSUMPTION",
+      "label": "1D Polytropic Air Compression Exponent n = 1.38"
+    },
+    {
+      "id": "asm:LUMPED_SPRING",
+      "type": "ASSUMPTION",
+      "label": "Linearized Helical Spring Force F(x) = F_0 + k·x"
+    },
+    {
+      "id": "asm:NOMINAL_SOC",
+      "type": "ASSUMPTION",
+      "label": "Nominal Operating Voltage V_op = 0.55·V_nom + 0.45·V_chg"
+    },
+    {
+      "id": "asm:LUMPED_THERMAL",
+      "type": "ASSUMPTION",
+      "label": "Lumped 65g Copper Armature Thermal Mass (c_p = 385 J/kg·K)"
+    },
+    {
+      "id": "asm:1D_BALLISTIC",
+      "type": "ASSUMPTION",
+      "label": "1D Inviscid Barrel Expansion with Constant Hop-Up Drag"
+    },
+    {
+      "id": "lim:3D_NOZZLE_LOSS",
+      "type": "LIMITATION",
+      "label": "3D Nozzle Vena-Contracta & Seal Alignment (±3–6% FPS)"
+    },
+    {
+      "id": "lim:HOPUP_MAGNUS",
+      "type": "LIMITATION",
+      "label": "Hop-Up Magnus Spin Rotational KE Extraction (3–8%)"
+    },
+    {
+      "id": "lim:LIPO_PEUKERT",
+      "type": "LIMITATION",
+      "label": "LiPo Cold-Temperature Peukert Voltage Sag (8–15% ROF)"
+    },
+    {
+      "id": "lim:GEAR_SHIMMING",
+      "type": "LIMITATION",
+      "label": "Manual Gear-Shimming & Pinion-Bevel Mesh Variance (10–25% draw)"
+    },
+    {
+      "id": "lim:STP_AIR_DENSITY",
+      "type": "LIMITATION",
+      "label": "Ambient Temperature & Altitude Air Density Variance (2–4%)"
+    },
+    {
+      "id": "test:TEST-01",
+      "type": "TEST",
+      "label": "All 6 Presets Conservation < 0.5%",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-02",
+      "type": "TEST",
+      "label": "Faraday K_t ≡ K_e & Virtual Work",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-03",
+      "type": "TEST",
+      "label": "PME Crash Epistemic Invalidation",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-04",
+      "type": "TEST",
+      "label": "Heuristic Shell CI Refusal",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-05",
+      "type": "TEST",
+      "label": "Uncached Deterministic Hash Repeatability",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-06",
+      "type": "TEST",
+      "label": "Metamorphic Pre-Cock & Gear Ratio",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-07",
+      "type": "TEST",
+      "label": "Corrupted CSV & JSON Resilience",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-08",
+      "type": "TEST",
+      "label": "DAG Reachability & Elasticity Closure",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-09",
+      "type": "TEST",
+      "label": "Locked-Rotor Motor Stall Detection",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-10",
+      "type": "TEST",
+      "label": "Non-Tautological Piston Work-Energy & Trace Continuity",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-11",
+      "type": "TEST",
+      "label": "Discovery Epistemic Separation & Causality",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-12",
+      "type": "TEST",
+      "label": "Proven Mathematical Redundancy & Auto-Bisection",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-13",
+      "type": "TEST",
+      "label": "Bit-Exact Stage-Decoupled Optimization Proof",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-14",
+      "type": "TEST",
+      "label": "MathKernel Canonical Equivalence & IEEE-754 Stability",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-15",
+      "type": "TEST",
+      "label": "Dimensional Algebra, 14-Equation SI Proof & CSV Unit Boundary",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-16",
+      "type": "TEST",
+      "label": "Robustness Boundary: Physical vs Numerical Instability Separation",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-17",
+      "type": "TEST",
+      "label": "Connected Engineering Knowledge Graph: Live Provenance & Zero-Gap Coverage",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-18",
+      "type": "TEST",
+      "label": "Self-Documentation Sync & Zero-Fabrication Gate",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-19",
+      "type": "TEST",
+      "label": "Experiment Provenance, Replay & 4-Way Divergence Attribution",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-20",
+      "type": "TEST",
+      "label": "Multi-Objective Robust Optimizer: Pareto Dominance & Reproducible Replay",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-21",
+      "type": "TEST",
+      "label": "10-Year LabKernel: Plugin Models, Custom Parts, Migrations & Event Bus",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-22",
+      "type": "TEST",
+      "label": "Review Board Remediations: Cache Integrity, Custom-Part Repro, Strict Opt & Event Diagnostics",
+      "pass": true
+    },
+    {
+      "id": "test:TEST-23",
+      "type": "TEST",
+      "label": "UI Callout Camera Sync & Complete 8-Slot BOM Spec Coverage",
+      "pass": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "component:battery",
+      "to": "param:battery.voltageNominal",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:battery.voltageNominal",
+      "to": "eq:DIM-EQ-01",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:battery.voltageNominal",
+      "to": "eq:DIM-EQ-12",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:battery.voltageNominal",
+      "to": "eq:MK:batteryOpVoltage",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:battery",
+      "to": "param:battery.voltageCharged",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:battery.voltageCharged",
+      "to": "eq:DIM-EQ-01",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:battery.voltageCharged",
+      "to": "eq:MK:batteryOpVoltage",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:battery",
+      "to": "param:battery.capacityMah",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:battery.capacityMah",
+      "to": "eq:DIM-EQ-12",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:battery.capacityMah",
+      "to": "eq:MK:batteryMaxContinuousA",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:battery",
+      "to": "param:battery.cRating",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:battery.cRating",
+      "to": "eq:MK:batteryMaxContinuousA",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:battery",
+      "to": "param:battery.internalResistanceMohm",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:battery.internalResistanceMohm",
+      "to": "eq:DIM-EQ-01",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:battery.internalResistanceMohm",
+      "to": "eq:DIM-EQ-13",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:battery",
+      "to": "param:battery.wiringResistanceMohm",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:battery.wiringResistanceMohm",
+      "to": "eq:DIM-EQ-01",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:battery.wiringResistanceMohm",
+      "to": "eq:DIM-EQ-13",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:etu",
+      "to": "param:etu.switchResistanceOhm",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:etu.switchResistanceOhm",
+      "to": "eq:DIM-EQ-01",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:etu.switchResistanceOhm",
+      "to": "eq:DIM-EQ-13",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:etu",
+      "to": "param:etu.precockingPct",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:etu.precockingPct",
+      "to": "eq:DIM-EQ-14",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:etu",
+      "to": "param:etu.triggerDelayMs",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:etu.triggerDelayMs",
+      "to": "eq:DIM-EQ-14",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:motor",
+      "to": "param:motor.freeRpm11v",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:motor.freeRpm11v",
+      "to": "eq:DIM-EQ-02",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:motor.freeRpm11v",
+      "to": "eq:MK:rpmToRadS",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:motor",
+      "to": "param:motor.noLoadCurrentA",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:motor.noLoadCurrentA",
+      "to": "eq:DIM-EQ-02",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:motor.noLoadCurrentA",
+      "to": "eq:DIM-EQ-03",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:motor",
+      "to": "param:motor.armatureResistanceOhm",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:motor.armatureResistanceOhm",
+      "to": "eq:DIM-EQ-01",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:motor.armatureResistanceOhm",
+      "to": "eq:DIM-EQ-05",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:motor.armatureResistanceOhm",
+      "to": "eq:DIM-EQ-13",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:gears",
+      "to": "param:gears.stage1",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:gears.stage1",
+      "to": "eq:MK:gearTrainRatio",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:gears",
+      "to": "param:gears.stage2",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:gears.stage2",
+      "to": "eq:MK:gearTrainRatio",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:gears",
+      "to": "param:gears.stage3",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:gears.stage3",
+      "to": "eq:MK:gearTrainRatio",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:gears",
+      "to": "param:gears.sectorTeeth",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:gears.sectorTeeth",
+      "to": "eq:DIM-EQ-06",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:gears.sectorTeeth",
+      "to": "eq:DIM-EQ-14",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:gears.sectorTeeth",
+      "to": "eq:MK:wrapAngle",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:gears",
+      "to": "param:gears.cyclesPerRev",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:gears.cyclesPerRev",
+      "to": "eq:DIM-EQ-14",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:gears.cyclesPerRev",
+      "to": "eq:MK:gearTrainRatio",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:gears",
+      "to": "param:gears.efficiency",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:gears.efficiency",
+      "to": "eq:DIM-EQ-03",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:spring",
+      "to": "param:spring.preloadN",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:spring.preloadN",
+      "to": "eq:DIM-EQ-06",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:spring.preloadN",
+      "to": "eq:MK:springEnergy",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:spring",
+      "to": "param:spring.fullCompressedN",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:spring.fullCompressedN",
+      "to": "eq:DIM-EQ-06",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:spring.fullCompressedN",
+      "to": "eq:MK:springEnergy",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:piston",
+      "to": "param:piston.massG",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:piston.massG",
+      "to": "eq:DIM-EQ-08",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:piston.massG",
+      "to": "eq:DIM-EQ-09",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:piston.massG",
+      "to": "eq:MK:kineticEnergy",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:piston",
+      "to": "param:piston.teethEngaged",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:piston.teethEngaged",
+      "to": "eq:DIM-EQ-06",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:cylinder",
+      "to": "param:cylinder.portRatio",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:cylinder.portRatio",
+      "to": "eq:DIM-EQ-07",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:cylinder",
+      "to": "param:cylinder.barrelLengthMm",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:cylinder.barrelLengthMm",
+      "to": "eq:DIM-EQ-09",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:cylinder.barrelLengthMm",
+      "to": "eq:DIM-EQ-10",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:cylinder",
+      "to": "param:cylinder.bbMassG",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:cylinder.bbMassG",
+      "to": "eq:DIM-EQ-09",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:cylinder.bbMassG",
+      "to": "eq:DIM-EQ-10",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:cylinder.bbMassG",
+      "to": "eq:DIM-EQ-11",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:cylinder.bbMassG",
+      "to": "eq:MK:kineticEnergy",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:cylinder",
+      "to": "param:cylinder.sealEfficiency",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:cylinder.sealEfficiency",
+      "to": "eq:DIM-EQ-07",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "param:cylinder.sealEfficiency",
+      "to": "eq:DIM-EQ-08",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:shell",
+      "to": "param:shell.frictionFactor",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:shell.frictionFactor",
+      "to": "eq:DIM-EQ-03",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "component:shell",
+      "to": "param:shell.ratedWindowForceN",
+      "rel": "HAS_PARAMETER"
+    },
+    {
+      "from": "param:shell.ratedWindowForceN",
+      "to": "eq:DIM-EQ-06",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "eq:MK:MPS_TO_FPS",
+      "to": "eq:MK:msToFps",
+      "rel": "FEEDS_EQUATION"
+    },
+    {
+      "from": "eq:DIM-EQ-02",
+      "to": "state:theta",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-14",
+      "to": "state:theta",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:gearTrainRatio",
+      "to": "state:theta",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:wrapAngle",
+      "to": "state:theta",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-02",
+      "to": "state:omega",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-03",
+      "to": "state:omega",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-04",
+      "to": "state:omega",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:rpmToRadS",
+      "to": "state:omega",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:diffOfSquares",
+      "to": "state:omega",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-01",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-03",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-05",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-12",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-13",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:diffOfSquares",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:batteryOpVoltage",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:batteryMaxContinuousA",
+      "to": "state:I_arm",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-06",
+      "to": "state:x_piston",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:springEnergy",
+      "to": "state:x_piston",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:lerp",
+      "to": "state:x_piston",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:crossingFraction",
+      "to": "state:x_piston",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-08",
+      "to": "state:v_piston",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:kineticEnergy",
+      "to": "state:v_piston",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-07",
+      "to": "state:P_cyl",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-08",
+      "to": "state:P_cyl",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:polytropicPressure",
+      "to": "state:P_cyl",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-09",
+      "to": "state:x_bb",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-09",
+      "to": "state:v_bb",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-10",
+      "to": "state:v_bb",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:DIM-EQ-11",
+      "to": "state:v_bb",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:kineticEnergy",
+      "to": "state:v_bb",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "eq:MK:msToFps",
+      "to": "state:v_bb",
+      "rel": "UPDATES_STATE"
+    },
+    {
+      "from": "state:v_bb",
+      "to": "output:fpsActual",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:P_cyl",
+      "to": "output:fpsActual",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:x_piston",
+      "to": "output:fpsActual",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:v_bb",
+      "to": "output:fps020",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:P_cyl",
+      "to": "output:fps020",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:v_bb",
+      "to": "output:muzzleEnergyJ",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:P_cyl",
+      "to": "output:muzzleEnergyJ",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:theta",
+      "to": "output:rofRps",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:omega",
+      "to": "output:rofRps",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:I_arm",
+      "to": "output:rofRps",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:theta",
+      "to": "output:lockTimeMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:omega",
+      "to": "output:lockTimeMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:I_arm",
+      "to": "output:lockTimeMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:x_piston",
+      "to": "output:lockTimeMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:theta",
+      "to": "output:pmeMarginMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:omega",
+      "to": "output:pmeMarginMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:x_piston",
+      "to": "output:pmeMarginMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:v_piston",
+      "to": "output:pmeMarginMs",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:I_arm",
+      "to": "output:peakCurrentA",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:omega",
+      "to": "output:peakCurrentA",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:I_arm",
+      "to": "output:steadyCurrentA",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:omega",
+      "to": "output:steadyCurrentA",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:I_arm",
+      "to": "output:armatureTempRise100ShotsC",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:theta",
+      "to": "output:armatureTempRise100ShotsC",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:I_arm",
+      "to": "output:shotsPerPack",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:theta",
+      "to": "output:shotsPerPack",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:x_piston",
+      "to": "output:volRatio",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:P_cyl",
+      "to": "output:volRatio",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:v_piston",
+      "to": "output:ePistonImpactJ",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "state:x_piston",
+      "to": "output:ePistonImpactJ",
+      "rel": "DERIVES_OUTPUT"
+    },
+    {
+      "from": "component:shell",
+      "to": "constraint:COMPAT_ARCH",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "component:motor",
+      "to": "constraint:COMPAT_ARCH",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:DIM-KVL",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:DIM-KVL",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:DIM-KVL",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:DIM-TORQUE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:DIM-TORQUE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:DIM-TORQUE",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:DIM-PNEU",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:DIM-PNEU",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:DIM-PNEU",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:DIM-IMPULSE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:DIM-IMPULSE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:DIM-IMPULSE",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:LAW-KTKE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:LAW-KTKE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:LAW-KTKE",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:LAW-VWORK",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:LAW-VWORK",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:LAW-VWORK",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:LAW-ELEC-E",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:LAW-ELEC-E",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:LAW-ELEC-E",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:LAW-BB-MOM",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:LAW-BB-MOM",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:LAW-BB-MOM",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:LAW-PNEU-E",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:LAW-PNEU-E",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:LAW-PNEU-E",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:SANITY-STALL",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:SANITY-STALL",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:SANITY-STALL",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:SANITY-BOUNDS",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:SANITY-BOUNDS",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:SANITY-BOUNDS",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:SANITY-CRATE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:SANITY-CRATE",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:SANITY-CRATE",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "constraint:NUM-RK4",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "constraint:NUM-RK4",
+      "rel": "CONSTRAINED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "constraint:NUM-RK4",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "eq:DIM-EQ-02",
+      "to": "asm:KT_KE_IDENTITY",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-03",
+      "to": "asm:KT_KE_IDENTITY",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-07",
+      "to": "asm:POLYTROPIC_N138",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-08",
+      "to": "asm:POLYTROPIC_N138",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-06",
+      "to": "asm:LUMPED_SPRING",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:MK:springEnergy",
+      "to": "asm:LUMPED_SPRING",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-01",
+      "to": "asm:NOMINAL_SOC",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:MK:batteryOpVoltage",
+      "to": "asm:NOMINAL_SOC",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-13",
+      "to": "asm:LUMPED_THERMAL",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-09",
+      "to": "asm:1D_BALLISTIC",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-10",
+      "to": "asm:1D_BALLISTIC",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "eq:DIM-EQ-11",
+      "to": "asm:1D_BALLISTIC",
+      "rel": "ASSUMES"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "lim:3D_NOZZLE_LOSS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:fps020",
+      "to": "lim:3D_NOZZLE_LOSS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:muzzleEnergyJ",
+      "to": "lim:3D_NOZZLE_LOSS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:volRatio",
+      "to": "lim:3D_NOZZLE_LOSS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "lim:HOPUP_MAGNUS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:fps020",
+      "to": "lim:HOPUP_MAGNUS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:muzzleEnergyJ",
+      "to": "lim:HOPUP_MAGNUS",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "lim:LIPO_PEUKERT",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:lockTimeMs",
+      "to": "lim:LIPO_PEUKERT",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:peakCurrentA",
+      "to": "lim:LIPO_PEUKERT",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:steadyCurrentA",
+      "to": "lim:LIPO_PEUKERT",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:shotsPerPack",
+      "to": "lim:LIPO_PEUKERT",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:armatureTempRise100ShotsC",
+      "to": "lim:LIPO_PEUKERT",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:rofRps",
+      "to": "lim:GEAR_SHIMMING",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:lockTimeMs",
+      "to": "lim:GEAR_SHIMMING",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:peakCurrentA",
+      "to": "lim:GEAR_SHIMMING",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:steadyCurrentA",
+      "to": "lim:GEAR_SHIMMING",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:pmeMarginMs",
+      "to": "lim:GEAR_SHIMMING",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:ePistonImpactJ",
+      "to": "lim:GEAR_SHIMMING",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:fpsActual",
+      "to": "lim:STP_AIR_DENSITY",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:muzzleEnergyJ",
+      "to": "lim:STP_AIR_DENSITY",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:pmeMarginMs",
+      "to": "lim:STP_AIR_DENSITY",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "output:ePistonImpactJ",
+      "to": "lim:STP_AIR_DENSITY",
+      "rel": "LIMITED_BY"
+    },
+    {
+      "from": "test:TEST-01",
+      "to": "eq:DIM-EQ-02",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-01",
+      "to": "eq:DIM-EQ-03",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-01",
+      "to": "state:omega",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-01",
+      "to": "state:I_arm",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "eq:DIM-EQ-01",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "eq:DIM-EQ-04",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "eq:DIM-EQ-05",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "eq:DIM-EQ-06",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "eq:DIM-EQ-12",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-02",
+      "to": "eq:DIM-EQ-13",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-03",
+      "to": "eq:DIM-EQ-07",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-03",
+      "to": "eq:DIM-EQ-08",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-03",
+      "to": "eq:DIM-EQ-09",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-03",
+      "to": "eq:DIM-EQ-10",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-03",
+      "to": "eq:DIM-EQ-11",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-04",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-04",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-04",
+      "to": "output:lockTimeMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-05",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-05",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-05",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-05",
+      "to": "output:shotsPerPack",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-06",
+      "to": "output:peakCurrentA",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-06",
+      "to": "output:steadyCurrentA",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-06",
+      "to": "output:armatureTempRise100ShotsC",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-07",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-07",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-07",
+      "to": "output:volRatio",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-08",
+      "to": "state:I_arm",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-08",
+      "to": "state:x_piston",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-08",
+      "to": "eq:MK:lerp",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-08",
+      "to": "eq:MK:crossingFraction",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-09",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-09",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-09",
+      "to": "output:lockTimeMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-09",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-10",
+      "to": "constraint:COMPAT_ARCH",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-10",
+      "to": "output:ePistonImpactJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-10",
+      "to": "output:fps020",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-11",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-11",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-11",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-12",
+      "to": "eq:DIM-EQ-01",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-12",
+      "to": "eq:DIM-EQ-06",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-12",
+      "to": "eq:DIM-EQ-07",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-13",
+      "to": "state:theta",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-13",
+      "to": "state:v_bb",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-13",
+      "to": "eq:DIM-EQ-14",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:MPS_TO_FPS",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:lerp",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:crossingFraction",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:diffOfSquares",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:kineticEnergy",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:springEnergy",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:batteryOpVoltage",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:batteryMaxContinuousA",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:gearTrainRatio",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:rpmToRadS",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:msToFps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:polytropicPressure",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-14",
+      "to": "eq:MK:wrapAngle",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-01",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-02",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-03",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-04",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-05",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-06",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-07",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-08",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-09",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-10",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-11",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-12",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-13",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-15",
+      "to": "eq:DIM-EQ-14",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-16",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-16",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-16",
+      "to": "state:omega",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-16",
+      "to": "state:v_piston",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-17",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-17",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-17",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-18",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-18",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-18",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-19",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-19",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-19",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-20",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-20",
+      "to": "output:steadyCurrentA",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-20",
+      "to": "output:lockTimeMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-20",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-21",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-21",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-21",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-22",
+      "to": "output:fpsActual",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-22",
+      "to": "output:rofRps",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-22",
+      "to": "output:muzzleEnergyJ",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-22",
+      "to": "output:pmeMarginMs",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:shell",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:spring",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:piston",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:cylinder",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:motor",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:gears",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:etu",
+      "rel": "VALIDATED_BY"
+    },
+    {
+      "from": "test:TEST-23",
+      "to": "component:battery",
+      "rel": "VALIDATED_BY"
+    }
+  ],
+  "audit": {
+    "nodeCount": 131,
+    "edgeCount": 325,
+    "typeCounts": {
+      "COMPONENT": 8,
+      "PARAMETER": 28,
+      "EQUATION": 27,
+      "STATE": 8,
+      "OUTPUT": 12,
+      "CONSTRAINT": 14,
+      "TEST": 23,
+      "ASSUMPTION": 6,
+      "LIMITATION": 5
+    },
+    "undocumentedParameters": [],
+    "undocumentedEquations": [],
+    "disconnectedConstraints": [],
+    "disconnectedEquations": [],
+    "orphanTests": [],
+    "incompleteProvenanceOutputs": [],
+    "healthy": true
+  },
+  "syncChecks": [
+    {
+      "id": "SYNC-01",
+      "name": "All Catalog.ASSEMBLY_HIERARCHY slots synced as COMPONENT nodes",
+      "pass": true,
+      "detail": "8/8 physical components synced"
+    },
+    {
+      "id": "SYNC-02",
+      "name": "All MathKernel primitives synced as EQUATION nodes",
+      "pass": true,
+      "detail": "13/13 MathKernel equations synced"
+    },
+    {
+      "id": "SYNC-03",
+      "name": "All 14 SI Dim.verifyPhysicsEquations synced as EQUATION nodes",
+      "pass": true,
+      "detail": "14/14 SI governing equations synced"
+    },
+    {
+      "id": "SYNC-04",
+      "name": "All live Research.runSelfTestSuite() tests synced as TEST nodes",
+      "pass": true,
+      "detail": "23/23 validation tests synced"
+    },
+    {
+      "id": "SYNC-05",
+      "name": "All live physicsCompiler checks synced as CONSTRAINT nodes",
+      "pass": true,
+      "detail": "13/13 live compiler constraints synced"
+    },
+    {
+      "id": "SYNC-06",
+      "name": "All displayed epistemicAudit outputs have 100% complete backward provenance",
+      "pass": true,
+      "detail": "12/12 outputs trace cleanly to components, parameters, equations, states, assumptions, limitations, and tests"
+    },
+    {
+      "id": "SYNC-07",
+      "name": "Negative-injection test: auditGraph() detects dropped validation & limitation edges",
+      "pass": true,
+      "detail": "Injected limitation gap & disconnected constraint both caught immediately"
+    },
+    {
+      "id": "SYNC-08",
+      "name": "Zero ghost PARAMETER nodes with undefined catalog values",
+      "pass": true,
+      "detail": "28/28 PARAMETER nodes resolved to live catalog values"
+    }
+  ],
+  "sampleProvenanceTraces": {
+    "fpsActual": {
+      "provenanceComplete": true,
+      "components": [
+        "component:piston",
+        "component:cylinder",
+        "component:gears",
+        "component:spring",
+        "component:shell"
+      ],
+      "parameterCount": 10,
+      "equationCount": 13,
+      "states": [
+        "state:v_bb",
+        "state:P_cyl",
+        "state:x_piston"
+      ],
+      "assumptions": [
+        "asm:1D_BALLISTIC",
+        "asm:POLYTROPIC_N138",
+        "asm:LUMPED_SPRING"
+      ],
+      "limitations": [
+        "lim:3D_NOZZLE_LOSS",
+        "lim:HOPUP_MAGNUS",
+        "lim:STP_AIR_DENSITY"
+      ],
+      "tests": [
+        "test:TEST-05",
+        "test:TEST-07",
+        "test:TEST-09",
+        "test:TEST-17",
+        "test:TEST-18",
+        "test:TEST-19",
+        "test:TEST-21",
+        "test:TEST-22",
+        "test:TEST-13",
+        "test:TEST-08",
+        "test:TEST-03",
+        "test:TEST-15",
+        "test:TEST-14",
+        "test:TEST-12",
+        "test:TEST-02",
+        "test:TEST-23"
+      ]
+    },
+    "rofRps": {
+      "provenanceComplete": true,
+      "components": [
+        "component:motor",
+        "component:etu",
+        "component:gears",
+        "component:shell",
+        "component:battery"
+      ],
+      "parameterCount": 19,
+      "equationCount": 14,
+      "states": [
+        "state:theta",
+        "state:omega",
+        "state:I_arm"
+      ],
+      "assumptions": [
+        "asm:KT_KE_IDENTITY",
+        "asm:NOMINAL_SOC",
+        "asm:LUMPED_THERMAL"
+      ],
+      "limitations": [
+        "lim:LIPO_PEUKERT",
+        "lim:GEAR_SHIMMING"
+      ],
+      "tests": [
+        "test:TEST-04",
+        "test:TEST-05",
+        "test:TEST-09",
+        "test:TEST-11",
+        "test:TEST-16",
+        "test:TEST-17",
+        "test:TEST-18",
+        "test:TEST-19",
+        "test:TEST-20",
+        "test:TEST-21",
+        "test:TEST-22",
+        "test:TEST-13",
+        "test:TEST-01",
+        "test:TEST-08",
+        "test:TEST-15",
+        "test:TEST-14",
+        "test:TEST-02",
+        "test:TEST-12",
+        "test:TEST-23"
+      ]
+    },
+    "pmeMarginMs": {
+      "provenanceComplete": true,
+      "components": [
+        "component:motor",
+        "component:etu",
+        "component:gears",
+        "component:shell",
+        "component:spring",
+        "component:piston",
+        "component:cylinder"
+      ],
+      "parameterCount": 18,
+      "equationCount": 14,
+      "states": [
+        "state:theta",
+        "state:omega",
+        "state:x_piston",
+        "state:v_piston"
+      ],
+      "assumptions": [
+        "asm:KT_KE_IDENTITY",
+        "asm:LUMPED_SPRING",
+        "asm:POLYTROPIC_N138"
+      ],
+      "limitations": [
+        "lim:GEAR_SHIMMING",
+        "lim:STP_AIR_DENSITY"
+      ],
+      "tests": [
+        "test:TEST-04",
+        "test:TEST-09",
+        "test:TEST-11",
+        "test:TEST-16",
+        "test:TEST-18",
+        "test:TEST-20",
+        "test:TEST-22",
+        "test:TEST-13",
+        "test:TEST-01",
+        "test:TEST-08",
+        "test:TEST-15",
+        "test:TEST-14",
+        "test:TEST-02",
+        "test:TEST-12",
+        "test:TEST-03",
+        "test:TEST-23"
+      ]
+    },
+    "peakCurrentA": {
+      "provenanceComplete": true,
+      "components": [
+        "component:battery",
+        "component:etu",
+        "component:motor",
+        "component:gears",
+        "component:shell"
+      ],
+      "parameterCount": 12,
+      "equationCount": 11,
+      "states": [
+        "state:I_arm",
+        "state:omega"
+      ],
+      "assumptions": [
+        "asm:NOMINAL_SOC",
+        "asm:KT_KE_IDENTITY",
+        "asm:LUMPED_THERMAL"
+      ],
+      "limitations": [
+        "lim:LIPO_PEUKERT",
+        "lim:GEAR_SHIMMING"
+      ],
+      "tests": [
+        "test:TEST-06",
+        "test:TEST-01",
+        "test:TEST-08",
+        "test:TEST-16",
+        "test:TEST-02",
+        "test:TEST-12",
+        "test:TEST-15",
+        "test:TEST-14",
+        "test:TEST-23"
+      ]
+    },
+    "shotsPerPack": {
+      "provenanceComplete": true,
+      "components": [
+        "component:battery",
+        "component:etu",
+        "component:motor",
+        "component:gears",
+        "component:shell"
+      ],
+      "parameterCount": 19,
+      "equationCount": 12,
+      "states": [
+        "state:I_arm",
+        "state:theta"
+      ],
+      "assumptions": [
+        "asm:NOMINAL_SOC",
+        "asm:KT_KE_IDENTITY",
+        "asm:LUMPED_THERMAL"
+      ],
+      "limitations": [
+        "lim:LIPO_PEUKERT"
+      ],
+      "tests": [
+        "test:TEST-05",
+        "test:TEST-01",
+        "test:TEST-08",
+        "test:TEST-13",
+        "test:TEST-02",
+        "test:TEST-12",
+        "test:TEST-15",
+        "test:TEST-14",
+        "test:TEST-23"
+      ]
+    }
+  }
+}

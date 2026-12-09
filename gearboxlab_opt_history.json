@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "label": "v15-baseline",
+      "timestamp": "2026-12-09T01:27:18.693Z",
+      "htmlBytes": 390420,
+      "static": {
+        "totalJsLines": 3910,
+        "totalFunctions": 49,
+        "duplicatedBlockCount": 0,
+        "openOpportunities": [
+          "OPT-ZERO-ALLOC-RK4",
+          "OPT-STAGE-DECOUPLE-GUM",
+          "OPT-CONSOLIDATE-INTERP",
+          "OPT-PARALLEL-SWEEP"
+        ]
+      },
+      "bench": {
+        "fullSolve6Ms": 117.57,
+        "fastSolve60Ms": 40.5,
+        "discoveryMs": 272.27,
+        "discoveryEvals": 298,
+        "selfTestPassed": 12,
+        "selfTestTotal": 12,
+        "selfTestMs": 500.6,
+        "benchCsv500Ms": 11.56,
+        "hashes": {
+          "v2_stock_m4": {
+            "configHash": "D7E8672078748689",
+            "stateHash": "6A99A64455740A16",
+            "rofRps": 12.5,
+            "fpsActual": 294,
+            "pmeMarginMs": 28.8,
+            "gumRofCi": 0.7,
+            "gumFpsCi": 19
+          },
+          "v2_g2_ssg_crisp": {
+            "configHash": "1184ADFA4350BC25",
+            "stateHash": "08CD1969D799B4A2",
+            "rofRps": 22.2,
+            "fpsActual": 317,
+            "pmeMarginMs": 17.6,
+            "gumRofCi": 1.2,
+            "gumFpsCi": 20
+          },
+          "v3_stock_ak74": {
+            "configHash": "9EB9E85ECEB4726E",
+            "stateHash": "009D52C3DDAAAF6A",
+            "rofRps": 12.1,
+            "fpsActual": 341,
+            "pmeMarginMs": 29.6,
+            "gumRofCi": 0.7,
+            "gumFpsCi": 21
+          },
+          "v3_cnc_13_1_ak": {
+            "configHash": "FFF77914756C76F0",
+            "stateHash": "7F8E1D7E0B677A0A",
+            "rofRps": 29.4,
+            "fpsActual": 351,
+            "pmeMarginMs": 12.2,
+            "gumRofCi": 1.6,
+            "gumFpsCi": 22
+          },
+          "v2_dsg_brushless": {
+            "configHash": "457B8620720751CA",
+            "stateHash": "2DE04EEBF1A954A2",
+            "rofRps": 61.6,
+            "fpsActual": 317,
+            "pmeMarginMs": 1.7,
+            "gumRofCi": 3.3,
+            "gumFpsCi": 20
+          },
+          "v2_pme_hazard": {
+            "configHash": "56EBB2CFE756FC7F",
+            "stateHash": "6FDA5896E3C694A8",
+            "rofRps": 43.3,
+            "fpsActual": 308,
+            "pmeMarginMs": -1.8,
+            "gumRofCi": 2.3,
+            "gumFpsCi": 19
+          }
+        }
+      },
+      "determinismPreserved": true,
+      "hashMismatches": []
+    },
+    {
+      "label": "v16-bit-exact-opt",
+      "timestamp": "2026-12-09T01:29:05.083Z",
+      "htmlBytes": 395456,
+      "static": {
+        "totalJsLines": 3988,
+        "totalFunctions": 50,
+        "duplicatedBlockCount": 0,
+        "openOpportunities": [
+          "OPT-PARALLEL-SWEEP"
+        ]
+      },
+      "bench": {
+        "fullSolve6Ms": 78.54,
+        "fastSolve60Ms": 97.86,
+        "discoveryMs": 352.35,
+        "discoveryEvals": 298,
+        "selfTestPassed": 13,
+        "selfTestTotal": 13,
+        "selfTestMs": 517.2,
+        "benchCsv500Ms": 22.88,
+        "hashes": {
+          "v2_stock_m4": {
+            "configHash": "D7E8672078748689",
+            "stateHash": "6A99A64455740A16",
+            "rofRps": 12.5,
+            "fpsActual": 294,
+            "pmeMarginMs": 28.8,
+            "gumRofCi": 0.7,
+            "gumFpsCi": 19
+          },
+          "v2_g2_ssg_crisp": {
+            "configHash": "1184ADFA4350BC25",
+            "stateHash": "08CD1969D799B4A2",
+            "rofRps": 22.2,
+            "fpsActual": 317,
+            "pmeMarginMs": 17.6,
+            "gumRofCi": 1.2,
+            "gumFpsCi": 20
+          },
+          "v3_stock_ak74": {
+            "configHash": "9EB9E85ECEB4726E",
+            "stateHash": "009D52C3DDAAAF6A",
+            "rofRps": 12.1,
+            "fpsActual": 341,
+            "pmeMarginMs": 29.6,
+            "gumRofCi": 0.7,
+            "gumFpsCi": 21
+          },
+          "v3_cnc_13_1_ak": {
+            "configHash": "FFF77914756C76F0",
+            "stateHash": "7F8E1D7E0B677A0A",
+            "rofRps": 29.4,
+            "fpsActual": 351,
+            "pmeMarginMs": 12.2,
+            "gumRofCi": 1.6,
+            "gumFpsCi": 22
+          },
+          "v2_dsg_brushless": {
+            "configHash": "457B8620720751CA",
+            "stateHash": "2DE04EEBF1A954A2",
+            "rofRps": 61.6,
+            "fpsActual": 317,
+            "pmeMarginMs": 1.7,
+            "gumRofCi": 3.3,
+            "gumFpsCi": 20
+          },
+          "v2_pme_hazard": {
+            "configHash": "56EBB2CFE756FC7F",
+            "stateHash": "6FDA5896E3C694A8",
+            "rofRps": 43.3,
+            "fpsActual": 308,
+            "pmeMarginMs": -1.8,
+            "gumRofCi": 2.3,
+            "gumFpsCi": 19
+          }
+        }
+      },
+      "determinismPreserved": true,
+      "hashMismatches": []
+    },
+    {
+      "label": "v17-stage-factored-cache",
+      "timestamp": "2026-12-09T03:33:42.623Z",
+      "htmlBytes": 395964,
+      "static": {
+        "totalJsLines": 3992,
+        "totalFunctions": 50,
+        "duplicatedBlockCount": 0,
+        "openOpportunities": [
+          "OPT-PARALLEL-SWEEP"
+        ]
+      },
+      "bench": {
+        "fullSolve6Ms": 78.05,
+        "fastSolve60Ms": 97.59,
+        "discoveryMs": 353.19,
+        "discoveryEvals": 298,
+        "selfTestPassed": 13,
+        "selfTestTotal": 13,
+        "selfTestMs": 533,
+        "benchCsv500Ms": 15.36,
+        "hashes": {
+          "v2_stock_m4": {
+            "configHash": "D7E8672078748689",
+            "stateHash": "6A99A64455740A16",
+            "rofRps": 12.5,
+            "fpsActual": 294,
+            "pmeMarginMs": 28.8,
+            "gumRofCi": 0.7,
+            "gumFpsCi": 19
+          },
+          "v2_g2_ssg_crisp": {
+            "configHash": "1184ADFA4350BC25",
+            "stateHash": "08CD1969D799B4A2",
+            "rofRps": 22.2,
+            "fpsActual": 317,
+            "pmeMarginMs": 17.6,
+            "gumRofCi": 1.2,
+            "gumFpsCi": 20
+          },
+          "v3_stock_ak74": {
+            "configHash": "9EB9E85ECEB4726E",
+            "stateHash": "009D52C3DDAAAF6A",
+            "rofRps": 12.1,
+            "fpsActual": 341,
+            "pmeMarginMs": 29.6,
+            "gumRofCi": 0.7,
+            "gumFpsCi": 21
+          },
+          "v3_cnc_13_1_ak": {
+            "configHash": "FFF77914756C76F0",
+            "stateHash": "7F8E1D7E0B677A0A",
+            "rofRps": 29.4,
+            "fpsActual": 351,
+            "pmeMarginMs": 12.2,
+            "gumRofCi": 1.6,
+            "gumFpsCi": 22
+          },
+          "v2_dsg_brushless": {
+            "configHash": "457B8620720751CA",
+            "stateHash": "2DE04EEBF1A954A2",
+            "rofRps": 61.6,
+            "fpsActual": 317,
+            "pmeMarginMs": 1.7,
+            "gumRofCi": 3.3,
+            "gumFpsCi": 20
+          },
+          "v2_pme_hazard": {
+            "configHash": "56EBB2CFE756FC7F",
+            "stateHash": "6FDA5896E3C694A8",
+            "rofRps": 43.3,
+            "fpsActual": 308,
+            "pmeMarginMs": -1.8,
+            "gumRofCi": 2.3,
+            "gumFpsCi": 19
+          }
+        }
+      },
+      "determinismPreserved": true,
+      "hashMismatches": []
+    }
+  ]
+}

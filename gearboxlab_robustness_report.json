@@ -1,0 +1,294 @@
+{
+  "generatedAt": "2026-12-09T17:14:02.353Z",
+  "version": "v19-robustness-lab",
+  "operatingDomainMap": {
+    "totalSamples": 160,
+    "regions": {
+      "STABLE_NOMINAL": 127,
+      "PHYSICALLY_UNSTABLE": 4,
+      "NUMERICALLY_UNSTABLE": 0,
+      "INVALID_DOMAIN": 10,
+      "INSUFFICIENTLY_UNDERSTOOD": 19
+    },
+    "physicalInstabilityBreakdown": {
+      "PHYS_PME_CRASH": 4,
+      "PHYS_LOCKED_ROTOR_STALL": 0,
+      "PHYS_OVERCURRENT_STRESS": 0
+    }
+  },
+  "investigations": {
+    "inv1_numericalVsPhysical": [
+      {
+        "id": "v2_stock_m4",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0037,
+        "reason": "Converged (dt drift 0.004%, PME margin +28.8 ms)"
+      },
+      {
+        "id": "v2_g2_ssg_crisp",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0054,
+        "reason": "Converged (dt drift 0.005%, PME margin +17.6 ms)"
+      },
+      {
+        "id": "v3_stock_ak74",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0027,
+        "reason": "Converged (dt drift 0.003%, PME margin +29.6 ms)"
+      },
+      {
+        "id": "v3_cnc_13_1_ak",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0139,
+        "reason": "Converged (dt drift 0.014%, PME margin +12.2 ms)"
+      },
+      {
+        "id": "v2_dsg_brushless",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0061,
+        "reason": "Converged (dt drift 0.006%, PME margin +1.7 ms)"
+      },
+      {
+        "id": "v2_pme_hazard",
+        "region": "PHYSICALLY_UNSTABLE",
+        "numDriftPct": 0.0026,
+        "reason": "PHYS_PME_CRASH"
+      },
+      {
+        "id": "ADV-STALL-EXTREME",
+        "region": "PHYSICALLY_UNSTABLE",
+        "numDriftPct": 0.0045,
+        "reason": "PHYS_LOCKED_ROTOR_STALL"
+      },
+      {
+        "id": "ADV-ULTRA-LIGHT-PISTON",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0037,
+        "reason": "Converged (dt drift 0.004%, PME margin +29.2 ms)"
+      },
+      {
+        "id": "ADV-HEAVY-PISTON-SHORT-BARREL",
+        "region": "INSUFFICIENTLY_UNDERSTOOD",
+        "numDriftPct": 0.0131,
+        "reason": "1D pneumatic boundary (volRatio=5.22)"
+      },
+      {
+        "id": "ADV-LONG-BARREL-LOW-PORT",
+        "region": "INSUFFICIENTLY_UNDERSTOOD",
+        "numDriftPct": 0.0088,
+        "reason": "1D pneumatic boundary (volRatio=0.61)"
+      },
+      {
+        "id": "ADV-MAX-SHORT-STROKE",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0049,
+        "reason": "Converged (dt drift 0.005%, PME margin +34.8 ms)"
+      },
+      {
+        "id": "ADV-NEAR-STALL-SLOW",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0043,
+        "reason": "Converged (dt drift 0.004%, PME margin +38.9 ms)"
+      }
+    ],
+    "inv2_initialConditionSensitivity": [
+      {
+        "eps": 0.000001,
+        "lipschitzRof": 0.075,
+        "lipschitzVel": 0.586,
+        "bounded": true
+      },
+      {
+        "eps": 0.0001,
+        "lipschitzRof": 0.66,
+        "lipschitzVel": 0.586,
+        "bounded": true
+      },
+      {
+        "eps": 0.01,
+        "lipschitzRof": 0.188,
+        "lipschitzVel": 0.621,
+        "bounded": true
+      }
+    ],
+    "inv3_discontinuities": {
+      "stallCliff": {
+        "paramName": "springScale -> rofRps",
+        "maxJump": 0.183,
+        "transition": [
+          2.15,
+          2.2,
+          9.466,
+          9.283
+        ]
+      },
+      "portKink": {
+        "paramName": "portRatio -> vActualMs",
+        "maxJump": 1.357,
+        "transition": [
+          0.55,
+          0.6,
+          84.565,
+          85.923
+        ]
+      }
+    },
+    "inv4_constraintInteractions": [
+      {
+        "shortStrokeTeeth": 0,
+        "portRatio": 0.55,
+        "bbMassG": 0.2,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 1.35,
+        "muzzleEnergyJ": 0.994,
+        "numDriftPct": 0.0037
+      },
+      {
+        "shortStrokeTeeth": 0,
+        "portRatio": 0.55,
+        "bbMassG": 0.4,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 1.35,
+        "muzzleEnergyJ": 0.675,
+        "numDriftPct": 0.0037
+      },
+      {
+        "shortStrokeTeeth": 0,
+        "portRatio": 1,
+        "bbMassG": 0.2,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 2.45,
+        "muzzleEnergyJ": 1.072,
+        "numDriftPct": 0.0037
+      },
+      {
+        "shortStrokeTeeth": 0,
+        "portRatio": 1,
+        "bbMassG": 0.4,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 2.45,
+        "muzzleEnergyJ": 0.92,
+        "numDriftPct": 0.0048
+      },
+      {
+        "shortStrokeTeeth": 3,
+        "portRatio": 0.55,
+        "bbMassG": 0.2,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 1.35,
+        "muzzleEnergyJ": 0.994,
+        "numDriftPct": 0.0037
+      },
+      {
+        "shortStrokeTeeth": 3,
+        "portRatio": 0.55,
+        "bbMassG": 0.4,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 1.35,
+        "muzzleEnergyJ": 0.675,
+        "numDriftPct": 0.0037
+      },
+      {
+        "shortStrokeTeeth": 3,
+        "portRatio": 1,
+        "bbMassG": 0.2,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 2.45,
+        "muzzleEnergyJ": 1.072,
+        "numDriftPct": 0.0037
+      },
+      {
+        "shortStrokeTeeth": 3,
+        "portRatio": 1,
+        "bbMassG": 0.4,
+        "region": "STABLE_NOMINAL",
+        "volRatio": 2.45,
+        "muzzleEnergyJ": 0.92,
+        "numDriftPct": 0.0048
+      }
+    ],
+    "inv5_floatingPointAccumulation": {
+      "cycleTimeMs": 94.19,
+      "estimatedRk4Steps": 5652,
+      "elecEnergyResidualPct": 0.006,
+      "virtualWorkResidualPct": 0.0049,
+      "bbMomentumResidualPct": -0.0204,
+      "bounded": true
+    },
+    "inv6_parameterInteractions": [
+      {
+        "label": "pistonMassG (12g vs 36g) x bbMassG (0.20g vs 0.40g) [Joule Creep]",
+        "metric": "muzzleEnergyJ",
+        "y00": 0.847,
+        "y11": 1.227,
+        "crossEffect": 0.0861,
+        "crossPct": 10.17
+      },
+      {
+        "label": "springScale (0.8 vs 1.4) x rBatScale (0.5 vs 2.0) [Voltage-Sag ROF]",
+        "metric": "rofRps",
+        "y00": 13.081,
+        "y11": 11.049,
+        "crossEffect": -0.3133,
+        "crossPct": -2.4
+      }
+    ],
+    "inv7_degenerateConfigs": [
+      {
+        "id": "DEG-MIN-BARREL",
+        "region": "INSUFFICIENTLY_UNDERSTOOD",
+        "numDriftPct": 0.0042,
+        "reason": "1D pneumatic boundary (volRatio=5.74)"
+      },
+      {
+        "id": "DEG-MAX-BARREL",
+        "region": "INSUFFICIENTLY_UNDERSTOOD",
+        "numDriftPct": 0.0039,
+        "reason": "1D pneumatic boundary (volRatio=0.88)"
+      },
+      {
+        "id": "DEG-MIN-BB",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0037,
+        "reason": "Converged (dt drift 0.004%, PME margin +31.1 ms)"
+      },
+      {
+        "id": "DEG-MAX-BB",
+        "region": "STABLE_NOMINAL",
+        "numDriftPct": 0.0064,
+        "reason": "Converged (dt drift 0.006%, PME margin +27.2 ms)"
+      }
+    ]
+  },
+  "discoveredNumericalFailures": [],
+  "regressions": {
+    "passed": 4,
+    "total": 4,
+    "results": [
+      {
+        "id": "ROB-REG-01",
+        "pass": true,
+        "observedRegion": "PHYSICALLY_UNSTABLE",
+        "numDriftPct": 0.0026
+      },
+      {
+        "id": "ROB-REG-02",
+        "pass": true,
+        "observedRegion": "PHYSICALLY_UNSTABLE",
+        "numDriftPct": 0.0045
+      },
+      {
+        "id": "ROB-REG-03",
+        "pass": true,
+        "observedRegion": "STABLE_NOMINAL",
+        "numDriftPct": 0.0037
+      },
+      {
+        "id": "ROB-REG-04",
+        "pass": true,
+        "observedRegion": "STABLE_NOMINAL",
+        "numDriftPct": 0.0041
+      }
+    ]
+  }
+}

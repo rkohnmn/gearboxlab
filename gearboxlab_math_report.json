@@ -1,0 +1,220 @@
+{
+  "generatedAt": "2026-12-09T17:13:54.655Z",
+  "version": "v18-math-kernel",
+  "summary": {
+    "staticAuditPassed": "8/8",
+    "equivalenceTestsPassed": "8/8",
+    "appSelfTestsPassed": "23/23",
+    "totalFloatingPointDivergencePairsDetected": 6
+  },
+  "staticAudit": [
+    {
+      "id": "STATIC-01",
+      "name": "No raw battery operating voltage outside MathKernel",
+      "canonical": "MathKernel.batteryOpVoltage(vNom, vChg)",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-02",
+      "name": "No raw battery max continuous current outside MathKernel",
+      "canonical": "MathKernel.batteryMaxContinuousA(capacityMah, cRating)",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-03",
+      "name": "No raw m/s->FPS constant 3.28084 outside MathKernel",
+      "canonical": "MathKernel.msToFps(vMs)",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-04",
+      "name": "No naive 3-division gear train ratio outside MathKernel",
+      "canonical": "MathKernel.gearTrainRatio(s1, s2, s3)",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-05",
+      "name": "No unfactored a*a - b*b stored energy difference outside MathKernel",
+      "canonical": "MathKernel.diffOfSquares(c3WEnd, c3W0)",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-06",
+      "name": "No raw BB or piston kinetic energy 0.5*m*v*v outside MathKernel",
+      "canonical": "MathKernel.kineticEnergy(m, v)",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-07",
+      "name": "No divergent Peak Spring Force recomputation in buildEpistemicLedger",
+      "canonical": "core.peakForceN",
+      "violations": 0,
+      "pass": true
+    },
+    {
+      "id": "STATIC-08",
+      "name": "MathKernel is frozen (Object.isFrozen)",
+      "canonical": "Object.freeze(MathKernel)",
+      "violations": 0,
+      "pass": true
+    }
+  ],
+  "equivalencePairs": [
+    {
+      "id": "EQ-01",
+      "name": "Gear Ratio: Exact Rational (n1*n2*n3)/(d1*d2*d3) vs 3-Division Product",
+      "sampleCount": 4,
+      "divergentCount": 3,
+      "maxUlp": 1,
+      "maxAbsErr": 3.552713678800501e-15,
+      "maxRelErr": 1.8978171361113784e-16,
+      "worstCase": {
+        "label": "tm_18_72_stock (10:30,10:32,20:39)",
+        "canonical": 18.72,
+        "alternative": 18.720000000000002,
+        "ulp": 1,
+        "absErr": 3.552713678800501e-15,
+        "relErr": 1.8978171361113784e-16
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-02",
+      "name": "Difference of Squares: Factored (a-b)(a+b) vs Naive a² - b²",
+      "sampleCount": 5,
+      "divergentCount": 4,
+      "maxUlp": 1353585787161,
+      "maxAbsErr": 0.004808902741476828,
+      "maxRelErr": 0.00024038733710761976,
+      "worstCase": {
+        "label": "Adversarial (1e7 + 1e-6 vs 1e7)",
+        "canonical": 20.004808902741477,
+        "alternative": 20,
+        "ulp": 1353585787161,
+        "absErr": 0.004808902741476828,
+        "relErr": 0.00024038733710761976
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-03",
+      "name": "Linear Interp: Endpoint-Exact (1-f)a+fb vs Naive a+f(b-a)",
+      "sampleCount": 5,
+      "divergentCount": 2,
+      "maxUlp": 9007199254740991,
+      "maxAbsErr": 1,
+      "maxRelErr": 1,
+      "worstCase": {
+        "label": "Extreme endpoint f=1 (a=1e16, b=1.0)",
+        "canonical": 1,
+        "alternative": 0,
+        "ulp": 9007199254740991,
+        "absErr": 1,
+        "relErr": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-04",
+      "name": "Polytropic Gas: pow(V0/V, n) vs exp(n * log(V0/V))",
+      "sampleCount": 26,
+      "divergentCount": 17,
+      "maxUlp": 4,
+      "maxAbsErr": 3.725290298461914e-9,
+      "maxRelErr": 5.179214108163545e-16,
+      "worstCase": {
+        "label": "CR=21.95x, n=1.38",
+        "canonical": 7192771.375468068,
+        "alternative": 7192771.375468072,
+        "ulp": 4,
+        "absErr": 3.725290298461914e-9,
+        "relErr": 5.179214108163545e-16
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-05",
+      "name": "Spring Energy: Trapezoidal 0.5(F0+Fpk)L vs Quadratic F0*L + 0.5kL²",
+      "sampleCount": 5,
+      "divergentCount": 0,
+      "maxUlp": 0,
+      "maxAbsErr": 0,
+      "maxRelErr": 0,
+      "worstCase": {
+        "label": "m100_v2_stock (F0=42N, Fpk=86N)",
+        "canonical": 4.3008,
+        "alternative": 4.3008,
+        "ulp": 0,
+        "absErr": 0,
+        "relErr": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-06",
+      "name": "Trace Variance: Two-Pass Σ(x-μ)²/N vs Naive One-Pass E[X²]-E[X]²",
+      "sampleCount": 3,
+      "divergentCount": 2,
+      "maxUlp": 9007199254740991,
+      "maxAbsErr": 384.0066666618983,
+      "maxRelErr": 1.0000173610986935,
+      "worstCase": {
+        "label": "Extreme-DC offset (1e9 + [0.1,0.2,0.3])",
+        "canonical": 0.0066666618983219905,
+        "alternative": -384,
+        "ulp": 9007199254740991,
+        "absErr": 384.0066666618983,
+        "relErr": 1.0000173610986935
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-07",
+      "name": "0.20g Equiv FPS: msToFps(√(2E/0.0002)) vs msToFps(v·√(m/0.0002))",
+      "sampleCount": 7,
+      "divergentCount": 1,
+      "maxUlp": 2,
+      "maxAbsErr": 1.1368683772161603e-13,
+      "maxRelErr": 2.345350375015186e-16,
+      "worstCase": {
+        "label": "0.48g BB @ 95 m/s",
+        "canonical": 484.732852424576,
+        "alternative": 484.73285242457587,
+        "ulp": 2,
+        "absErr": 1.1368683772161603e-13,
+        "relErr": 2.345350375015186e-16
+      },
+      "pass": true
+    },
+    {
+      "id": "EQ-08",
+      "name": "Battery V_op: 0.55·Vnom + 0.45·Vchg vs Vnom + 0.45·(Vchg - Vnom)",
+      "sampleCount": 3,
+      "divergentCount": 0,
+      "maxUlp": 0,
+      "maxAbsErr": 0,
+      "maxRelErr": 0,
+      "worstCase": {
+        "label": "lipo_74v_stick (7.4V/8.2V)",
+        "canonical": 7.76,
+        "alternative": 7.76,
+        "ulp": 0,
+        "absErr": 0,
+        "relErr": 0
+      },
+      "pass": true
+    }
+  ],
+  "appSelfTests": {
+    "passed": 23,
+    "total": 23,
+    "durationMs": 3422.6
+  },
+  "v17Comparison": null
+}
