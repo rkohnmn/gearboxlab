@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T17:13:54.655Z",
+  "generatedAt": "2026-12-09T17:39:17.611Z",
   "version": "v18-math-kernel",
   "summary": {
     "staticAuditPassed": "8/8",
@@ -214,7 +214,7 @@
   "appSelfTests": {
     "passed": 23,
     "total": 23,
-    "durationMs": 3422.6
+    "durationMs": 9830.7
   },
   "v17Comparison": null
 }

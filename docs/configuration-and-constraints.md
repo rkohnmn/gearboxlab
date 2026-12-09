@@ -9,7 +9,7 @@ A standard build configuration specifies:
 - Optional ballistic overrides: `bbWeightG` (default `0.25` g), `barrelLengthMm`, `barrelBoreMm`
 
 ## 2. Physics Compiler Constraints (13 Live Checks)
-Every full simulation executes the 13-check `physicsCompiler` (`gearboxlab.html:2252`), synced directly into `KnowledgeGraph` (`SYNC-05`), covering:
+Every full simulation executes the 13-check `physicsCompiler` (`index.html:2252`), synced directly into `KnowledgeGraph` (`SYNC-05`), covering:
 - **Premature Engagement (PME) timing margin** ($\Delta t_{\text{PME}} > 0$)
 - **Motor stall / minimum torque margin** (`rofRps > 0`)
 - **Shell structural load utilization & safety factor** (radiused vs. square cylinder window)

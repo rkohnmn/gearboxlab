@@ -12,7 +12,7 @@ const path = require('path');
 const vm = require('vm');
 
 const OUT_DIR = __dirname;
-const HTML_PATH = path.join(OUT_DIR, 'gearboxlab.html');
+const HTML_PATH = path.join(OUT_DIR, 'index.html');
 const REPORT_PATH = path.join(OUT_DIR, 'gearboxlab_dim_report.json');
 
 function loadApp(htmlPath) {

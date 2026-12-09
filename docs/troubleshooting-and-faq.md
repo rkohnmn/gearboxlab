@@ -3,10 +3,10 @@
 ## Troubleshooting
 
 ### The 3D viewport says "3D Viewport Offline (Three.js Unavailable)"
-You are opening `gearboxlab.html` offline or on a network blocking `cdnjs.cloudflare.com`. All physics, telemetry, oscilloscope, optimizer, knowledge graph, and reproducibility features remain 100% functional. Connect to the internet (or serve a local copy of Three.js r128) to enable the WebGL 3D cutaway.
+You are opening `index.html` offline or on a network blocking `cdnjs.cloudflare.com`. All physics, telemetry, oscilloscope, optimizer, knowledge graph, and reproducibility features remain 100% functional. Connect to the internet (or serve a local copy of Three.js r128) to enable the WebGL 3D cutaway.
 
 ### `node gearboxlab_selfdoc.js --check` fails with `DRIFT_DETECTED`
-You modified exported functions, tests, or schema fields in `gearboxlab.html` without regenerating the auto-generated docs. Run:
+You modified exported functions, tests, or schema fields in `index.html` without regenerating the auto-generated docs. Run:
 ```bash
 node gearboxlab_selfdoc.js --generate && node gearboxlab_selfdoc.js --check
 ```
@@ -22,13 +22,13 @@ If your CSV lacks explicit column headers (such as `tMs,currentA` or `t_s,curren
 
 ## Frequently Asked Questions
 
-**Why is everything in a single `gearboxlab.html` file?**
+**Why is everything in a single `index.html` file?**
 So any mechanical engineer, researcher, or technician can download one file and run a full RK4 digital twin in a browser or Node.js with zero build toolchain, zero npm dependency tree, and zero bit-rot.
 
 **Why does a 2D plot of the Pareto frontier look non-monotonic?**
 `OptEngine` optimizes **three** competing objectives simultaneously (`maximize rofRps`, `minimize steadyCurrentA`, `minimize lockTimeMs`). A solution with slightly lower ROF and higher current can still be Pareto-optimal if it achieves a significantly faster trigger `lockTimeMs`.
 
-**Can I test my own prototype spring or alternative physics model without editing `gearboxlab.html`?**
+**Can I test my own prototype spring or alternative physics model without editing `index.html`?**
 Yes. Use `LabKernel.registerPart(slot, partDef)` for custom hardware and `LabKernel.registerModel(id, { solve })` + `LabKernel.compareModels(...)` to benchmark alternative models directly against `rk4_coupled_v3` and bench CSV traces.
 
 **Why is there no `LICENSE` file in the repository yet?**

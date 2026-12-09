@@ -14,7 +14,7 @@ const crypto = require('crypto');
 // ---------- CLI ARGUMENTS ----------
 const args = process.argv.slice(2);
 const getArg = (flag, fb) => { const i = args.indexOf(flag); return i >= 0 && args[i + 1] ? args[i + 1] : fb; };
-const HTML_PATH = getArg('--html', path.join(__dirname, 'gearboxlab.html'));
+const HTML_PATH = getArg('--html', path.join(__dirname, 'index.html'));
 const REG_PATH = getArg('--regressions', path.join(__dirname, 'gearboxlab_regressions.json'));
 const SEED = Number(getArg('--seed', '20261208')) >>> 0;
 const N_COMPAT = Number(getArg('--compat', '1000000'));   // 1,000,000 randomized config & constraint checks

@@ -26,7 +26,7 @@ const args = process.argv.slice(2);
 const getArg = (flag, fb) => { const i = args.indexOf(flag); return i >= 0 && args[i + 1] ? args[i + 1] : fb; };
 const hasFlag = (flag) => args.includes(flag);
 
-const HTML_PATH = getArg('--html', path.join(__dirname, 'gearboxlab.html'));
+const HTML_PATH = getArg('--html', path.join(__dirname, 'index.html'));
 const HIST_PATH = getArg('--history', path.join(__dirname, 'gearboxlab_opt_history.json'));
 const FUZZER_PATH = path.join(__dirname, 'gearboxlab_fuzzer.js');
 const LABEL = getArg('--label', 'snapshot');

@@ -1,6 +1,6 @@
 # Units & Dimensional Analysis
 
-GearboxLab enforces dimensional consistency via **`Dim`** (`gearboxlab.html:1609`), a frozen 5-base-SI dimensional algebra tracking exponents $[L, M, T, I, \Theta] = [\text{m}, \text{kg}, \text{s}, \text{A}, \text{K}]$ across **40 registered units**.
+GearboxLab enforces dimensional consistency via **`Dim`** (`index.html:1609`), a frozen 5-base-SI dimensional algebra tracking exponents $[L, M, T, I, \Theta] = [\text{m}, \text{kg}, \text{s}, \text{A}, \text{K}]$ across **40 registered units**.
 
 ## 1. Operations Checked at Runtime
 - **Addition / Subtraction (`Dim.add`, `Dim.sub`):** Throws `DimensionalError` on any exponent mismatch (e.g., `V + A`, `m + s`, `J + W`, `N + Pa`).

@@ -1,6 +1,6 @@
 # GearboxLab System Architecture
 
-GearboxLab is a single-file, zero-build engineering workstation (`gearboxlab.html`, `~500 KB`, `7,027` lines) structured into **16 exported modules** on `window.AirsoftLab` (plus the internal UI `Controller` in Module 07). The diagrams below reflect the exact v27 implementation.
+GearboxLab is a single-file, zero-build engineering workstation (`index.html`, `~500 KB`, `7,027` lines) structured into **16 exported modules** on `window.AirsoftLab` (plus the internal UI `Controller` in Module 07). The diagrams below reflect the exact v27 implementation.
 
 ---
 
@@ -147,7 +147,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  APP["gearboxlab.html (v27)"] --> VM["Node.js vm.runInContext Sandbox"]
+  APP["index.html (v27)"] --> VM["Node.js vm.runInContext Sandbox"]
   VM --> T1["gearboxlab_selfdoc.js --check<br/>(23/23 Self-Tests + Doc/Schema Drift Gate)"]
   VM --> T2["gearboxlab_math_equiv.js<br/>(8/8 Static + 8/8 IEEE-754 ULP)"]
   VM --> T3["gearboxlab_dim_audit.js<br/>(9/9 SI Checks + 84/84 Proofs)"]

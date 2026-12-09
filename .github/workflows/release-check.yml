@@ -35,5 +35,5 @@ jobs:
 
       - name: Generate SHA-256 Artifact Checksums
         run: |
-          sha256sum gearboxlab.html gearboxlab_selfdoc.md gearboxlab_config_schema.json gearboxlab_knowledge_graph.json gearboxlab_experiment_bundle.json > SHA256SUMS.txt
+          sha256sum index.html gearboxlab_selfdoc.md gearboxlab_config_schema.json gearboxlab_knowledge_graph.json gearboxlab_experiment_bundle.json > SHA256SUMS.txt
           cat SHA256SUMS.txt

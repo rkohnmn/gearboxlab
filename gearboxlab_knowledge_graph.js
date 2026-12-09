@@ -4,7 +4,7 @@
 /**
  * GearboxLab Connected Engineering Knowledge Graph Builder & Sync Auditor
  * Zero-dependency Node.js harness that:
- * 1. Builds the live machine-readable knowledge graph directly from gearboxlab.html.
+ * 1. Builds the live machine-readable knowledge graph directly from index.html.
  * 2. Audits undocumented relationships, disconnected validation coverage, and incomplete provenance.
  * 3. Verifies 6 code-to-graph synchronization invariants (preventing stale documentation drift).
  * 4. Runs negative-injection tests proving auditGraph() catches dropped validation/provenance edges.
@@ -16,7 +16,7 @@ const path = require('path');
 const vm = require('vm');
 
 const OUT_DIR = __dirname;
-const HTML_PATH = path.join(OUT_DIR, 'gearboxlab.html');
+const HTML_PATH = path.join(OUT_DIR, 'index.html');
 const GRAPH_PATH = path.join(OUT_DIR, 'gearboxlab_knowledge_graph.json');
 
 function loadApp(htmlPath) {

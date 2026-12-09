@@ -9,16 +9,16 @@ GearboxLab requires **no build toolchain**, **no bundler**, and **no npm package
 ## 2. Launch the Interactive Application
 
 ### Option A: Open Directly from Disk
-Clone or unzip the repository and double-click `gearboxlab.html` (or open it from your browser's File menu).
+Clone or unzip the repository and double-click `index.html` (or open it from your browser's File menu).
 
 ### Option B: Serve via Local HTTP
 ```bash
 python3 -m http.server 8000    # Windows: python -m http.server 8000
-# Open http://localhost:8000/gearboxlab.html
+# Open http://localhost:8000/index.html
 ```
 
 ## 3. Running Offline / Air-Gapped
-The 3D cutaway viewport (`Gearbox3DStage`) loads Three.js r128 from `cdnjs.cloudflare.com`. If you open `gearboxlab.html` on an air-gapped workstation or with external scripts blocked, v27 detects `typeof THREE === 'undefined'`, displays a clean offline notice in the 3D pane, and keeps **100% of the RK4 physics solver, oscilloscope, Pareto optimizer, knowledge graph, and research workbench active**.
+The 3D cutaway viewport (`Gearbox3DStage`) loads Three.js r128 from `cdnjs.cloudflare.com`. If you open `index.html` on an air-gapped workstation or with external scripts blocked, v27 detects `typeof THREE === 'undefined'`, displays a clean offline notice in the 3D pane, and keeps **100% of the RK4 physics solver, oscilloscope, Pareto optimizer, knowledge graph, and research workbench active**.
 
 ## 4. Verify Your Checkout via CLI
 Run the self-documentation drift gate and built-in `23/23` self-test suite (or `node gearboxlab_verify.js` for all checks in one command):

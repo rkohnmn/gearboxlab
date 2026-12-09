@@ -1,6 +1,6 @@
 # Contributing to GearboxLab
 
-GearboxLab welcomes mechanical engineers, numerical analysts, airsoft technicians with empirical bench oscilloscope data, and software engineers. Because GearboxLab is a deterministic, zero-dependency single-file engineering application (`gearboxlab.html`), every change must preserve **mathematical consistency**, **dimensional integrity**, **reproducibility**, and **regression safety**.
+GearboxLab welcomes mechanical engineers, numerical analysts, airsoft technicians with empirical bench oscilloscope data, and software engineers. Because GearboxLab is a deterministic, zero-dependency single-file engineering application (`index.html`), every change must preserve **mathematical consistency**, **dimensional integrity**, **reproducibility**, and **regression safety**.
 
 ---
 
@@ -29,14 +29,14 @@ You should see `Documentation Sync : IN_SYNC`, `Config Schema Sync : IN_SYNC`, a
 
 | Background | High-Impact Entry Points | Key Files |
 | :--- | :--- | :--- |
-| **Numerical / Physics** | Add a `LabKernel.registerModel()` solver (e.g., thermal feedback or RK45), audit IEEE-754 primitives, or refine physical bounds. | `gearboxlab.html` (`MathKernel`, `Dim`, `Solver`), `gearboxlab_math_equiv.js`, [Engineering Reference](docs/engineering-reference.md) |
+| **Numerical / Physics** | Add a `LabKernel.registerModel()` solver (e.g., thermal feedback or RK45), audit IEEE-754 primitives, or refine physical bounds. | `index.html` (`MathKernel`, `Dim`, `Solver`), `gearboxlab_math_equiv.js`, [Engineering Reference](docs/engineering-reference.md) |
 | **Mechanical / Airsoft Tech** | Contribute real bench shunt-resistor current + chronograph CSV traces or verified hardware specs (`PARTS_CATALOG`). | `Catalog.PARTS_CATALOG`, `SAMPLE_BENCH_CSV`, [Physics Discrepancy Template](.github/ISSUE_TEMPLATE/physics_discrepancy.yml) |
-| **Frontend / 3D CAD / Security** | Harden `innerHTML` paths with `escHtml()`, improve keyboard/ARIA accessibility, or enhance `Gearbox3DStage`. | `gearboxlab.html` (`Module 05`, `Module 07`), [ROADMAP.md](ROADMAP.md) |
+| **Frontend / 3D CAD / Security** | Harden `innerHTML` paths with `escHtml()`, improve keyboard/ARIA accessibility, or enhance `Gearbox3DStage`. | `index.html` (`Module 05`, `Module 07`), [ROADMAP.md](ROADMAP.md) |
 | **Testing / Tooling / Docs** | Add Playwright browser smoke checks, expand `gearboxlab_fuzzer.js` regressions, or improve guides. | `gearboxlab_verify.js`, `gearboxlab_fuzzer.js`, `docs/` |
 
 ## 3. Understanding the Codebase Quickly
 
-All application code lives in `gearboxlab.html` (`16` exported subsystems on `window.AirsoftLab`, delimited across `MODULE 01`–`MODULE 09`, `Maintenance`, `MODULE 11`–`MODULE 15`, plus `MathKernel`, `Dim`, and internal `Controller` in `MODULE 07`; `MODULE 10` is intentionally unused). Before editing code:
+All application code lives in `index.html` (`16` exported subsystems on `window.AirsoftLab`, delimited across `MODULE 01`–`MODULE 09`, `Maintenance`, `MODULE 11`–`MODULE 15`, plus `MathKernel`, `Dim`, and internal `Controller` in `MODULE 07`; `MODULE 10` is intentionally unused). Before editing code:
 
 1. Read [docs/architecture.md](docs/architecture.md) for the data flow and physics dependency diagrams.
 2. Read [docs/subsystems.md](docs/subsystems.md) for the exact line ranges and verified exported symbols of each module.
@@ -48,7 +48,7 @@ All application code lives in `gearboxlab.html` (`16` exported subsystems on `wi
 
 ### A. Adding a New Component to the Catalog (or Runtime Plugin)
 
-- For **experimental or one-off hardware**, prefer registering it at runtime via `LabKernel.registerPart(slot, partDef)` without modifying `gearboxlab.html`.
+- For **experimental or one-off hardware**, prefer registering it at runtime via `LabKernel.registerPart(slot, partDef)` without modifying `index.html`.
 - For **permanent catalog additions** in `MODULE 01` (`Catalog.PARTS_CATALOG`):
   1. Follow the strict unit-suffix convention audited by `gearboxlab_dim_audit.js` (`DIM-07`): every numeric field must carry an explicit unit suffix (e.g., `preloadN`, `fullCompressedN`, `mohm`, `kvRpmV`, `capacityMah`) or be classified as a dimensionless count/ratio.
   2. Include `compat` (`['V2']`, `['V3']`, or `['V2', 'V3']`), `manufacturer`, `partNumber`, `sourceUrl`, and realistic `fitmentWarnings`.
@@ -58,8 +58,8 @@ All application code lives in `gearboxlab.html` (`16` exported subsystems on `wi
 
 Never duplicate formulas inline inside `solveCorePhysics` or UI renderers:
 
-1. If the mathematical primitive is reusable or numerically sensitive, implement it once in **`MathKernel`** (`gearboxlab.html:1588`) and add an IEEE-754 ULP comparison case in `gearboxlab_math_equiv.js`.
-2. Verify dimensional homogeneity in **`Dim.verifyPhysicsEquations`** (`gearboxlab.html:1609`) and run `node gearboxlab_dim_audit.js`.
+1. If the mathematical primitive is reusable or numerically sensitive, implement it once in **`MathKernel`** (`index.html:1588`) and add an IEEE-754 ULP comparison case in `gearboxlab_math_equiv.js`.
+2. Verify dimensional homogeneity in **`Dim.verifyPhysicsEquations`** (`index.html:1609`) and run `node gearboxlab_dim_audit.js`.
 3. Update **`KnowledgeGraph`** (`MODULE 11`) if you added a new equation, parameter, assumption, or limitation, and verify `node gearboxlab_knowledge_graph.js` reports `HEALTHY (0 undocumented, 0 disconnected)`.
 4. Document the equation, variables, SI units, valid domain, and limitations in [docs/engineering-reference.md](docs/engineering-reference.md).
 5. **Preset Hash Policy:** If your physical change intentionally alters baseline preset outputs (`stateHash`), explain the physical justification and empirical evidence (e.g., oscilloscope CSV RMSE improvement) in your PR description and update the expected hashes transparently.

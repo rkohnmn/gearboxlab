@@ -15,7 +15,7 @@ const vm = require('vm');
 const { spawnSync } = require('child_process');
 
 const ROOT = __dirname;
-const HTML_PATH = path.join(ROOT, 'gearboxlab.html');
+const HTML_PATH = path.join(ROOT, 'index.html');
 const args = new Set(process.argv.slice(2));
 const DOCS_ONLY = args.has('--docs-only');
 const QUICK = args.has('--quick');
@@ -45,7 +45,7 @@ function loadAppOffline() {
   };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
-  vm.runInContext(code, sandbox, { filename: 'gearboxlab.html' });
+  vm.runInContext(code, sandbox, { filename: 'index.html' });
   return { html, lab: sandbox.window.AirsoftLab };
 }
 
@@ -102,7 +102,7 @@ function checkDocsAgainstLiveCode() {
   const actualLines = html.replace(/\r?\n$/, '').split('\n').length;
   const formattedLines = actualLines.toLocaleString('en-US');
 
-  // 1. Verify cited line count of gearboxlab.html in core contributor docs
+  // 1. Verify cited line count of index.html in core contributor docs
   const lineCountDocs = ['docs/subsystems.md', 'docs/architecture.md', 'docs/known-limitations.md', 'ROADMAP.md'];
   const lineMismatches = [];
   for (const rel of lineCountDocs) {

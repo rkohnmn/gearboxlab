@@ -92,6 +92,22 @@ def check(page, context, base):
 
 
 
+def check_v27(page, url):
+    page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_timeout(800)
+    expect(page.locator('#three-viewport')).to_be_visible()
+    has_canvas = page.evaluate("() => Boolean(document.querySelector('#three-viewport canvas'))")
+    if has_canvas:
+        expect(page.locator('#callout-layer .tk-node')).to_have_count(8)
+    else:
+        expect(page.locator('.webgl-fallback')).to_be_visible()
+    page.locator('[data-view="view-bom"]').click()
+    bom_txt = page.locator('#auditable-bom-tbody').inner_text()
+    assert 'undefined' not in bom_txt.lower(), bom_txt
+    st = page.evaluate("() => window.AirsoftLab.Research.runSelfTestSuite()")
+    assert st['passed'] == st['total'] and st['total'] >= 23, st
+
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(ROOT)))
     thread = Thread(target=server.serve_forever, daemon=True)
@@ -99,16 +115,19 @@ def main():
     try:
         with sync_playwright() as pw:
             executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
-            browser = pw.chromium.launch(headless=True, **({"executable_path": executable} if executable else {}))
+            browser = pw.chromium.launch(headless=True, args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"], **({"executable_path": executable} if executable else {}))
             context = browser.new_context(accept_downloads=True, viewport={"width": 1280, "height": 900})
             context.tracing.start(screenshots=True, snapshots=True, sources=True)
             page = context.new_page()
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             try:
-                check(page, context, f"http://127.0.0.1:{server.server_port}/preview/")
+                check(page, context, f"http://127.0.0.1:{server.server_port}/preview/gearboxlab_argon.html")
+                v27_page = context.new_page()
+                v27_page.on("pageerror", lambda error: errors.append(str(error)))
+                check_v27(v27_page, f"http://127.0.0.1:{server.server_port}/preview/index.html")
                 assert not errors, errors
-                print("Browser regressions passed")
+                print("Browser regressions passed (gearboxlab_argon.html + index.html)")
             except Exception:
                 artifacts = ROOT / "test-results"
                 artifacts.mkdir(exist_ok=True)

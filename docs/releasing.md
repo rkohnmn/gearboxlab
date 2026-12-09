@@ -1,6 +1,6 @@
 # Release Engineering Policy & Conventions
 
-This document defines GearboxLab's lightweight, reproducible release process proportionate to a zero-build single-file engineering application ([`gearboxlab.html`](../gearboxlab.html)).
+This document defines GearboxLab's lightweight, reproducible release process proportionate to a zero-build single-file engineering application ([`index.html`](../index.html)).
 
 ---
 
@@ -40,7 +40,7 @@ GearboxLab tracks three distinct, explicit version identifiers so physics change
    ```
    Must pass: JS syntax checks, Markdown link/media integrity, doc-vs-code symbol & line-count checks, offline boot (`THREE` undefined), and all 8 suites (`23/23` self-tests, `9/9` SI proofs, `1,122,536`-eval fuzzer with `0` failures).
 3. **Standalone Artifact Verification:**
-   Copy [`gearboxlab.html`](../gearboxlab.html) alone into an empty directory and verify in a Chromium browser:
+   Copy [`index.html`](../index.html) alone into an empty directory and verify in a Chromium browser:
    - Online HTTP: 3D WebGL cutaway, 8 tethered callout nodes, 0 console/page errors, BOM table without `undefined`, JSON/CSV export & import, `Repro` capture/replay (`BIT_EXACT_MATCH`), and `23/23` self-tests.
    - Air-gapped offline (external CDN blocked): offline 3D fallback notice renders and `23/23` self-tests pass.
    - Direct `file://` open from disk: boots with 0 errors and `23/23` self-tests pass.
@@ -49,7 +49,7 @@ GearboxLab tracks three distinct, explicit version identifiers so physics change
    - Confirm `CHANGELOG.md` and release notes accurately distinguish new changes from existing capabilities and disclose known limitations.
    - Confirm `LICENSE` is committed and repository URLs (`https://github.com/rkohnmn/gearboxlab`) are finalized prior to public announcement.
 5. **Checksums:**
-   Generate `SHA256SUMS.txt` covering `gearboxlab.html`, `gearboxlab_selfdoc.md`, `gearboxlab_config_schema.json`, `gearboxlab_knowledge_graph.json`, and `gearboxlab_experiment_bundle.json`.
+   Generate `SHA256SUMS.txt` covering `index.html`, `gearboxlab_selfdoc.md`, `gearboxlab_config_schema.json`, `gearboxlab_knowledge_graph.json`, and `gearboxlab_experiment_bundle.json`.
 
 ---
 

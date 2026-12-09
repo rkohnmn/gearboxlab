@@ -4,7 +4,7 @@
 /**
  * GearboxLab Mathematical Equivalence & IEEE-754 Numerical Audit Suite
  * Zero-dependency Node.js harness that:
- * 1. Audits gearboxlab.html for duplicated formulas outside canonical MathKernel.
+ * 1. Audits index.html for duplicated formulas outside canonical MathKernel.
  * 2. Evaluates 8 algebraically equivalent expression pairs under exact IEEE-754
  *    ULP distance across GearboxLab nominal regimes and adversarial edge cases.
  * 3. Verifies Research.runSelfTestSuite() (including TEST-14) and compares
@@ -17,7 +17,7 @@ const path = require('path');
 const vm = require('vm');
 
 const OUT_DIR = __dirname;
-const HTML_PATH = path.join(OUT_DIR, 'gearboxlab.html');
+const HTML_PATH = path.join(OUT_DIR, 'index.html');
 const V17_PATH = path.resolve(OUT_DIR, '../intermediate/gearboxlab.html.v17');
 const REPORT_PATH = path.join(OUT_DIR, 'gearboxlab_math_report.json');
 

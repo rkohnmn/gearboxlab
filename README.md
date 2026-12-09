@@ -20,6 +20,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> •
+  <a href="https://rkohnmn.github.io/gearboxlab/">Live Web App</a> •
   <a href="#why-choose-gearboxlab">Why GearboxLab</a> •
   <a href="#visual-showcase">Showcase</a> •
   <a href="#interactive-workflows">Workflows</a> •
@@ -35,7 +36,7 @@
 
 Most mechanical drivetrain calculators rely on static lookup tables ("M120 spring ≈ 400 FPS") that ignore battery internal resistance sag, armature inductance, back-EMF, spring preload nonlinearity, cylinder-to-barrel volume matching, and Premature Engagement (PME) timing collisions.
 
-**GearboxLab** replaces static heuristics with a verifiable, browser-native digital twin modeled on Tokyo Marui-spec **V2 (M4/AR-15)** and **V3 (AK/G36)** electric airsoft gearboxes (AEGs)—an accessible, high-speed coupled DC-motor + compressible-gas + intermittent-gear-impact physical system. Everything ships inside a single standalone HTML application ([`gearboxlab.html`](gearboxlab.html)) with **zero build step**, **zero npm dependencies**, and **8 standalone Node.js verification suites**.
+**GearboxLab** replaces static heuristics with a verifiable, browser-native digital twin modeled on Tokyo Marui-spec **V2 (M4/AR-15)** and **V3 (AK/G36)** electric airsoft gearboxes (AEGs)—an accessible, high-speed coupled DC-motor + compressible-gas + intermittent-gear-impact physical system. Try it directly on **[GitHub Pages](https://rkohnmn.github.io/gearboxlab/)**, or run the single standalone HTML application ([`index.html`](index.html)) locally with **zero build step**, **zero npm dependencies**, and **8 standalone Node.js verification suites** *(the original Argon 4 prototype is preserved at [`gearboxlab_argon.html`](gearboxlab_argon.html))*.
 
 | Audience | What You Can Do Immediately | Start Here |
 | :--- | :--- | :--- |
@@ -50,7 +51,7 @@ Most mechanical drivetrain calculators rely on static lookup tables ("M120 sprin
 | Dimension | Static Calculators & Spreadsheets | Heavy Desktop CAE / Simulink Suites | **GearboxLab** |
 | :--- | :--- | :--- | :--- |
 | **Physical Fidelity** | Static rules of thumb; ignores sag, inductance, and return timing | Full 3D FEM/CFD (high setup overhead) | Coupled `50 μs` electromechanical + `10 μs` 1D polytropic RK4 ODEs (`0.0153%` convergence drift) |
-| **Deployment & Cost** | Simple web forms | Installers, toolchains, licenses | **Single `~500 KB` HTML file**; zero build, runs online, via `file://`, or air-gapped offline |
+| **Deployment & Cost** | Simple web forms | Installers, toolchains, licenses | **Single `~500 KB` HTML file** (`index.html`); zero build, runs online, via `file://`, or air-gapped offline |
 | **Unit & Math Safety** | Unchecked unit conversions | Tool-dependent | **5-base-SI `Dim` algebra** (`84/84` live proofs) + **`MathKernel`** (`8/8` ULP audits) |
 | **Uncertainty & Calibration** | Single point estimates | Optional add-ons | **±95% ISO GUM CI bars** + **Dual-Trace Bench CSV Oscilloscope** (`RMSE`, `MAE`, `R²`) |
 | **Reproducibility & QA** | Manual screenshots | Complex project archives | **FNV-1a signed `gearboxlab-repro-v1` bundles**, 4-way diff attribution, **`1.12M`-eval fuzzer** |
@@ -147,7 +148,7 @@ Search constrained design spaces for non-dominated Pareto builds (distinguishing
 <p align="center">
   <img src="assets/benchmark-pareto-and-waveforms.png" alt="Live verified RK4 motor current waveforms including 85A brushless clamp, 3-objective Pareto frontier projection, and 160-build adversarial robustness domain map with 0 numerical failures" width="100%">
   <br>
-  <em>Live outputs generated directly from <code>gearboxlab.html</code> (v27): (A) 50 μs RK4 motor current traces including 85 A brushless ESC current clamping, (B) 2D projection of the 3-objective Pareto frontier (14 Pareto / 11 strictly robust ±95% CI), and (C) 160-build adversarial robustness domain map (0 numerical failures).</em>
+  <em>Live outputs generated directly from <code>index.html</code> (v27): (A) 50 μs RK4 motor current traces including 85 A brushless ESC current clamping, (B) 2D projection of the 3-objective Pareto frontier (14 Pareto / 11 strictly robust ±95% CI), and (C) 160-build adversarial robustness domain map (0 numerical failures).</em>
 </p>
 
 ---
@@ -170,18 +171,20 @@ Search constrained design spaces for non-dominated Pareto builds (distinguishing
 
 ## Quick Start
 
-### Launch in Browser (Zero Build)
+### Launch Online or Locally (Zero Build)
+
+- **Live Web App (GitHub Pages):** https://rkohnmn.github.io/gearboxlab/ *(original Argon 4 prototype: [gearboxlab_argon.html](https://rkohnmn.github.io/gearboxlab/gearboxlab_argon.html))*
 
 ```bash
 git clone https://github.com/rkohnmn/gearboxlab.git
 cd gearboxlab
 ```
 
-Open [`gearboxlab.html`](gearboxlab.html) directly in any modern Chromium, Firefox, or Safari browser — or serve locally:
+Open [`index.html`](index.html) directly in any modern Chromium, Firefox, or Safari browser — or serve locally:
 
 ```bash
 python3 -m http.server 8000    # Windows: python -m http.server 8000
-# Visit http://localhost:8000/gearboxlab.html
+# Visit http://localhost:8000/
 ```
 
 > **Offline / Air-Gapped Note:** The 3D viewport loads Three.js r128 from `cdnjs.cloudflare.com`. If offline or behind a firewall, GearboxLab automatically degrades the 3D viewport to an offline notice while keeping the RK4 solver, oscilloscope, optimizer, knowledge graph, and research workbench 100% operational.
@@ -206,7 +209,7 @@ node gearboxlab_fuzzer.js --seed 20261223  # 1,122,536-eval 6-tier invariant fuz
 
 ## Architecture Overview
 
-GearboxLab is organized into **16 exported JavaScript modules** (`window.AirsoftLab`) plus the internal UI `Controller` inside [`gearboxlab.html`](gearboxlab.html), grouped into four architectural layers:
+GearboxLab is organized into **16 exported JavaScript modules** (`window.AirsoftLab`) plus the internal UI `Controller` inside [`index.html`](index.html), grouped into four architectural layers:
 
 ```mermaid
 flowchart TB

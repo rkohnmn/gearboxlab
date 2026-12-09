@@ -1,6 +1,6 @@
 # GearboxLab Documentation Hub
 
-Welcome to the GearboxLab technical documentation. Every guide below is verified against `gearboxlab.html` (v27) and the 8 automated Node.js verification suites.
+Welcome to the GearboxLab technical documentation. Every guide below is verified against `index.html` (v27) and the 8 automated Node.js verification suites.
 
 ## For Users & Technicians
 - [Getting Started](getting-started.md) — Browser launch, offline mode, and running the CLI verification suite.

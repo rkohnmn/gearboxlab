@@ -5,7 +5,7 @@
  * GearboxLab Self-Documentation Generator & CI Drift Gate
  * Zero-dependency Node.js tool:
  *   node gearboxlab_selfdoc.js --generate   # Generates gearboxlab_selfdoc.md & gearboxlab_config_schema.json
- *   node gearboxlab_selfdoc.js --check      # Fails (exit 1) if docs/schema drift from live gearboxlab.html
+ *   node gearboxlab_selfdoc.js --check      # Fails (exit 1) if docs/schema drift from live index.html
  */
 
 const fs = require('fs');
@@ -13,7 +13,7 @@ const path = require('path');
 const vm = require('vm');
 
 const OUT_DIR = __dirname;
-const HTML_PATH = path.join(OUT_DIR, 'gearboxlab.html');
+const HTML_PATH = path.join(OUT_DIR, 'index.html');
 const DOC_PATH = path.join(OUT_DIR, 'gearboxlab_selfdoc.md');
 const SCHEMA_PATH = path.join(OUT_DIR, 'gearboxlab_config_schema.json');
 

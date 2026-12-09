@@ -1,8 +1,8 @@
 # Internal Subsystems Reference
 
-GearboxLab lives inside [`gearboxlab.html`](../gearboxlab.html) (v27, `7,027` lines), exposing **16 exported subsystems** on `window.AirsoftLab` (plus the internal UI `Controller` in Module 07; `MODULE 10` is intentionally unused between `MODULE 09` and `Maintenance` / `MODULE 11`).
+GearboxLab lives inside [`index.html`](../index.html) (v27, `7,027` lines), exposing **16 exported subsystems** on `window.AirsoftLab` (plus the internal UI `Controller` in Module 07; `MODULE 10` is intentionally unused between `MODULE 09` and `Maintenance` / `MODULE 11`).
 
-| Module / Export | Start Line (`gearboxlab.html`) | Responsibility | Exact Exported Symbols (`window.AirsoftLab`) |
+| Module / Export | Start Line (`index.html`) | Responsibility | Exact Exported Symbols (`window.AirsoftLab`) |
 | :--- | :---: | :--- | :--- |
 | **Module 01: `Catalog`** | `1304` | V2/V3 component catalog (`8` slots), 6 reference presets, assembly hierarchy, and `SAMPLE_BENCH_CSV`. | `ASSEMBLY_HIERARCHY`, `PARTS_CATALOG`, `PRESET_BUILDS`, `SAMPLE_BENCH_CSV`, `SCHEMA_VERSION`, `SLOT_ICONS`, `VALIDATION_REGISTER` |
 | **Module 02: `Compatibility`** | `1414` | Enforces V2/V3 physical fitment, DSG/SSG compatibility, and slot fallback rules. | `enforceGearboxCompatibility`, `evaluateFitmentMatrix`, `getCompatibleParts` |

@@ -6,15 +6,16 @@ Internal engineering revisions (`v17`–`v27`) track architectural milestones; s
 ## [0.27.0] — 2026-12-09 (First GitHub Release · Engineering Revision v27)
 
 ### Added (Release Preparation & Contributor Infrastructure)
+- **GitHub Pages Entry Point Promotion (`index.html` & `gearboxlab_argon.html`):** Moved Argon 4's original Oct–Nov 2026 prototype from `index.html` to [`gearboxlab_argon.html`](gearboxlab_argon.html) and promoted the v27 application (`gearboxlab.html`) to [`index.html`](index.html) so GitHub Pages and local HTTP roots serve the latest workbench directly.
 - **MIT License ([`LICENSE`](LICENSE)):** Added standard MIT open-source license.
 - **Unified Local CI & Doc Integrity Runner ([`gearboxlab_verify.js`](gearboxlab_verify.js)):** Single zero-dependency command (`node gearboxlab_verify.js`, `--quick`, `--docs-only`) executing all 8 verification suites, offline/air-gapped boot check (`THREE` undefined), JS syntax checks, Markdown link/media integrity, and automated doc-vs-code exported symbol and line-count audits (wired into `.github/workflows/ci.yml`).
 - **Release Engineering Policy & GitHub Release Draft:** Added [`docs/releasing.md`](docs/releasing.md) (SemVer mapping, `v*` tag conventions, branch/rollback workflow, release checklist) and [`docs/github-release-draft-v0.27.0.md`](docs/github-release-draft-v0.27.0.md).
 - **Visual Showcase & Media Assets (`assets/`):** Added live-captured `hero-3d-studio.png`, 3 workflow demonstration GIFs (`demo-3d-studio.gif`, `demo-ab-oscilloscope.gif`, `demo-pareto-constraints.gif`), 6 annotated capability gallery cards (`gallery-01` through `gallery-06`), and a regenerated `1280 × 640` `social-preview.png` built from an authentic WebGL cutaway render and `traceData` waveform.
-- **`TEST-23` Regression Coverage (`gearboxlab.html`):** Added `TEST-23` in `Research.runSelfTestSuite()` (mapped into `KnowledgeGraph` at `131` nodes / `325` edges) verifying 3D callout `targetX`/`targetY` projection and complete 8-slot BOM spec coverage.
+- **`TEST-23` Regression Coverage (`index.html`):** Added `TEST-23` in `Research.runSelfTestSuite()` (mapped into `KnowledgeGraph` at `131` nodes / `325` edges) verifying 3D callout `targetX`/`targetY` projection and complete 8-slot BOM spec coverage.
 
 ### Fixed
-- **3D Tethered Part Callouts (`Gearbox3DStage.updateCallouts`, `gearboxlab.html`):** Replaced undefined `this.cam.panX`/`panY` with `this.cam.targetX`/`targetY`, initialized `this.nodeSmoothPos` in the constructor, and fixed `Store.state` → `store.state`, eliminating a 60fps `TypeError` and restoring all 8 interactive 3D part nodes and SVG leader lines.
-- **BOM Table & CSV `undefined` Spec Cells (`gearboxlab.html`):** Extracted shared `formatPartSpecSummary()` helper so spring, gearset, ETU, and battery rows display structured specs instead of `undefined` in `BOM & Physics` and blank cells in BOM CSV exports.
+- **3D Tethered Part Callouts (`Gearbox3DStage.updateCallouts`, `index.html`):** Replaced undefined `this.cam.panX`/`panY` with `this.cam.targetX`/`targetY`, initialized `this.nodeSmoothPos` in the constructor, and fixed `Store.state` → `store.state`, eliminating a 60fps `TypeError` and restoring all 8 interactive 3D part nodes and SVG leader lines.
+- **BOM Table & CSV `undefined` Spec Cells (`index.html`):** Extracted shared `formatPartSpecSummary()` helper so spring, gearset, ETU, and battery rows display structured specs instead of `undefined` in `BOM & Physics` and blank cells in BOM CSV exports.
 - **Documentation-to-Code Accuracy:** Corrected stale symbol names, line numbers, spring helix segment count (`168`), and module numbering across `docs/subsystems.md`, `docs/engineering-reference.md`, `docs/architecture.md`, `CONTRIBUTING.md`, `docs/getting-started.md`, `docs/testing-and-benchmarks.md`, `docs/known-limitations.md`, and `ROADMAP.md`.
 
 ### Preserved Platform Baseline (`v17`–`v27`)

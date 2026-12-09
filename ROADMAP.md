@@ -1,6 +1,6 @@
 # GearboxLab Roadmap
 
-This roadmap strictly separates **completed, verified capabilities** from **upcoming milestones and research frontiers**. No item is marked complete unless it is implemented in `gearboxlab.html` and verified by automated tests.
+This roadmap strictly separates **completed, verified capabilities** from **upcoming milestones and research frontiers**. No item is marked complete unless it is implemented in `index.html` and verified by automated tests.
 
 ---
 
@@ -17,7 +17,7 @@ This roadmap strictly separates **completed, verified capabilities** from **upco
 ## Platform &amp; Solver Evolution (Medium-Term)
 
 - [ ] **Zero-Churn Report Output Directory:** Route volatile test reports (`*_report.json`) and fuzzer run counters out of tracked root paths (e.g., `.gitignore`d `reports/` unless `--write-baseline` is passed).
-- [ ] **Modular Source + Single-File Build Option:** Split the 7,027-line `gearboxlab.html` into maintainable ES modules while keeping a zero-dependency build script that outputs the standalone `gearboxlab.html` release artifact.
+- [ ] **Modular Source + Single-File Build Option:** Split the 7,027-line `index.html` into maintainable ES modules while keeping a zero-dependency build script that outputs the standalone `index.html` release artifact.
 - [ ] **Web Worker Parallel Solver Contexts:** Refactor module-level `_eK1.._pK4` `Float64Array` scratch buffers into per-instance solver contexts so Monte Carlo uncertainty sweeps and large Pareto searches scale across CPU cores.
 - [ ] **Expanded Empirical Bench Validation Corpus:** Bundle 5–10 real-world oscilloscope + chronograph CSV traces spanning stock V2, 13:1 SSG, DSG, brushless, and high-stress V3 builds to quantify empirical error across operating regimes.
 

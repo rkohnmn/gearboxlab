@@ -32,7 +32,7 @@ jobs:
         run: |
           node -e "
             const fs = require('fs'), vm = require('vm');
-            const html = fs.readFileSync('gearboxlab.html', 'utf8');
+            const html = fs.readFileSync('index.html', 'utf8');
             const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
             const sb = {
               window: {}, matchMedia: () => ({ matches: false }), addEventListener: () => {},
@@ -41,7 +41,7 @@ jobs:
               requestAnimationFrame: () => 0, cancelAnimationFrame: () => {},
               console, Math, Number, Object, Array, String, Boolean, JSON, Date, Set, Map, Float64Array, Int32Array, BigInt, Error, RegExp, isNaN, isFinite, parseFloat, parseInt, Function
             };
-            sb.window = sb; vm.createContext(sb); vm.runInContext(js, sb, { filename: 'gearboxlab.html' });
+            sb.window = sb; vm.createContext(sb); vm.runInContext(js, sb, { filename: 'index.html' });
             const st = sb.window.AirsoftLab.Research.runSelfTestSuite();
             if (st.passed !== st.total) { console.error('Offline self-test failure:', st); process.exit(1); }
             console.log('Offline boot PASS:', st.passed + '/' + st.total);

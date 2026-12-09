@@ -1,6 +1,6 @@
 # Testing Methodology & Performance Benchmarks
 
-GearboxLab uses **zero external test frameworks**—every verification harness is a self-contained Node.js script (Node ≥ 18) that loads `gearboxlab.html` in a `vm.runInContext` sandbox.
+GearboxLab uses **zero external test frameworks**—every verification harness is a self-contained Node.js script (Node ≥ 18) that loads `index.html` in a `vm.runInContext` sandbox.
 
 ## 1. Complete Verification Suite (All 8 Harnesses)
 

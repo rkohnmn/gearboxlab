@@ -1,7 +1,7 @@
 # Simulation Methodology & Numerical Analysis
 
 ## 1. Coupled Two-Stage RK4 Integration
-`solveCorePhysics()` (`gearboxlab.html:1775`) solves the gearbox cycle in two coupled fixed-step 4th-order Runge-Kutta (RK4) stages:
+`solveCorePhysics()` (`index.html:1775`) solves the gearbox cycle in two coupled fixed-step 4th-order Runge-Kutta (RK4) stages:
 
 1. **Pneumatic Stage (`dtPneu = 10 μs` full / `15 μs` fast):** Integrates piston forward acceleration under linear spring force $F_{\text{spring}}(x)$ against 1D polytropic air compression $P(V) = P_{\text{atm}}(V_0/V)^{1.38}$ and BB barrel acceleration to compute `vActualMs`, `fpsActual`, `muzzleEnergyJ`, and `pistonReturnMs`. Because the pneumatic stroke depends only on `{spring, piston, cylinder, sectorTeeth}`, results are memoized in `PNEU_CACHE` (true LRU, max `160` entries).
 2. **Electromechanical Stage (`dtElec = 50 μs` full / `80 μs` fast):** Integrates motor armature current $I(t)$, rotor angular speed $\omega(t)$, and sector gear angle $\theta(t)$ across the full cocking cycle, enforcing brushless ESC current clamps where applicable and calculating `rofRps`, `cycleTimeMs`, `lockTimeMs`, `peakCurrentA`, `steadyCurrentA`, `eBatCycleJ`, and `pmeMarginMs`.
