@@ -1,0 +1,4 @@
+# Enforce LF line endings so deterministic schema & selfdoc byte-equality checks pass on Windows and Linux
+* text=auto eol=lf
+*.png binary
+*.gif binary

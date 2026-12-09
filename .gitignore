@@ -1,3 +1,27 @@
+﻿# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Temporary logs & local scratch outputs
+*.log
+*.tmp
+*.bak
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local backup snapshots
+gearboxlab.html.v*
+live_plot_data.json
+
+
+
 
 # Browser regression artifacts
 test-results/
