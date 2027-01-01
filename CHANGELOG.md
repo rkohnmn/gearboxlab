@@ -3,6 +3,16 @@
 All notable engineering changes to GearboxLab are documented in this file.
 Internal engineering revisions (`v17`–`v27`) track architectural milestones; starting with `[0.27.0]`, public releases follow [Semantic Versioning](https://semver.org/) (`v0.x.y` pre-1.0 until P1 UI sanitization is finalized), aligned with `Solver.SOLVER_VERSION` (`3.0.0-RK4-TWIN`) and FNV-1a preset `stateHash` invariance guarantees.
 
+## [Unreleased]
+
+### Fixed
+- **Bench CSV unit headers (`parseAndCompareBenchCsv`):** Restored `\b` word-boundary matching that had been corrupted into backspace characters, so headers such as `time_s`, `current_ma`, and `piston_cm` convert to ms/A/mm instead of being treated as native units.
+- **Project JSON import/load (`Store.importProjectFromJson`):** Restores serialized `channelBActive` and `baselineRig` so hiding Channel B or locking a custom baseline survives save/export round-trips.
+- **Optimizer fitment screening (`OptEngine.optimize`):** Resolves candidate slot IDs to catalog parts before `evaluateFitmentMatrix`, so DSG builds with springs below M140 are excluded as `FIT-DSG-SPRING` DANGER rather than appearing on the Pareto frontier.
+- **`simulateBuild({ noCache: true })`:** Honors `noCache` for `SIM_CACHE` writes as well as reads.
+- **Stale catalog IDs:** `TEST-09` and Discovery gear-inversion probes now use live part IDs (`shs_15t_steel_rack`, `v2_mech_contacts`) instead of silently falling back to catalog defaults.
+- **`Dim` unit `N_m`:** Corrected the registered dimension vector from `[M T^-2]` to torque `[L^2 M T^-2]`.
+
 ## [0.27.0] — 2026-12-09 (First GitHub Release · Engineering Revision v27)
 
 ### Added (Release Preparation & Contributor Infrastructure)

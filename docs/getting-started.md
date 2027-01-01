@@ -31,7 +31,7 @@ node gearboxlab_verify.js
 
 Expected summary:
 ```text
-Documentation Sync       : IN_SYNC (hash=79F8B3845D154D41)
+Documentation Sync       : IN_SYNC (hash=BF32F5106977CB81)
 Config Schema Sync       : IN_SYNC
 Negative Drift Injection : CAUGHT (10. Reproducible Benchmark Examples (Live Executed))
 Built-In Self-Test Suite : 23/23 PASS

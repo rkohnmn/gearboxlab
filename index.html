@@ -1630,7 +1630,7 @@ const SOLVER_VERSION = '3.0.0-RK4-TWIN';
       'm_s':    Object.freeze({ scale: 1,                  d: Object.freeze([1, 0, -1, 0, 0]) }),
       'fps':    Object.freeze({ scale: 1 / MathKernel.MPS_TO_FPS,        d: Object.freeze([1, 0, -1, 0, 0]) }),
       'N':      Object.freeze({ scale: 1,                  d: Object.freeze([1, 1, -2, 0, 0]) }),
-      'N_m':    Object.freeze({ scale: 1,                  d: Object.freeze([0, 1, -2, 0, 0]) }),
+      'N_m':    Object.freeze({ scale: 1,                  d: Object.freeze([2, 1, -2, 0, 0]) }),
       'Nm':     Object.freeze({ scale: 1,                  d: Object.freeze([2, 1, -2, 0, 0]) }),
       'J':      Object.freeze({ scale: 1,                  d: Object.freeze([2, 1, -2, 0, 0]) }),
       'W':      Object.freeze({ scale: 1,                  d: Object.freeze([2, 1, -3, 0, 0]) }),
@@ -2645,7 +2645,7 @@ const SOLVER_VERSION = '3.0.0-RK4-TWIN';
     };
     if (result.digitalTwin) Object.freeze(result.digitalTwin);
     Object.freeze(result);
-    cacheSet(cKey, result);
+    if (!noCache) cacheSet(cKey, result);
     return result;
   }
 
@@ -2673,10 +2673,10 @@ const SOLVER_VERSION = '3.0.0-RK4-TWIN';
     const unitConversionsApplied = [];
     if (startIdx === 1) {
       const h0 = (firstCols[0] || '').toLowerCase(), h1 = (firstCols[1] || '').toLowerCase(), h2 = (firstCols[2] || '').toLowerCase();
-      if (/\(s\)|sec|_s/.test(h0) && !/ms/.test(h0)) { tUnit = 's'; unitConversionsApplied.push('time: s -> ms'); }
-      if (/\(ma\)|_ma|milliamps?/.test(h1)) { iUnit = 'mA'; unitConversionsApplied.push('current: mA -> A'); }
-      if (/\(cm\)|_cm/.test(h2)) { pUnit = 'cm'; unitConversionsApplied.push('piston: cm -> mm'); }
-      else if (/\(m\)|_m/.test(h2) && !/mm/.test(h2)) { pUnit = 'm'; unitConversionsApplied.push('piston: m -> mm'); }
+      if (/\(s\)|\bsec\b|_s\b/.test(h0) && !/\bms\b/.test(h0)) { tUnit = 's'; unitConversionsApplied.push('time: s -> ms'); }
+      if (/\(ma\)|_ma\b|\bmilliamps?\b/.test(h1)) { iUnit = 'mA'; unitConversionsApplied.push('current: mA -> A'); }
+      if (/\(cm\)|_cm\b/.test(h2)) { pUnit = 'cm'; unitConversionsApplied.push('piston: cm -> mm'); }
+      else if (/\(m\)|_m\b/.test(h2) && !/\bmm\b/.test(h2)) { pUnit = 'm'; unitConversionsApplied.push('piston: m -> mm'); }
     }
     const pts = [];
     for (let i = startIdx; i < lines.length; i++) {
@@ -2817,6 +2817,11 @@ const KEY = 'gearboxlab_v33_saved';
       state.projectName = String(d.projectName || 'Imported Build').slice(0, 80);
       state.buildA = { id: d.buildA.id || 'custom_a', label: d.buildA.label || 'Imported A', gbType: eA.gbType, slots: eA.slots };
       state.buildB = { id: (d.buildB && d.buildB.id) || 'custom_b', label: (d.buildB && d.buildB.label) || 'Imported B', gbType: eB.gbType, slots: eB.slots };
+      if (typeof d.channelBActive === 'boolean') state.channelBActive = d.channelBActive;
+      if (d.baselineRig && d.baselineRig.slots) {
+        const eBase = Compatibility.enforceGearboxCompatibility(d.baselineRig.slots);
+        state.baselineRig = { id: d.baselineRig.id || 'baseline', label: d.baselineRig.label || 'Imported Baseline', gbType: eBase.gbType, slots: eBase.slots };
+      }
       state.isDirty = false; return { valid: true };
     }
     const saveProjectToLocal = () => { try { localStorage.setItem(KEY, serializeProjectToJson()); state.isDirty = false; state.lastSavedAt = new Date().toLocaleTimeString(); return { ok: true }; } catch (e) { return { ok: false }; } };
@@ -5201,6 +5206,11 @@ function createStudioEnvMap(renderer, isDark) {
         const st = Store.createStore();
         const j = st.importProjectFromJson('{bad json');
         if (c.valid || j.valid) throw new Error('Accepted corrupted input');
+        st.state.channelBActive = false;
+        st.state.baselineRig = st.clonePreset('v2_g2_ssg_crisp');
+        const roundTrip = Store.createStore();
+        if (!roundTrip.importProjectFromJson(st.serializeProjectToJson()).valid) throw new Error('Valid project JSON failed to import');
+        if (roundTrip.state.channelBActive !== false || roundTrip.state.baselineRig.id !== 'v2_g2_ssg_crisp') throw new Error('Import dropped Channel B visibility or locked baseline');
         return 'Rejected malformed CSV & JSON without throwing';
       });
       run('TEST-08', 'DAG Reachability & Elasticity Closure', () => {
@@ -5211,7 +5221,7 @@ function createStudioEnvMap(renderer, isDark) {
         return 'DAG reaches ' + tr.size + ' nodes; 7 elasticities computed';
       });
       run('TEST-09', 'Locked-Rotor Motor Stall Detection', () => {
-        const stBuild = { slots: { shell: 'v2_tm_standard', spring: 'm150_heavy', piston: 'shs_14t_full_steel', cylinder: 'stock_ported_300_025', motor: 'v2_18k_ferrite_long', gears: 'shs_13_1_speed', etu: 'v2_mech_trolley', battery: 'lipo_74v_stick' } };
+        const stBuild = { slots: { shell: 'v2_zamak_stock', spring: 'm150_heavy', piston: 'shs_15t_steel_rack', cylinder: 'brass_34_port', motor: 'v2_18k_ferrite_long', gears: 'shs_13_1_speed', etu: 'v2_mech_contacts', battery: 'lipo_74v_stick' } };
         const s = Solver.simulateBuild(stBuild);
         if (!s.digitalTwin.motorStalled || s.rofRps !== 0 || s.metrics.rofRps.status !== 'INVALID') throw new Error('Stalled motor misreported as ' + s.rofRps + ' RPS');
         return 'Stalled build caught: 0.0 RPS, ' + s.steadyCurrentA + ' A locked-rotor, INVALID';
@@ -5274,7 +5284,9 @@ function createStudioEnvMap(renderer, isDark) {
         if (eq.passed !== eq.total) throw new Error('SI equation check failed: ' + eq.passed + '/' + eq.total);
         const s = Solver.simulateBuild(Catalog.PRESET_BUILDS.v2_stock_m4);
         const csvS = Solver.parseAndCompareBenchCsv('time(s),current(mA),piston(cm)\n0.000,10000,0.0\n0.015,24000,3.2', s);
+        const csvU = Solver.parseAndCompareBenchCsv('time_s,current_ma,piston_cm\n0.000,10000,0.0\n0.015,24000,3.2', s);
         if (!csvS.valid || Math.abs(csvS.durationMs - 15.0) > 1e-6 || csvS.unitConversionsApplied.length !== 3) throw new Error('CSV boundary unit conversion failed');
+        if (!csvU.valid || Math.abs(csvU.durationMs - 15.0) > 1e-6 || csvU.unitConversionsApplied.length !== 3) throw new Error('CSV underscore unit headers were not converted');
         return `14/14 SI eqs verified; V+A & sqrt(m) blocked; CSV s/mA/cm converted`;
       });
       run('TEST-16', 'Robustness Boundary: Physical vs Numerical Instability Separation', () => {
@@ -5327,6 +5339,8 @@ function createStudioEnvMap(renderer, isDark) {
         for (const p of r1.paretoFrontier) {
           if (!p.independentlyReEvaluated) throw new Error('Pareto solution missing independent re-evaluation');
           if (r1.paretoFrontier.some(o => o !== p && OptEngine.dominates(o, p, r1.objectives))) throw new Error('Dominated point leaked onto Pareto front');
+          const parts = Solver.resolveBuildParts(p.cfg);
+          if (parts.gears.isDSG && parts.spring.ratingMetric < 140) throw new Error('DSG Pareto build used under-rated spring ' + parts.spring.id);
         }
         return `${r1.paretoCount} Pareto (${r1.robustCount} robust); runHash ${r1.runHash.slice(0, 8)} deterministic & re-evaluated`;
       });
@@ -5634,8 +5648,8 @@ function createStudioEnvMap(renderer, isDark) {
       }
       // P3: Gear-Ratio Speed Inversion (13:1 slower or stalled vs 18:1)
       let gearInv = null;
-      const mechEtu = gbType === 'V3' ? 'v3_mech_contacts' : 'v2_mech_trolley';
-      const invProbeSlots = { shell: parts.slots.shell, spring: 'm150_heavy', piston: 'shs_14t_full_steel', cylinder: parts.slots.cylinder, motor: gbType === 'V3' ? 'v3_18k_ferrite_short' : 'v2_18k_ferrite_long', gears: 'tm_18_72_stock', etu: mechEtu, battery: 'lipo_74v_stick' };
+      const mechEtu = gbType === 'V3' ? 'v3_mech_contacts' : 'v2_mech_contacts';
+      const invProbeSlots = { shell: parts.slots.shell, spring: 'm150_heavy', piston: 'shs_15t_steel_rack', cylinder: parts.slots.cylinder, motor: gbType === 'V3' ? 'v3_18k_ferrite_short' : 'v2_18k_ferrite_long', gears: 'tm_18_72_stock', etu: mechEtu, battery: 'lipo_74v_stick' };
       const sInv18 = Solver.simulateBuild({ slots: invProbeSlots }, { fast: true });
       const sInv13 = Solver.simulateBuild({ slots: Object.assign({}, invProbeSlots, { gears: 'shs_13_1_speed' }) }, { fast: true });
       evalCount += 2;
@@ -6719,7 +6733,7 @@ function createStudioEnvMap(renderer, isDark) {
           etu: pick(compatSlots.etu),
           battery: pick(compatSlots.battery)
         };
-        const fit = Compatibility.evaluateFitmentMatrix(cfg);
+        const fit = Compatibility.evaluateFitmentMatrix(Solver.resolveBuildParts(cfg));
         if (fit.some(f => f.severity === 'DANGER' || f.severity === 'ERROR')) continue;
         const k = JSON.stringify(cfg);
         if (!seenCfg.has(k)) { seenCfg.add(k); candidates.push(cfg); }

@@ -15,5 +15,5 @@ GearboxLab is transparent about what its models **do not** capture. Do not use s
 ## 3. UI, Security & Maintainability Limitations
 - **45 `innerHTML` Paths Without Universal `escHtml()`:** Importing untrusted third-party JSON or custom part definitions with raw HTML payloads poses a client-side DOM XSS risk (tracked as P1 in [ROADMAP.md](../ROADMAP.md) and disclosed in [SECURITY.md](../SECURITY.md)).
 - **No Headless Browser CI Yet:** All 8 verification harnesses run in Node.js VM sandboxes; real browser DOM/WebGL interactions are not yet covered by Playwright CI.
-- **Single-File Monolith (`7,027` lines):** Convenient for zero-build distribution, but requires care when merging concurrent multi-developer PRs.
+- **Single-File Monolith (`7,041` lines):** Convenient for zero-build distribution, but requires care when merging concurrent multi-developer PRs.
 - **External Three.js r128 CDN:** The 3D viewport relies on `cdnjs.cloudflare.com` without a Subresource Integrity (`integrity=`) hash (though v27 degrades gracefully offline).

@@ -13,7 +13,7 @@ GearboxLab uses **zero external test frameworks**—every verification harness i
 | **Robustness Lab** | `node gearboxlab_robustness_lab.js` | `160` adversarial builds, Lipschitz sensitivity, stall discontinuity, FP accumulation, Joule creep | `0` numerical failures, `4/4` regressions |
 | **Knowledge Graph** | `node gearboxlab_knowledge_graph.js` | `131` nodes, `325` edges, `8/8` sync checks, negative-injection audit | `HEALTHY`, `8/8 PASS` |
 | **Reproducibility** | `node gearboxlab_repro.js` | Cross-sandbox replay, FNV-1a tamper rejection, 4-way root-cause attribution | `6/6 PASS` (`bundleHash=F214DA8D33595244`) |
-| **Multi-Objective Opt** | `node gearboxlab_opt_engine.js` | `160` explored builds, Pareto dominance, ±95% CI robustness, independent replay gate | `14/14` bit-exact (`runHash=88288239F0BCFDB7`) |
+| **Multi-Objective Opt** | `node gearboxlab_opt_engine.js` | `160` explored builds, Pareto dominance, ±95% CI robustness, independent replay gate | `13/13` bit-exact (`runHash=DAAB657F080EA7B4`) |
 | **6-Tier Fuzzer** | `node gearboxlab_fuzzer.js --seed 20261223` | `1,122,536` evaluations across compat, metamorphic, extreme FP, CSV, JSON, 3D sync, discovery | `30/30` regressions, `0` failures (`6.30 s`) |
 
 ## 2. Measured Performance & Memory Benchmarks (v27, Node 18)

@@ -10,7 +10,7 @@
 Every full-precision solve (`fast: false`) runs a coarse `100 μs / 20 μs` reference pass and reports `rk4ConvergencePct`. Comparing `fast: true` (`80 μs / 15 μs`) against `fast: false` (`50 μs / 10 μs`) across all 6 presets yields:
 - **FPS / ROF / PME Margin:** `0.00` delta across all 6 presets.
 - **Steady Current (`steadyCurrentA`):** `0.00 A` delta on 4 presets, `-0.10 A` on the two highest-speed builds (`v2_dsg_brushless` and `v2_pme_hazard`).
-- **Rule:** `OptEngine` uses `fast: true` only for candidate exploration and **independently re-evaluates every Pareto solution at full precision (`fast: false`)** before returning results (`14/14` bit-exact).
+- **Rule:** `OptEngine` uses `fast: true` only for candidate exploration and **independently re-evaluates every Pareto solution at full precision (`fast: false`)** before returning results (`13/13` bit-exact).
 
 ## 3. IEEE-754 Floating-Point Integrity
 All numerically sensitive operations are centralized in `MathKernel` and audited by `gearboxlab_math_equiv.js`:
