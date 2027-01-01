@@ -1,6 +1,6 @@
 # GearboxLab System Architecture
 
-GearboxLab is a single-file, zero-build engineering workstation (`index.html`, `~500 KB`, `7,027` lines) structured into **16 exported modules** on `window.AirsoftLab` (plus the internal UI `Controller` in Module 07). The diagrams below reflect the exact v27 implementation.
+GearboxLab is a single-file, zero-build engineering workstation (`index.html`, `~500 KB`, `7,041` lines) structured into **16 exported modules** on `window.AirsoftLab` (plus the internal UI `Controller` in Module 07). The diagrams below reflect the exact v27 implementation.
 
 ---
 
@@ -17,24 +17,24 @@ flowchart TB
   end
 
   subgraph Analysis["Layer 2: Verification, Provenance & Optimization"]
-    RES["Research & 23 Self-Tests (L5027)"]
-    DISC["Discovery Platform (L5434)"]
-    KG["KnowledgeGraph (L5819)"]
-    SD["SelfDoc Engine (L6172)"]
-    REP["Repro Provenance (L6371)"]
-    OPT["OptEngine Pareto (L6598)"]
-    MAINT["Maintenance Perf Audit (L5807)"]
+    RES["Research & 23 Self-Tests (L5032)"]
+    DISC["Discovery Platform (L5448)"]
+    KG["KnowledgeGraph (L5833)"]
+    SD["SelfDoc Engine (L6186)"]
+    REP["Repro Provenance (L6385)"]
+    OPT["OptEngine Pareto (L6612)"]
+    MAINT["Maintenance Perf Audit (L5821)"]
   end
 
   subgraph Ext["Layer 3: Plugin & Extension Kernel"]
-    LK["LabKernel (L6862)<br/>Parts · Models · Migrations · Event Bus"]
+    LK["LabKernel (L6876)<br/>Parts · Models · Migrations · Event Bus"]
   end
 
   subgraph UI["Layer 4: Interactive UI & 3D CAD"]
     ST["Store (L2790)"]
-    CTRL["Controller & A/B Diff (L4016, internal)"]
-    CH["Charts / Oscilloscope / Pareto (L3880)"]
-    CAD["Gearbox3DStage Three.js (L2870)"]
+    CTRL["Controller & A/B Diff (L4021, internal)"]
+    CH["Charts / Oscilloscope / Pareto (L3885)"]
+    CAD["Gearbox3DStage Three.js (L2875)"]
   end
 
   MK --> SOL
@@ -154,7 +154,7 @@ flowchart TB
   VM --> T4["gearboxlab_robustness_lab.js<br/>(160-Config Map + 4/4 Regressions)"]
   VM --> T5["gearboxlab_knowledge_graph.js<br/>(130 Nodes + 8/8 Sync Checks)"]
   VM --> T6["gearboxlab_repro.js<br/>(6/6 Cross-Sandbox & Tamper Checks)"]
-  VM --> T7["gearboxlab_opt_engine.js<br/>(14/14 Pareto Independent Replay)"]
+  VM --> T7["gearboxlab_opt_engine.js<br/>(13/13 Pareto Independent Replay)"]
   VM --> T8["gearboxlab_fuzzer.js<br/>(1.12M Evals + 30/30 Regressions)"]
   VM --> T9["Offline Boot Check (No THREE global)"]
 ```

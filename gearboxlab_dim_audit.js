@@ -195,11 +195,16 @@ runTest('IMPORT_EXPORT', 'DIM-08', 'CSV import boundary converts s->ms, mA->A, c
   const sim = Solver.simulateBuild(Catalog.PRESET_BUILDS.v2_stock_m4);
   const csvNative = 'time(ms),current(A),piston(mm)\n0,12.0,0.0\n15,26.5,32.0\n30,19.0,64.0';
   const csvAlt = 'time(s),current(mA),piston(cm)\n0.000,12000,0.0\n0.015,26500,3.2\n0.030,19000,6.4';
+  const csvUnderscore = 'time_s,current_ma,piston_cm\n0.000,12000,0.0\n0.015,26500,3.2\n0.030,19000,6.4';
   const r1 = Solver.parseAndCompareBenchCsv(csvNative, sim);
   const r2 = Solver.parseAndCompareBenchCsv(csvAlt, sim);
-  if (!r1.valid || !r2.valid) throw new Error('CSV parse failed');
+  const rUnderscore = Solver.parseAndCompareBenchCsv(csvUnderscore, sim);
+  if (!r1.valid || !r2.valid || !rUnderscore.valid) throw new Error('CSV parse failed');
   if (r1.rmsCurrentErrorA !== r2.rmsCurrentErrorA || r1.rmsPistonErrorMm !== r2.rmsPistonErrorMm || r1.durationMs !== r2.durationMs) {
     throw new Error(`CSV boundary mismatch: native=${JSON.stringify(r1)} vs alt=${JSON.stringify(r2)}`);
+  }
+  if (r1.rmsCurrentErrorA !== rUnderscore.rmsCurrentErrorA || r1.durationMs !== rUnderscore.durationMs || rUnderscore.unitConversionsApplied.length !== 3) {
+    throw new Error(`CSV underscore-header mismatch: native=${JSON.stringify(r1)} vs underscore=${JSON.stringify(rUnderscore)}`);
   }
   if (r2.unitConversionsApplied.length !== 3) throw new Error('Expected 3 unit conversions applied');
   // Headerless seconds-in-ms-column warning check
